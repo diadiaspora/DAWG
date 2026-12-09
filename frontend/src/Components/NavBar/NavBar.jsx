@@ -15,50 +15,89 @@ export default function NavBar({ user, setUser, profile }) {
     <>
       {/* Desktop Nav */}
       <nav className="NavBar">
-        <NavLink to="/" className="logo-link">
-          <img
-            src="/DawgLogo.png"
-            className="dogmoney"
-            alt="dog logo with money eyes"
-          />
-        </NavLink>
-
-        {user ? (
-          <>
-            <NavLink to="/fly">Flights</NavLink>
-            <NavLink to="/plans">Plan</NavLink>
-            <NavLink to="/allposts">Posts</NavLink>
-            <NavLink to="/marketplace">Shop</NavLink>
-            <NavLink to="/profiles/">Profile</NavLink>
-            <Link to="/" onClick={handleLogOut}>
-              Log Out
-            </Link>
-            <span>
-              <img
-                src={avatarSrc}
-                className="avatar"
-                alt="User Avatar"
-                style={{ marginRight: "42px" }}
-              />
-            </span>
-          </>
-        ) : (
-          <>
-            <NavLink to="/fly">Flights</NavLink>
+        <div className="navbar-container">
+          <NavLink to="/" className="logo-link">
+          Download the App
+          </NavLink>
+          <div className="navbar-links">
+            {user ? (
+              <>
+                <NavLink to="/fly">Flights</NavLink>
+                <NavLink to="/plans">Plan</NavLink>
+                <NavLink to="/allposts">Posts</NavLink>
+                <NavLink to="/marketplace">Shop</NavLink>
+                <NavLink to="/profiles/">Profile</NavLink>
+                <Link to="/" onClick={handleLogOut}>
+                  Log Out
+                </Link>
+                <span>
+                  <img
+                    src={avatarSrc}
+                    className="avatar"
+                    alt="User Avatar"
+                    style={{ marginRight: "42px" }}
+                  />
+                </span>
+              </>
+            ) : (
+              <>
+                {/* <NavLink to="/fly">Flights</NavLink>
             <NavLink to="/allposts">Posts</NavLink>
             <NavLink to="/blogs">Blogs</NavLink>
-            <NavLink to="/marketplace">Shop</NavLink>
-            <NavLink to="/login">Log In</NavLink>
-            <NavLink to="/signup">Sign Up</NavLink>
-            <span>
-              <img
-                src="https://i.ibb.co/bgQM3cM2/Vector.png"
-                alt="Guest Icon"
-                style={{ marginRight: "42px" }}
-              />
-            </span>
-          </>
-        )}
+            <NavLink to="/marketplace">Shop</NavLink> */}
+                <NavLink to="/login">Log In</NavLink>
+                <NavLink to="/signup">Sign Up</NavLink>
+                <span>
+                  <img
+                    src="https://i.ibb.co/bgQM3cM2/Vector.png"
+                    alt="Guest Icon"
+                  />
+                </span>
+              </>
+            )}
+          </div>
+        </div>
+      </nav>
+      <nav className="NavBarTwo">
+        <div className="navbar-container">
+          <NavLink to="/" className="logo-link">
+            <img
+              src="/DawgLogo.png"
+              className="dogmoney"
+              alt="dog logo with money eyes"
+            />
+          </NavLink>
+          <div className="navbar-links">
+            {user ? (
+              <>
+                <NavLink to="/fly">Flights</NavLink>
+                <NavLink to="/plans">Plan</NavLink>
+                <NavLink to="/allposts">Posts</NavLink>
+                <NavLink to="/marketplace">Shop</NavLink>
+                <NavLink to="/profiles/">Profile</NavLink>
+                <Link to="/" onClick={handleLogOut}>
+                  Log Out
+                </Link>
+                <span>
+                  <img
+                    src={avatarSrc}
+                    className="avatar"
+                    alt="User Avatar"
+                    style={{ marginRight: "42px" }}
+                  />
+                </span>
+              </>
+            ) : (
+              <>
+                <NavLink to="/fly">Flights</NavLink>
+                <NavLink to="/plans">Plan</NavLink>
+                <NavLink to="/marketplace">Shop</NavLink>
+                <NavLink to="/allposts">Posts</NavLink>
+            
+              </>
+            )}
+          </div>
+        </div>
       </nav>
 
       <NavBarMobile user={user} setUser={setUser} profile={profile} />
