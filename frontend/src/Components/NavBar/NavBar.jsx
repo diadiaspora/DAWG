@@ -16,9 +16,9 @@ export default function NavBar({ user, setUser, profile }) {
       {/* Desktop Nav */}
       <nav className="NavBar">
         <div className="navbar-container">
-          <NavLink to="/" className="logo-link">
+          <a href="/" className="logo-link">
           Download the App
-          </NavLink>
+          </a>
           <div className="navbar-links">
             {user ? (
               <>
@@ -60,13 +60,13 @@ export default function NavBar({ user, setUser, profile }) {
       </nav>
       <nav className="NavBarTwo">
         <div className="navbar-container-two">
-          <NavLink to="/" className="logo-link">
+          <a href="/" className="logo-link">
             <img
               src="/DawgLogo.png"
               className="dogmoney"
               alt="dog logo with money eyes"
             />
-          </NavLink>
+          </a>
           <div className="navbar-links">
             {user ? (
               <>
