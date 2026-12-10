@@ -17,7 +17,13 @@ const HeadButtons = ({ activeForm, setActiveForm }) => {
             className={`${activeForm === key ? "selected" : ""} ${
               key === "flights" ? "flights-only" : ""
             }`}
-            onClick={() => setActiveForm(key)}
+            onClick={() => {
+              if (key === "flights") {
+                window.location.href = "/";
+              } else {
+                setActiveForm(key);
+              }
+            }}
           >
             {label}
           </button>

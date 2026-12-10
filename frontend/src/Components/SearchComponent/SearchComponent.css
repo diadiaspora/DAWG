@@ -88,4 +88,7 @@
   transform: translateX(-50%);
   box-sizing: border-box;
   padding-bottom: 24px;
+  min-height: 200px;
+  background-color: #ffffff;
+
 }
