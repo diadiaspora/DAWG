@@ -22,6 +22,8 @@ const HeadButtons = ({ activeForm, setActiveForm }) => {
             {label}
           </button>
         ))}
+
+        <div className="headbuttons-scoop"></div>
       </div>
     </div>
   );

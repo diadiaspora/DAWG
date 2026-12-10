@@ -1,17 +1,16 @@
-@import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
 
 .header {
   display: flex;
-  background-color: #f9f9f9;
+  background-color: transparent;
   box-sizing: border-box;
-  padding-top: 24px;
-  padding-bottom: 0px;
-  padding-left: 21px;
-  width: 100%;
-  max-width: 1012px;
-  margin: 0 auto;
+  padding: 24px 0 0;
+  width: 1080px;
+  max-width: none;
+  margin-left: 56%;
+  transform: translateX(-50%);
   justify-content: flex-start;
   align-items: flex-start;
+  margin-bottom: -3px;
 }
 
 .email-alert {
@@ -24,9 +23,9 @@
 }
 
 h2 {
-  font-family: Roboto, Helvetica, sans-serif;
-  margin-top: -16px;
-  font-size: 16px;
+
+  margin-top: 0px;
+  
 }
 
 .dog {
@@ -132,3 +131,17 @@ h2 {
   }
 }
 
+.hey {
+  font-family: "Manrope", sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  margin-top: 45px;
+}
+
+.where {
+  font-family: "Manrope", sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  margin-top: 12px;
+  
+}

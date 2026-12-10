@@ -1,15 +1,15 @@
-.input {
-  width: 220px;
-  border-radius: 50px;
-  height: 44px;
-  margin-left: 0px;
-  padding-left: 0px;
+
+.travelpayouts-search {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1012px;
+  min-width: 0;
+  margin: 0 auto;
+  padding: 0;
 }
 
-.buttonFly button {
-  background-color: #1e3769;
-  border-radius: 50px;
-  border-color: #1e3769;
-  width: 200px;
-  height: "144px";
+#tpwl-search {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
 }

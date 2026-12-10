@@ -48,15 +48,19 @@ const SearchComponent = () => {
             <img src="/english.png" className="dog-mobile" alt="terrier" />
           </div>
         </div>
-
-        <div className="headbuttonz">
-          <HeadButtons activeForm={activeForm} setActiveForm={setActiveForm} />
-        </div>
-        <div className="box">
-          {!isMobile && activeForm === "flights" && <SearchFlights />}
-          {activeForm === "airlineInfo" && <SearchAirlines />}
-          {activeForm === "documents" && <SearchDocuments />}
-          {activeForm === "services" && <SearchServices />}
+        <div className="headerWrapper">
+          <div className="headbuttonz">
+            <HeadButtons
+              activeForm={activeForm}
+              setActiveForm={setActiveForm}
+            />
+          </div>
+          <div className="box">
+            {!isMobile && activeForm === "flights" && <SearchFlights />}
+            {activeForm === "airlineInfo" && <SearchAirlines />}
+            {activeForm === "documents" && <SearchDocuments />}
+            {activeForm === "services" && <SearchServices />}
+          </div>
         </div>
       </div>
     </>

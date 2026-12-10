@@ -1,7 +1,6 @@
-@import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
 
 .NavBar {
-  font-family: Roboto, Helvetica, sans-serif;
+  font-family: "Manrope", sans-serif;
   font-size: 16px;
   display: flex;
   justify-content: space-around;
@@ -9,13 +8,13 @@
   align-items: flex-start;
   height: 90px;
   font-size: 2vmin;
-  background-color: #57B6CC;
+  background-color: #57b6cc;
   border-radius: 0 0 50px 50px;
 }
 
 .NavBar {
   a {
-    font-family: Roboto, Helvetica, sans-serif;
+   font-family: "Manrope", sans-serif;
     font-size: 16px;
     font-weight: bold;
     border-radius: 0.8vmin;
@@ -25,22 +24,24 @@
   }
 
   a:hover {
-    font-family: Roboto, Helvetica, sans-serif;
+   font-family: "Manrope", sans-serif;
     font-size: 16px;
     font-weight: bold;
     background-color: #ffffff;
+     border-radius: 20px;
+      border: 1px solid #d3d3d3;
   }
 
   a.active {
-    font-family: Roboto, Helvetica, sans-serif;
+    font-family: "Manrope", sans-serif;
     font-size: 16px;
     font-weight: bold;
-    border-radius: 7px;
+    border-radius: 20px;
     color: #1e3769;
   }
 
   span {
-    font-family: Roboto, Helvetica, sans-serif;
+    font-family: "Manrope", sans-serif;
     font-size: 16px;
     font-weight: bold;
     color: #1e3769;
@@ -101,7 +102,7 @@
 }
 
 .NavBarTwo {
-  font-family: Roboto, Helvetica, sans-serif;
+  font-family: "Manrope", sans-serif;
   font-size: 16px;
   display: flex;
   justify-content: space-around;
@@ -111,14 +112,17 @@
   font-size: 2vmin;
   background-color: #ffffff;
   border-radius: 50px;
-border: 2px solid black;
-margin: -32px auto 0;
-height: 70px
+  border: 1px solid #d3d3d3;
+  box-shadow: 1px 2px 20px rgba(129, 129, 129, 0.2);
+  margin: -32px auto 0;
+  height: 70px;
+  overflow: visible;
+
 }
 
 .NavBarTwo {
   a {
-    font-family: Roboto, Helvetica, sans-serif;
+    font-family: "Manrope", sans-serif;
     font-size: 16px;
     font-weight: bold;
     border-radius: 0.8vmin;
@@ -128,14 +132,14 @@ height: 70px
   }
 
   a:hover {
-    font-family: Roboto, Helvetica, sans-serif;
+    font-family: "Manrope", sans-serif;
     font-size: 16px;
     font-weight: bold;
     background-color: #ffffff;
   }
 
   a.active {
-    font-family: Roboto, Helvetica, sans-serif;
+   font-family: "Manrope", sans-serif;
     font-size: 16px;
     font-weight: bold;
     border-radius: 7px;
@@ -143,7 +147,7 @@ height: 70px
   }
 
   span {
-    font-family: Roboto, Helvetica, sans-serif;
+    font-family: "Manrope", sans-serif;
     font-size: 16px;
     font-weight: bold;
     color: #1e3769;
@@ -157,4 +161,21 @@ height: 70px
     width: 100px;
     border-radius: 7px;
   }
+}
+
+.navbar-container-two {
+  max-width: 1032px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-sizing: border-box;
+  overflow: visible;
+  
+}
+
+.NavBarTwo {
+  position: relative;
+  z-index: 10;
 }

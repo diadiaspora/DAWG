@@ -11,6 +11,8 @@ import HootLongList from "../../Components/HootLongList/HootLongList";
 import FlightMobile from "../../Components/FlightMobile/FlightMobile";
 import HeaderCarousel from "../../Components/HeaderCarousel/HeaderCarousel";
 import MobileCarousel from "../../Components/MobileCarousel/MobileCarousel";
+import Destinations from "../../Components/Destinations/Destinations";
+import Feature from "../../Components/Feature/Feature";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import "./HomePage.css";
@@ -39,12 +41,6 @@ export default function HomePage({ user, setUser, hoots, setHoots }) {
     <>
       <section className="home">
         <div className="page-container">
-          <div
-            className="desktopCarousel"
-            style={{ width: "1012px", marginLeft: "-15px" }}
-          >
-            <HeaderCarousel />
-          </div>
           <div
             className="mobileCarousel"
             style={{ marginBottom: "0px", marginTop: "20px" }}
@@ -87,7 +83,7 @@ export default function HomePage({ user, setUser, hoots, setHoots }) {
                 />
               </div>
             </div>
-            <div className="mobile-text-tea" style={{ marginBottom: "40px" }}>
+            {/* <div className="mobile-text-tea" style={{ marginBottom: "40px" }}>
               <h2>Everything You Need</h2>
               <button
                 style={{
@@ -106,7 +102,7 @@ export default function HomePage({ user, setUser, hoots, setHoots }) {
                 Shop
               </button>
             </div>
-            <MarketplaceWrapper />
+            <MarketplaceWrapper /> */}
 
             <div
               className="mobile-dog"
@@ -151,9 +147,17 @@ export default function HomePage({ user, setUser, hoots, setHoots }) {
                 Post Your Pet
               </button>
             </div>
-
+            <div className="seperator">
+             
+              If you dont know where your going, go with your dawg
+            </div>
             <Gallery />
-
+            {/* <Destinations /> */}
+            <Feature />
+            <div className="seperator">
+              
+              If you dont know what to say, talk about your dawg
+            </div>
             <HootFeature hoots={hoots} user={user} setHoots={setHoots} />
 
             <div

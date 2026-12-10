@@ -4,7 +4,9 @@ import { FaRegComment, FaComment } from "react-icons/fa";
 import { FaRegHeart, FaHeart } from "react-icons/fa6";
 import * as hootService from "../../services/hootService";
 import CommentForm from "../CommentForm/CommentForm";
-import FlightCalendar from "../FlightCalendar/FlightCalendar";
+import CommentTree from "../CommentTree/CommentTree";
+import CommentThread from "../CommentThread/CommentThread";
+import HootForm from "../HootForm/HootForm";
 import "./HootFeature.css";
 
 export default function HootFeature(props) {
@@ -12,6 +14,7 @@ export default function HootFeature(props) {
   const [hover, setHover] = useState(false);
 
   const navigate = useNavigate();
+
   const hoot = featuredHoot || {
     author: {
       username: "Anonymous",
@@ -31,6 +34,7 @@ export default function HootFeature(props) {
       if (props.hoots && props.hoots.length > 0) {
         const randomIndex = Math.floor(Math.random() * props.hoots.length);
         const randomHoot = props.hoots[randomIndex];
+
         try {
           const detailedHoot = await hootService.show(randomHoot._id);
           setFeaturedHoot(detailedHoot);
@@ -39,8 +43,20 @@ export default function HootFeature(props) {
         }
       }
     }
+
     fetchFeatured();
   }, [props.hoots]);
+
+  const handleAddComment = async (commentFormData) => {
+    try {
+      await hootService.comment(featuredHoot._id, commentFormData);
+
+      const updatedHoot = await hootService.show(featuredHoot._id);
+      setFeaturedHoot(updatedHoot);
+    } catch (err) {
+      console.error("Failed to add comment", err);
+    }
+  };
 
   if (!featuredHoot) {
     return (
@@ -50,38 +66,13 @@ export default function HootFeature(props) {
       </div>
     );
   }
-  const headerhoot = (
-    <div className="hoot-header">
-      <h1>Featured Posts</h1>
-      <Link to="/allposts">
-        <button
-          style={{
-            boxShadow: "0 4px 8px rgba(0, 0, 0, 0.2)",
-            borderWidth: "1px",
-            backgroundColor: hover ? "#4AA692" : "#ffffff",
-            width: "240px",
-            height: "44px",
-            fontWeight: "bold",
-            cursor: "pointer",
-            fontSize: "16px",
-            fontFamily: "Roboto",
-            borderColor: hover ? "#4AA692" : "#1E3769",
-            color: hover ? "#1E3769" : "#1E3769",
-            borderRadius: "7px",
-          }}
-          onMouseEnter={() => setHover(true)}
-          onMouseLeave={() => setHover(false)}
-        >
-          Make a Post
-        </button>
-      </Link>
-    </div>
-  );
+
+  const nestedComments = featuredHoot.comments
+    ? CommentTree(featuredHoot.comments)
+    : [];
 
   return (
     <div className="hoot-feature">
-      {headerhoot}
-
       <div className="feature-card">
         <div className="style">
           <div key={featuredHoot._id} className="featcard">
@@ -105,9 +96,11 @@ export default function HootFeature(props) {
                   objectFit: "cover",
                 }}
               />
+
               <p style={{ fontSize: "16px", marginLeft: "6px" }}>
                 <strong>{featuredHoot.author?.username || "Anonymous"}</strong>
               </p>
+
               <div style={{ marginLeft: "auto" }}>
                 <p style={{ fontSize: "12px" }}>
                   {new Date(featuredHoot.createdAt).toLocaleDateString(
@@ -115,7 +108,7 @@ export default function HootFeature(props) {
                     {
                       month: "short",
                       day: "numeric",
-                    }
+                    },
                   )}
                 </p>
               </div>
@@ -134,6 +127,7 @@ export default function HootFeature(props) {
                 <h2 style={{ fontSize: "18px", margin: "0" }}>
                   {featuredHoot.title}
                 </h2>
+
                 <p
                   style={{
                     margin: 0,
@@ -157,9 +151,9 @@ export default function HootFeature(props) {
                 alt="GIF"
                 style={{
                   width: "100%",
-                  height: "100%",
+                  height: "300px",
                   objectFit: "cover",
-                  borderRadius: "6px",
+                  borderRadius: "20px",
                   marginTop: "8px",
                 }}
               />
@@ -173,18 +167,24 @@ export default function HootFeature(props) {
               }}
             >
               <div
-                style={{ display: "flex", alignItems: "center", gap: "8px" }}
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "8px",
+                }}
               >
                 {props.user && featuredHoot.likes.includes(props.user._id) ? (
                   <FaHeart
                     style={{ color: "red", cursor: "pointer" }}
                     onClick={async () => {
                       const updated = await hootService.unlikeHoot(
-                        featuredHoot._id
+                        featuredHoot._id,
                       );
+
                       props.setHoots((prev) =>
-                        prev.map((h) => (h._id === updated._id ? updated : h))
+                        prev.map((h) => (h._id === updated._id ? updated : h)),
                       );
+
                       setFeaturedHoot(updated);
                     }}
                   />
@@ -196,67 +196,51 @@ export default function HootFeature(props) {
                         navigate("/login");
                         return;
                       }
+
                       const updated = await hootService.likeHoot(
-                        featuredHoot._id
+                        featuredHoot._id,
                       );
+
                       props.setHoots((prev) =>
-                        prev.map((h) => (h._id === updated._id ? updated : h))
+                        prev.map((h) => (h._id === updated._id ? updated : h)),
                       );
+
                       setFeaturedHoot(updated);
                     }}
                   />
                 )}
+
                 <span>{featuredHoot.likes.length}</span>
               </div>
+
               <div style={{ marginLeft: "12px" }}>
                 <Link
                   to={`/hoots/${featuredHoot._id}`}
                   className="comment-link"
                 >
                   <FaRegComment className="icon default" />
-
                   <FaComment className="icon hover" />
                 </Link>
+
                 <span style={{ marginLeft: "6px", fontSize: "16px" }}>
                   {featuredHoot.comments.length}
                 </span>
               </div>
             </div>
 
-            <CommentForm
-              handleAddComment={async (commentFormData) => {
-                const newComment = await hootService.comment(
-                  featuredHoot._id,
-                  commentFormData
-                );
-                setFeaturedHoot((prev) => ({
-                  ...prev,
-                  comments: [...prev.comments, newComment],
-                }));
-              }}
-            />
+            <CommentForm handleAddComment={handleAddComment} parentId={null} />
 
             <div style={{ marginTop: "16px" }}>
-              {featuredHoot.comments.length > 0 ? (
-                featuredHoot.comments.slice(0, 2).map((comment) => (
-                  <article
-                    key={comment._id}
-                    style={{
-                      border: "1px solid #E9E9E9",
-                      borderRadius: "7px",
-                      padding: "8px",
-                      marginTop: "8px",
-                    }}
-                  >
-                    <p style={{ fontSize: "12px", marginBottom: "4px" }}>
-                      {comment.author?.name || "Anonymous"}
-                      {new Date(comment.createdAt).toLocaleDateString()}
-                    </p>
-                    <p style={{ fontSize: "14px", margin: 0 }}>
-                      {comment.text}
-                    </p>
-                  </article>
-                ))
+              {nestedComments.length > 0 ? (
+                nestedComments
+                  .slice(0, 2)
+                  .map((comment) => (
+                    <CommentThread
+                      key={comment._id}
+                      comment={comment}
+                      handleAddComment={handleAddComment}
+                    />
+                  ))
               ) : (
                 <p
                   style={{
@@ -271,18 +255,17 @@ export default function HootFeature(props) {
             </div>
           </div>
         </div>
+
         <div
           className="flightdeals"
           style={{
-            backgroundColor: "#1E3769",
-            borderRadius: "7px",
-            padding: "6px",
+            borderRadius: "50px",
+            padding: "0px",
             width: "310px",
             marginLeft: "12px",
           }}
         >
-          <h3 style={{ color: "white" }}> Find Hotel Deals</h3>
-          <FlightCalendar />
+          <HootForm />
         </div>
       </div>
     </div>

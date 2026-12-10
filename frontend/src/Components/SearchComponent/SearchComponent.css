@@ -76,3 +76,16 @@
     margin-bottom: 0;
   }
 }
+.headerWrapper {
+  border-left: 1px solid #D3D3D3;
+  border-right: 1px solid #D3D3D3;
+  border-bottom: 1px solid #D3D3D3;
+  border-top: none;
+  border-radius: 50px;
+  width: 1080px;
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  box-sizing: border-box;
+  padding-bottom: 24px;
+}

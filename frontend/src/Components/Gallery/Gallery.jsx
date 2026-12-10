@@ -45,25 +45,13 @@ const Gallery = () => {
     return <AllUserCarouselMobile />;
   }
 
-  return (
-    <section className="gal">
-      <div className="gallery-container">
-        <div className="Caro-Cal">
-          <h2 className="bluething"> Besties </h2>
-          <div className="AllUsersCarousel">
-            <AllUsersCarousel />
-          </div>
-        </div>
-
-        <div
-          className="calendarContainer"
-          style={{ height: "350px", marginRight: "0px", marginLeft: "42px" , marginTop: "24px"}}
-        >
-          <Calendar />
-        </div>
-      </div>
-    </section>
-  );
+return (
+  <section className="gal">
+    <div className="AllUsersCarousel">
+      <AllUsersCarousel />
+    </div>
+  </section>
+);
 };
 
 export default Gallery;

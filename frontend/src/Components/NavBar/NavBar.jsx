@@ -59,7 +59,7 @@ export default function NavBar({ user, setUser, profile }) {
         </div>
       </nav>
       <nav className="NavBarTwo">
-        <div className="navbar-container">
+        <div className="navbar-container-two">
           <NavLink to="/" className="logo-link">
             <img
               src="/DawgLogo.png"

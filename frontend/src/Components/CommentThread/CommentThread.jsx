@@ -10,12 +10,12 @@ export default function CommentThread({ comment, handleAddComment }) {
   return (
     <article
       style={{
-        border: "1px solid #E9E9E9",
-        borderRadius: "7px",
-        padding: "12px",
+        border: "1px solid #d3d3d3",
+        borderRadius: "20px",
+        padding: "24px",
         backgroundColor: "#fff",
-        marginLeft: "42px",
-        marginTop: "12px",
+        marginLeft: "0px",
+        marginTop: "0px",
       }}
     >
       <header>
@@ -30,12 +30,13 @@ export default function CommentThread({ comment, handleAddComment }) {
       <button
         onClick={toggleReplyForm}
         style={{
-          fontSize: "12px",
+          fontSize: "14px",
           background: "none",
           border: "none",
           color: "#1E3769",
           cursor: "pointer",
           padding: 0,
+          fontFamily: "Manrope, sans-serif",
         }}
       >
         {showReplyForm ? "Cancel" : "Reply"}

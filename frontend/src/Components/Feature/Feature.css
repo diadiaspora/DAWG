@@ -1,0 +1,48 @@
+
+.feature {
+  width: 100%;
+  max-width: 1080px;
+  margin: 24px auto;
+  display: flex;
+  gap: 24px;
+  align-items: stretch;
+  box-sizing: border-box;
+}
+
+.feature-image {
+  width: 746px;
+  min-height: 450px;
+  flex-shrink: 0;
+  position: relative;
+  background-image: url("/chitravel%201.png");
+    background-size: cover;
+  background-repeat: no-repeat;
+  background-position: 60% 20%;
+  border-radius: 50px;
+  border: 1px solid #D3D3D3;
+  box-shadow: 1px 2px 20px rgba(129, 129, 129, 0.2);
+  box-sizing: border-box;
+}
+
+.start-planning {
+  position: absolute;
+  bottom: 24px;
+  left: 24px;
+  padding: 12px 24px;
+  background-color: #1e3769;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.feature-widget {
+  width: 310px;
+  flex-shrink: 0;
+  border-radius: 50px;
+  overflow: hidden;
+  border: 1px solid #D3D3D3;
+  box-shadow: 1px 2px 20px rgba(129, 129, 129, 0.2);
+  box-sizing: border-box;
+}

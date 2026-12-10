@@ -44,16 +44,31 @@ const HootForm = (props) => {
         style={{
           display: "flex",
           flexDirection: "column",
-          width: "320px",
-          backgroundColor: "#1e37691f",
-          borderRadius: "7px",
-          padding: "20px",
-          height: "46vw",
+          width: "100%",
+          backgroundColor: "#ffffff",
+          borderRadius: "50px",
+          paddingTop: "24px",
+          paddingLeft: "12px",
+          paddingRight: "12px",
+          height: "100%",
+        
         }}
       >
-        <p style={{ marginBottom: "0px", marginTop: "0px" }}>Create a Post</p>
+        <p
+          style={{
+            marginBottom: "0px",
+            marginTop: "0px",
+            fontFamily: "Manrope, sans-serif",
+            fontWeight: "800",
+            fontSize: "24px",
+          }}
+        >
+          Create a Post
+        </p>
 
-        <label htmlFor="title-input">Title</label>
+        <label htmlFor="title-input" className="label">
+          Title
+        </label>
         <input
           required
           type="text"
@@ -64,7 +79,9 @@ const HootForm = (props) => {
           className="custom-input"
         />
 
-        <label htmlFor="text-input">Text</label>
+        <label htmlFor="text-input" className="label">
+          Text
+        </label>
         <textarea
           required
           name="text"
@@ -74,14 +91,16 @@ const HootForm = (props) => {
           className="custom-input"
         />
 
-        <label htmlFor="category-input">Category</label>
+        <label htmlFor="category-input" className="label">
+          Category
+        </label>
         <select
           required
           name="category"
           id="category-input"
           value={formData.category}
           onChange={handleChange}
-          className="custom-input"
+          className="custom-dropdown"
         >
           <option value="General">General</option>
           <option value="Airlines">Airlines</option>
@@ -138,7 +157,7 @@ const HootForm = (props) => {
             height: "44px",
             borderWidth: "0px",
             color: "#fff",
-            borderRadius: "6px",
+            borderRadius: "50px",
             marginTop: "16px",
           }}
         >

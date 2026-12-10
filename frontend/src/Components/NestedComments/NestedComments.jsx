@@ -20,7 +20,7 @@ export default function NestedComment({
   return (
     <div style={indentStyle}>
       <header>
-        <p style={{ fontSize: "14px", marginBottom: "6px" }}>
+        <p style={{ fontSize: "14px", marginBottom: "6px", }}>
           <strong>{comment.author?.name || "Anonymous"}</strong> —{" "}
           {new Date(comment.createdAt).toLocaleDateString()}
         </p>

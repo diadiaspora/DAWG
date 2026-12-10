@@ -1,0 +1,20 @@
+.label {
+font-size: 14px !important;
+font-family: "Manrope", sans-serif;
+margin-top: 18px;
+margin-bottom: 6px;
+}
+
+.gif {
+   border: 1px solid #57B6CC !important;
+   height: 44px;
+   border-radius: 50px;
+}
+
+.gifbutton {
+    border-radius: 50px;
+    width: 100px;
+    font-size: 14px !important;
+    font-family: "Manrope", sans-serif;
+    border: 1px solid #bcc7d4 !important;
+}

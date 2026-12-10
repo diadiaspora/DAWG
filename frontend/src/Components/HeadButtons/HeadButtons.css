@@ -1,4 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
 
 .allHeader {
   padding-bottom: 15px;
@@ -9,29 +8,29 @@
   z-index: 1000;
 }
 .headbuttons {
-  font-family: Roboto, Helvetica, sans-serif;
+  font-family: "Manrope", sans-serif;
   box-sizing: border-box;
   display: flex;
   justify-content: space-between;
   text-align: left;
   border-style: solid;
-  border-width: 1px;
+  border-width: 0px;
   border-color: #ededed;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-  background-color: #ffffff;
-  border-radius: 7px;
+  background-color: #57B6CC;
+  border-radius: 50px;
   max-width: 100%;
-  width: 1012px;
+  width: 1080px;
   padding: 8px;
 }
 
 .headbuttons button {
-  font-family: Roboto, Helvetica, sans-serif;
+  font-family: "Manrope", sans-serif;
+  font-weight: 700;
   font-size: 16px;
   width: 220px;
   background-color: #ffffff;
   color: #1e3769;
-  border-radius: 7px;
+  border-radius: 50px;
   border-color: #1e3769;
   border-width: 2px;
   height: 44px;
@@ -40,9 +39,9 @@
 }
 
 .headbuttons button:hover {
-  background-color: #4aa692;
-  border-color: #4aa692;
-  color: #15284d;
+  background-color: #1e3769;
+  border-color: #1e3769;
+  color: #ffffff;
   height: 44px;
 }
 
@@ -116,4 +115,31 @@
     width: 180px;
     font-size: 16px;
   }
+}
+
+
+.headbuttons {
+  position: relative;
+  border-radius: 50px 50px 0 50px;
+}
+
+.headbuttons-scoop {
+  position: absolute;
+  height: 30px;
+  width: 30px;
+  right: 0;
+  bottom: -30px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.headbuttons-scoop::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  height: 200%;
+  width: 200%;
+  border-radius: 100%;
+  box-shadow: 10px 10px 5px 100px #57B6CC;
+  z-index: -1;
 }

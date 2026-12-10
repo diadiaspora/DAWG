@@ -72,17 +72,18 @@ img {
 .wide-home {
   display: flex;
   width: 100%;
-  max-width: 1012px;
+  max-width: 1080px;
   margin: 0 auto;
-
   box-sizing: border-box;
 }
 
 .mainly-home {
   flex: 1;
-  max-width: 1012px;
+  width: 100%;
+  max-width: 1080px;
   margin: 0 auto;
   padding: 0;
+  box-sizing: border-box;
 }
 
 .flightmobile-wrapper {
@@ -128,7 +129,7 @@ img {
   .home {
     padding: 0;
     gap: 0.75rem;
-    /min-height: auto;
+    min-height: auto;
     justify-content: flex-start;
   }
 
@@ -239,4 +240,17 @@ img {
   .mobileCarousel {
     display: block;
   }
+}
+
+.seperator {
+  height: 60px;
+  background-color: #57B6CC;
+  border-radius: 50px;
+  margin-bottom: 24px;
+  color: #15284E;
+  font-family: "Manrope", sans-serif;
+  font-weight: 800;
+  font-size: 20px;
+  padding-left: 24px;
+  padding-top: 24px;
 }

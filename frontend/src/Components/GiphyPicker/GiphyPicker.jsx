@@ -1,4 +1,5 @@
 import { useState } from "react";
+import "./GiphyPicker.css";
 
 const GIPHY_API_KEY = "EA7ScWRmcUUO6FmUfpw2whDLnjNL0EmQ";
 
@@ -22,7 +23,7 @@ export default function GiphyPicker({ onSelect }) {
 
   return (
     <div style={{ marginTop: "12px" }}>
-      <label>Search GIFs</label>
+      <label className="label">Search GIFs</label>
       <div style={{ display: "flex", gap: "8px" }}>
         <input
           type="text"
@@ -30,8 +31,9 @@ export default function GiphyPicker({ onSelect }) {
           onChange={(e) => setSearchTerm(e.target.value)}
           placeholder="Type a keyword"
           style={{ flex: 1 }}
+          className="gif"
         />
-        <button type="button" onClick={handleSearch}>
+        <button type="button" className="gifbutton" onClick={handleSearch}>
           Search
         </button>
       </div>

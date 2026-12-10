@@ -28,7 +28,7 @@ const CommentForm = ({ handleAddComment, parentId = null, onCancel }) => {
   return (
     <form
       onSubmit={handleSubmit}
-      style={{ marginLeft: parentId ? "60px" : "42px", marginBottom: "22px" }}
+      style={{ marginLeft: parentId ? "60px" : "42px", marginBottom: "0px" }}
     >
       <div>
         <label htmlFor="text-input" hidden>
@@ -54,9 +54,9 @@ const CommentForm = ({ handleAddComment, parentId = null, onCancel }) => {
             style={{
               flex: 1,
               borderWidth: "1px",
-              borderColor: "#BCC7D4",
+              borderColor: "#6C6B6B",
               padding: "8px",
-              borderRadius: "4px",
+              borderRadius: "50px",
               width: isMobile ? "calc(100% + 20px)" : "auto",
             }}
           />

@@ -59,9 +59,13 @@ export default function AllUsersCarousel() {
               display: "flex",
               flexDirection: "column",
               alignItems: "center",
-              width: "200px",
+              width: "300px",
               minWidth: "200px",
               flexShrink: 0,
+              border: "1px solid #d3d3d3",
+              boxShadow: "1px 2px 20px rgba(129, 129, 129, 0.2)",
+              borderRadius: "20px",
+              padding: "6px",
             }}
           >
             <div
@@ -87,21 +91,32 @@ export default function AllUsersCarousel() {
                 style={{
                   fontWeight: "bold",
                   fontSize: "14px",
-                  color: "#1E3769",
+                  color: "#000000",
                   marginLeft: "8px",
                   marginTop: "3px",
+                  fontFamily: "Manrope, sans-serif",
                 }}
               >
                 {img.username}
               </div>
-              <div style={{ marginTop: "4px", marginLeft: "6px" }}>
+              <div
+                style={{
+                  marginTop: "4px",
+                  fontWeight: "bold",
+                  marginLeft: "6px",
+                  fontSize: "14px",
+                  fontFamily: "Manrope, sans-serif",
+                }}
+              >
                 <IoIosHeart />
+                's'
               </div>
               <div
                 style={{
+                  fontFamily: "Manrope, sans-serif",
                   fontWeight: "bold",
                   fontSize: "14px",
-                  color: "#1E3769",
+                  color: "#000000",
                   marginLeft: "4px",
                   marginTop: "3px",
                 }}
@@ -116,7 +131,8 @@ export default function AllUsersCarousel() {
               style={{
                 height: "200px",
                 width: "100%",
-                borderRadius: "8px",
+                borderRadius: "20px",
+               
                 objectFit: "cover",
                 cursor: "pointer",
                 userSelect: "none",

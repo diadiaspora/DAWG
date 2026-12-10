@@ -7,10 +7,8 @@ export default function Header({ user }) {
         {user ? (
           <div style={{ display: "flex" }}>
             <div>
-              <h1 style={{ fontSize: "22px", marginTop: "40px" }}>
-                Hey {user.name}
-              </h1>
-              <h2>Where are you and your dog going next?</h2>
+              <h1 className="hey">Hey {user.name}</h1>
+              <h2 className="where">Where are you and your dog going next?</h2>
             </div>
             <div>
               <img src="/lab.png" className="dog" alt="labrador" />
@@ -42,8 +40,8 @@ export default function Header({ user }) {
         ) : (
           <div style={{ display: "flex" }}>
             <div style={{ width: "380px" }}>
-              <h1>Hey </h1>
-              <h2>Where are you and your dog going next?</h2>
+              <h1 className="hey">Hey </h1>
+              <h2 className="where">Where are you and your dog going next?</h2>
             </div>
             <div>
               <img
@@ -98,7 +96,7 @@ export default function Header({ user }) {
                 src="/english.png"
                 className="dog"
                 alt="labradoodle"
-                style={{ marginTop: "23px" }}
+                style={{ marginTop: "23px", marginRight: "5px" }}
               />
             </div>
           </div>
