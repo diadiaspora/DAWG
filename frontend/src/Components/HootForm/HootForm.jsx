@@ -13,6 +13,7 @@ const HootForm = (props) => {
   });
 
   const [gifResetKey, setGifResetKey] = useState(0);
+  const [successMessage, setSuccessMessage] = useState("");
   
   const handleChange = (evt) => {
     setFormData({ ...formData, [evt.target.name]: evt.target.value });
@@ -20,6 +21,7 @@ const HootForm = (props) => {
 
   const handleSubmit = async (evt) => {
     evt.preventDefault();
+    setSuccessMessage("");
     console.log("formData", formData);
 
     try {
@@ -30,6 +32,12 @@ const HootForm = (props) => {
         category: "General",
         gifUrl: "",
       });
+
+     setSuccessMessage("Post submitted successfully!");
+
+     setTimeout(() => {
+       setSuccessMessage("");
+     }, 10000);
 
       setGifResetKey((prev) => prev + 1);
 
@@ -168,6 +176,19 @@ const HootForm = (props) => {
         >
           SUBMIT
         </button>
+        {successMessage && (
+          <p
+            style={{
+              textAlign: "center",
+              color: "#2E7D32",
+              fontFamily: "Manrope, sans-serif",
+              fontWeight: "700",
+              marginTop: "12px",
+            }}
+          >
+            {successMessage}
+          </p>
+        )}
       </form>
     </main>
   );
