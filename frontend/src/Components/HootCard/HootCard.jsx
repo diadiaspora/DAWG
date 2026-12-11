@@ -26,25 +26,39 @@ export default function HootCard({ hoot, user, setUser }) {
     }
   };
 
-  const handleLikeClick = async (e) => {
-    e.stopPropagation();
-    try {
-      if (!user) {
-        navigate("/login");
+const handleLikeClick = async (e) => {
+  e.stopPropagation();
+
+  try {
+    // Anonymous visitors can like, but cannot unlike
+    if (!user) {
+      const guestId = localStorage.getItem("dawgGuestId");
+
+      if (guestId && localHoot.guestLikes?.includes(guestId)) {
         return;
       }
 
-      let updated;
-      if (localHoot.likes.includes(user._id)) {
-        updated = await hootService.unlikeHoot(localHoot._id);
-      } else {
-        updated = await hootService.likeHoot(localHoot._id);
-      }
+      const updated = await hootService.likeHoot(localHoot._id);
+      console.log("Guest ID:", localStorage.getItem("dawgGuestId"));
+      console.log("Guest likes returned:", updated.guestLikes);
       setLocalHoot(updated);
-    } catch (err) {
-      console.error("Like/unlike failed", err);
+      return;
     }
-  };
+
+    // Registered users can like and unlike
+    let updated;
+
+    if (localHoot.likes.includes(user._id)) {
+      updated = await hootService.unlikeHoot(localHoot._id);
+    } else {
+      updated = await hootService.likeHoot(localHoot._id);
+    }
+
+    setLocalHoot(updated);
+  } catch (err) {
+    console.error("Like/unlike failed", err);
+  }
+};
 
   const handleCommentClick = (e) => {
     e.stopPropagation();
@@ -123,9 +137,12 @@ export default function HootCard({ hoot, user, setUser }) {
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-          {user && localHoot.likes.includes(user._id) ? (
+          {(user && localHoot.likes.includes(user._id)) ||
+          (localHoot.guestLikes || []).includes(
+            localStorage.getItem("dawgGuestId"),
+          ) ? (
             <FaHeart
-              style={{ color: "red", cursor: "pointer" }}
+              style={{ color: "red", cursor: user ? "pointer" : "default" }}
               onClick={handleLikeClick}
             />
           ) : (
@@ -134,7 +151,9 @@ export default function HootCard({ hoot, user, setUser }) {
               onClick={handleLikeClick}
             />
           )}
-          <span>{localHoot.likes.length}</span>
+          <span>
+            {localHoot.likes.length + (localHoot.guestLikes?.length || 0)}
+          </span>
         </div>
         <div
           style={{ marginLeft: "12px", display: "flex", alignItems: "center" }}
@@ -172,6 +191,8 @@ export default function HootCard({ hoot, user, setUser }) {
             key={comment._id}
             comment={comment}
             handleAddComment={handleAddComment}
+            hootId={localHoot._id}
+            user={user}
           />
         ))}
       </div>

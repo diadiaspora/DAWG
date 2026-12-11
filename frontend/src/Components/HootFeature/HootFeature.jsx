@@ -173,17 +173,23 @@ export default function HootFeature(props) {
                   gap: "8px",
                 }}
               >
-                {props.user && featuredHoot.likes.includes(props.user._id) ? (
+                {(props.user && featuredHoot.likes.includes(props.user._id)) ||
+                (featuredHoot.guestLikes || []).includes(
+                  localStorage.getItem("dawgGuestId"),
+                ) ? (
                   <FaHeart
-                    style={{ color: "red", cursor: "pointer" }}
+                    style={{
+                      color: "red",
+                      cursor: props.user ? "pointer" : "default",
+                    }}
                     onClick={async () => {
+                      if (!props.user) return;
+
                       const updated = await hootService.unlikeHoot(
                         featuredHoot._id,
                       );
 
-                      props.setHoots((prev) =>
-                        prev.map((h) => (h._id === updated._id ? updated : h)),
-                      );
+                  
 
                       setFeaturedHoot(updated);
                     }}
@@ -192,25 +198,19 @@ export default function HootFeature(props) {
                   <FaRegHeart
                     style={{ cursor: "pointer" }}
                     onClick={async () => {
-                      if (!props.user) {
-                        navigate("/login");
-                        return;
-                      }
-
                       const updated = await hootService.likeHoot(
                         featuredHoot._id,
                       );
 
-                      props.setHoots((prev) =>
-                        prev.map((h) => (h._id === updated._id ? updated : h)),
-                      );
-
-                      setFeaturedHoot(updated);
+               setFeaturedHoot(updated);
                     }}
                   />
                 )}
 
-                <span>{featuredHoot.likes.length}</span>
+                <span>
+                  {featuredHoot.likes.length +
+                    (featuredHoot.guestLikes?.length || 0)}
+                </span>
               </div>
 
               <div style={{ marginLeft: "12px" }}>
@@ -239,6 +239,8 @@ export default function HootFeature(props) {
                       key={comment._id}
                       comment={comment}
                       handleAddComment={handleAddComment}
+                      hootId={featuredHoot._id}
+                      user={props.user}
                     />
                   ))
               ) : (
@@ -265,7 +267,7 @@ export default function HootFeature(props) {
             marginLeft: "12px",
           }}
         >
-          <HootForm />
+          <HootForm handleAddHoot={props.handleAddHoot} />
         </div>
       </div>
     </div>

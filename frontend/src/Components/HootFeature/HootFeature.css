@@ -43,7 +43,8 @@
 .style {
   width: 746px;
   min-width: 0;
-  min-height: 450px;
+  min-height: 550px;
+  height: 550px;
   max-height: 550px;
   flex: 0 0 746px;
   overflow-y: auto;
@@ -94,15 +95,38 @@
   width: 310px;
   min-width: 0;
   flex: 0 0 310px;
-  min-height: 450px;
+ 
+  height: 550px;
   margin: 0 !important;
   padding: 0px;
   border-radius: 50px;
-  overflow: hidden;
+  overflow-y: auto;
+overflow-x: hidden;
   border: 1px solid #D3D3D3;
   box-shadow: 1px 2px 20px rgba(129, 129, 129, 0.2);
   box-sizing: border-box;
   background-color: #ffffff;
+}
+
+.flightdeals::-webkit-scrollbar {
+  width: 8px;
+}
+
+.flightdeals::-webkit-scrollbar-track {
+  background: #F4F5F5;
+  border-radius: 4px;
+  margin-top: 40px;
+  margin-bottom: 40px;
+}
+
+.flightdeals::-webkit-scrollbar-thumb {
+  background-color: #d3d3d3;
+  border-radius: 4px;
+  transition: background-color 0.3s ease;
+}
+
+.flightdeals:hover::-webkit-scrollbar-thumb {
+  background-color: #6C6B6B;
 }
 
 .blabel-wrapper-mobile {

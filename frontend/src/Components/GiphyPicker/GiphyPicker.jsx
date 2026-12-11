@@ -1,16 +1,22 @@
 import { useState } from "react";
+import { useEffect } from "react";
 import "./GiphyPicker.css";
 
 const GIPHY_API_KEY = "EA7ScWRmcUUO6FmUfpw2whDLnjNL0EmQ";
 
-export default function GiphyPicker({ onSelect }) {
+export default function GiphyPicker({ onSelect, resetKey }) {
   const [searchTerm, setSearchTerm] = useState("");
   const [gifs, setGifs] = useState([]);
   const [selectedGif, setSelectedGif] = useState(null);
+useEffect(() => {
+  setSelectedGif(null);
+  setSearchTerm("");
+  setGifs([]);
+}, [resetKey]);
 
   const handleSearch = async () => {
     const res = await fetch(
-      `https://api.giphy.com/v1/gifs/search?api_key=${GIPHY_API_KEY}&q=${searchTerm}&limit=20`
+      `https://api.giphy.com/v1/gifs/search?api_key=${GIPHY_API_KEY}&q=${searchTerm}&limit=20`,
     );
     const data = await res.json();
     setGifs(data.data);

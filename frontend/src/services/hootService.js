@@ -2,6 +2,17 @@ import sendRequest from "./sendRequest";
 
 const BASE_URL = "/api/hoots";
 
+function getGuestId() {
+  let guestId = localStorage.getItem("dawgGuestId");
+
+  if (!guestId) {
+    guestId = crypto.randomUUID();
+    localStorage.setItem("dawgGuestId", guestId);
+  }
+
+  return guestId;
+}
+
 export async function create(hootData) {
   return sendRequest(BASE_URL, "POST", hootData);
 }
@@ -19,7 +30,9 @@ export async function comment(hootId, commentData) {
 }
 
 export async function likeHoot(hootId) {
-  return sendRequest(`/api/hoots/${hootId}/like`, "PUT");
+  return sendRequest(`/api/hoots/${hootId}/like`, "PUT", null, {
+    "x-guest-id": getGuestId(),
+  });
 }
 
 export async function unlikeHoot(hootId) {
@@ -27,7 +40,12 @@ export async function unlikeHoot(hootId) {
 }
 
 export async function likeComment(hootId, commentId) {
-  return sendRequest(`/api/hoots/${hootId}/comments/${commentId}/like`, "PUT");
+  return sendRequest(
+    `/api/hoots/${hootId}/comments/${commentId}/like`,
+    "PUT",
+    null,
+    { "x-guest-id": getGuestId() },
+  );
 }
 
 export async function unlikeComment(hootId, commentId) {

@@ -12,6 +12,8 @@ const HootForm = (props) => {
     gifUrl: "",
   });
 
+  const [gifResetKey, setGifResetKey] = useState(0);
+  
   const handleChange = (evt) => {
     setFormData({ ...formData, [evt.target.name]: evt.target.value });
   };
@@ -28,6 +30,8 @@ const HootForm = (props) => {
         category: "General",
         gifUrl: "",
       });
+
+      setGifResetKey((prev) => prev + 1);
 
       requestAnimationFrame(() => {
         navigate(`/hoots/${createdHoot._id}`);
@@ -51,7 +55,7 @@ const HootForm = (props) => {
           paddingLeft: "12px",
           paddingRight: "12px",
           height: "100%",
-        
+          paddingBottom: "24px",
         }}
       >
         <p
@@ -133,6 +137,7 @@ const HootForm = (props) => {
         </select>
 
         <GiphyPicker
+          resetKey={gifResetKey}
           onSelect={(url) => setFormData({ ...formData, gifUrl: url })}
         />
 

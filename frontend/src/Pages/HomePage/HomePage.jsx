@@ -148,17 +148,20 @@ export default function HomePage({ user, setUser, hoots, setHoots }) {
               </button>
             </div>
             <div className="seperator">
-             
               If you dont know where your going, go with your dawg
             </div>
             <Gallery />
             {/* <Destinations /> */}
             <Feature />
             <div className="seperator">
-              
               If you dont know what to say, talk about your dawg
             </div>
-            <HootFeature hoots={hoots} user={user} setHoots={setHoots} />
+     <HootFeature
+  hoots={hoots}
+  user={user}
+  setHoots={setHoots}
+  handleAddHoot={handleAddHoot}
+/>
 
             <div
               className="mobile-dog"

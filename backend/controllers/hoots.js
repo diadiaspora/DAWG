@@ -15,16 +15,39 @@ module.exports = {
 };
 
 async function create(req, res) {
+  
   try {
     const Profile = require("../models/profile");
-    const profile = await Profile.findOne({ author: req.user._id });
-    if (!profile) return res.status(404).json({ message: "Profile not found" });
+    let profile;
+
+    if (req.user) {
+      // Registered user: use their existing profile
+      profile = await Profile.findOne({ author: req.user._id });
+
+      if (!profile) {
+        return res.status(404).json({ message: "Profile not found" });
+      }
+    } else {
+      // Guest: find or create the shared Anonymous profile
+      profile = await Profile.findOne({ username: "Anonymous", author: null });
+
+if (!profile) {
+  profile = new Profile({
+    username: "Anonymous",
+  });
+}
+
+profile.username = "Anonymous";
+profile.avatar = "/dawgmoney.png";
+await profile.save();
+    }
 
     req.body.author = profile._id;
 
     if (req.file) {
       req.body.imageUrl = await uploadFile(req.file);
     }
+
     const hoot = await Hoot.create(req.body);
     await hoot.populate("author");
 
@@ -81,29 +104,59 @@ async function update(req, res) {
   }
 }
 
+
 async function comment(req, res) {
   try {
-    req.body.author = req.user._id;
+    const Profile = require("../models/profile");
+    let profile;
+
+    if (req.user) {
+      // Registered user
+      profile = await Profile.findOne({ author: req.user._id });
+
+      if (!profile) {
+        return res.status(404).json({ message: "Profile not found" });
+      }
+    } else {
+      // Anonymous guest
+      profile = await Profile.findOne({
+        username: "Anonymous",
+        author: null,
+      });
+
+      if (!profile) {
+        profile = new Profile({ username: "Anonymous" });
+      }
+
+      profile.username = "Anonymous";
+      profile.avatar = "/dawgmoney.png";
+      await profile.save();
+    }
 
     const hoot = await Hoot.findById(req.params.id);
 
-    const newComment = {
-      text: req.body.text,
-      author: req.body.author,
-      parentId: req.body.parentId || null, // 👈 Add this line
-    };
+    if (!hoot) {
+      return res.status(404).json({ message: "Hoot not found" });
+    }
 
-    hoot.comments.push(newComment);
+    hoot.comments.push({
+      text: req.body.text,
+      author: profile._id,
+      parentId: req.body.parentId || null,
+    });
+
     await hoot.save();
+    await hoot.populate("comments.author");
 
     const savedComment = hoot.comments[hoot.comments.length - 1];
-    savedComment._doc.author = req.user;
 
-    res.status(201).json(newComment);
+    res.status(201).json(savedComment);
   } catch (err) {
-    res.status(500).json({ err: err.message });
+    console.error("Error creating comment:", err);
+    res.status(500).json({ message: err.message });
   }
 }
+
 
 async function deleteHoot(req, res) {
   try {
@@ -122,19 +175,35 @@ async function deleteHoot(req, res) {
 
 async function likeHoot(req, res) {
   try {
-    const profileId = req.user._id;
-
     const hoot = await Hoot.findById(req.params.id);
-    if (!hoot) return res.status(404).json({ message: "Hoot not found" });
-
-    if (!hoot.likes.includes(profileId)) {
-      hoot.likes.push(profileId);
-      await hoot.save();
+    if (!hoot) {
+      return res.status(404).json({ message: "Hoot not found" });
     }
 
-    await hoot.populate("author"); // 🔥 Add this
+    if (req.user) {
+      // Registered user
+      const profileId = req.user._id;
 
-    res.status(200).json(hoot); // 🔥 Return full hoot
+      if (!hoot.likes.includes(profileId)) {
+        hoot.likes.push(profileId);
+      }
+    } else {
+      // Anonymous visitor
+      const guestId = req.headers["x-guest-id"];
+
+      if (!guestId) {
+        return res.status(400).json({ message: "Guest ID required" });
+      }
+
+      if (!hoot.guestLikes.includes(guestId)) {
+        hoot.guestLikes.push(guestId);
+      }
+    }
+
+    await hoot.save();
+    await hoot.populate("author");
+
+    res.status(200).json(hoot);
   } catch (err) {
     console.error("Error liking hoot:", err);
     res.status(500).json({ message: "Failed to like hoot" });
@@ -165,19 +234,41 @@ async function unlikeHoot(req, res) {
 async function likeComment(req, res) {
   try {
     const hoot = await Hoot.findById(req.params.hootId);
-    if (!hoot) return res.status(404).json({ message: "Hoot not found" });
-
-    const comment = hoot.comments.id(req.params.commentId);
-    if (!comment) return res.status(404).json({ message: "Comment not found" });
-
-    const userId = req.user._id;
-
-    if (!comment.likes.includes(userId)) {
-      comment.likes.push(userId);
-      await hoot.save();
+    if (!hoot) {
+      return res.status(404).json({ message: "Hoot not found" });
     }
 
-    res.status(200).json({ likes: comment.likes });
+    const comment = hoot.comments.id(req.params.commentId);
+    if (!comment) {
+      return res.status(404).json({ message: "Comment not found" });
+    }
+
+    if (req.user) {
+      // Registered user
+      const userId = req.user._id;
+
+      if (!comment.likes.includes(userId)) {
+        comment.likes.push(userId);
+      }
+    } else {
+      // Anonymous visitor
+      const guestId = req.headers["x-guest-id"];
+
+      if (!guestId) {
+        return res.status(400).json({ message: "Guest ID required" });
+      }
+
+      if (!comment.guestLikes.includes(guestId)) {
+        comment.guestLikes.push(guestId);
+      }
+    }
+
+    await hoot.save();
+
+    res.status(200).json({
+      likes: comment.likes,
+      guestLikes: comment.guestLikes,
+    });
   } catch (err) {
     console.error("Error liking comment:", err);
     res.status(500).json({ message: "Failed to like comment" });

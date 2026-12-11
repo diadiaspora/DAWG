@@ -1,6 +1,6 @@
 import { getToken } from "./authService";
 
-export default async function sendRequest(url, method = "GET", payload = null) {
+export default async function sendRequest(url, method = "GET", payload = null, extraHeaders = {}) {
   const options = { method };
 
   if (payload instanceof FormData) {
@@ -15,6 +15,11 @@ export default async function sendRequest(url, method = "GET", payload = null) {
 
     options.headers.Authorization = `Bearer ${token}`;
   }
+
+  options.headers = {
+    ...options.headers,
+    ...extraHeaders,
+  };
   const res = await fetch(url, options);
 
   if (res.ok) return res.json();

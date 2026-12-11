@@ -4,6 +4,7 @@ const logger = require("morgan");
 const app = express();
 
 require("dotenv").config();
+console.log("SECRET loaded:", Boolean(process.env.SECRET));
 
 require("./db");
 

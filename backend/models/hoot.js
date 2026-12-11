@@ -13,8 +13,9 @@ const commentSchema = new mongoose.Schema(
       default: null,
     },
     likes: [{ type: mongoose.Schema.Types.ObjectId, ref: "Profile" }],
+    guestLikes: [{ type: String }],
   },
-  { timestamps: true }
+  { timestamps: true },
 );
 
 const hootSchema = new mongoose.Schema(
@@ -72,9 +73,10 @@ const hootSchema = new mongoose.Schema(
     },
     comments: [commentSchema],
     likes: [{ type: mongoose.Schema.Types.ObjectId, ref: "Profile" }],
+    guestLikes: [{ type: String }],
   },
 
-  { timestamps: true }
+  { timestamps: true },
 );
 
 const Hoot = mongoose.model("Hoot", hootSchema);

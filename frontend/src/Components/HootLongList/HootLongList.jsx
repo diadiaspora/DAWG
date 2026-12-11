@@ -158,32 +158,39 @@ export default function HootLongList(props) {
                 <div
                   style={{ display: "flex", alignItems: "center", gap: "8px" }}
                 >
-                  {props.user && hoot.likes.includes(props.user._id) ? (
+                  {(props.user && hoot.likes.includes(props.user._id)) ||
+                  (hoot.guestLikes || []).includes(
+                    localStorage.getItem("dawgGuestId"),
+                  ) ? (
                     <FaHeart
-                      style={{ color: "red", cursor: "pointer" }}
+                      style={{
+                        color: "red",
+                        cursor: props.user ? "pointer" : "default",
+                      }}
                       onClick={async () => {
+                        if (!props.user) return;
+
                         const updated = await hootService.unlikeHoot(hoot._id);
-                        props.setHoots((prev) =>
-                          prev.map((h) => (h._id === updated._id ? updated : h))
-                        );
+                 setDisplayedHoots((prev) =>
+                   prev.map((h) => (h._id === updated._id ? updated : h)),
+                 );
                       }}
                     />
                   ) : (
                     <FaRegHeart
                       style={{ cursor: "pointer" }}
                       onClick={async () => {
-                        if (!props.user) {
-                          navigate("/login");
-                          return;
-                        }
                         const updated = await hootService.likeHoot(hoot._id);
-                        props.setHoots((prev) =>
-                          prev.map((h) => (h._id === updated._id ? updated : h))
-                        );
+                      setDisplayedHoots((prev) =>
+                        prev.map((h) => (h._id === updated._id ? updated : h)),
+                      );
                       }}
                     />
                   )}
-                  <span>{hoot.likes.length}</span>
+                  <span>
+                    {hoot.likes.length + (hoot.guestLikes?.length || 0)}
+                  </span>
+
                 </div>
                 <div style={{ marginLeft: "12px" }}>
                   <Link to={`/hoots/${hoot._id}`} className="comment-link">

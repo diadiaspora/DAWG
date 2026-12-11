@@ -1,11 +1,42 @@
 import { useState } from "react";
 import CommentForm from "../../Components/CommentForm/CommentForm";
 import NestedComments from "../NestedComments/NestedComments";
+import { FaHeart, FaRegHeart } from "react-icons/fa6";
+import * as hootService from "../../services/hootService";
 
-export default function CommentThread({ comment, handleAddComment }) {
+export default function CommentThread({
+  comment,
+  handleAddComment,
+  hootId,
+  user,
+}) {
   const [showReplyForm, setShowReplyForm] = useState(false);
+  const [localLikes, setLocalLikes] = useState(comment.likes || []);
+  const [localGuestLikes, setLocalGuestLikes] = useState(
+    comment.guestLikes || [],
+  );
 
   const toggleReplyForm = () => setShowReplyForm((prev) => !prev);
+
+const handleLikeComment = async () => {
+  try {
+    await hootService.likeComment(hootId, comment._id);
+
+    // Refresh the comment's like data without reloading the page
+    const updatedHoot = await hootService.show(hootId);
+
+    const updatedComment = updatedHoot.comments.find(
+      (item) => item._id === comment._id,
+    );
+
+    if (updatedComment) {
+setLocalLikes(updatedComment.likes || []);
+setLocalGuestLikes(updatedComment.guestLikes || []);
+    }
+  } catch (err) {
+    console.error("Failed to like comment:", err);
+  }
+};
 
   return (
     <article
@@ -26,6 +57,25 @@ export default function CommentThread({ comment, handleAddComment }) {
       </header>
 
       <p style={{ marginBottom: "8px" }}>{comment.text}</p>
+      <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+        {(user &&
+          localLikes.some(
+            (id) => (id._id || id).toString() === user._id.toString(),
+          )) ||
+        localGuestLikes.includes(localStorage.getItem("dawgGuestId")) ? (
+          <FaHeart
+            style={{ color: "red", cursor: user ? "pointer" : "default" }}
+            onClick={handleLikeComment}
+          />
+        ) : (
+          <FaRegHeart
+            style={{ cursor: "pointer" }}
+            onClick={handleLikeComment}
+          />
+        )}
+
+        <span>{localLikes.length + localGuestLikes.length}</span>
+      </div>
 
       <button
         onClick={toggleReplyForm}
@@ -60,6 +110,8 @@ export default function CommentThread({ comment, handleAddComment }) {
             comment={reply}
             handleAddComment={handleAddComment}
             depth={1}
+            hootId={hootId}
+            user={user}
           />
         ))}
       </div>
