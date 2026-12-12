@@ -100,7 +100,7 @@ const HootForm = (props) => {
           id="text-input"
           value={formData.text}
           onChange={handleChange}
-          className="custom-input"
+          className="custom-input-text"
         />
 
         <label htmlFor="category-input" className="label">
@@ -171,7 +171,7 @@ const HootForm = (props) => {
             borderWidth: "0px",
             color: "#fff",
             borderRadius: "50px",
-            marginTop: "16px",
+            marginTop: "0px",
           }}
         >
           SUBMIT

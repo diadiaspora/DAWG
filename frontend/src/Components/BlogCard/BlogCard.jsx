@@ -9,8 +9,8 @@ export default function BlogCard({ blog }) {
         alt={blog.title}
         style={{
           width: "100%",
-          borderTopLeftRadius: "7px",
-          borderTopRightRadius: "7px",
+          borderTopLeftRadius: "50px",
+          borderTopRightRadius: "50px",
         }}
       />
       <div style={{ marginLeft: "16px", marginRight: "16px" }}>
@@ -22,7 +22,7 @@ export default function BlogCard({ blog }) {
         </h2>
         <p
           className="truncate-text"
-          style={{ fontSize: "14px", textAlign: "justify" }}
+          style={{ fontSize: "14px", textAlign: "justify",  marginTop: "16px"  }}
         >
           {blog.excerpt}
         </p>

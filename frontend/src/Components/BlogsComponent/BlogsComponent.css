@@ -26,11 +26,12 @@
   overflow-y: hidden;
   display: flex;
   padding-bottom: 12px;
+  padding-top: 24px;
   -webkit-overflow-scrolling: touch;
   scroll-snap-type: x mandatory;
-  max-width: 1012px;
-  width: 1012px;
-  gap: 16px;
+  max-width: 1080px;
+  width: 1080px;
+  gap: 24px;
 }
 
 .blog-scroll-container::-webkit-scrollbar {
@@ -64,7 +65,7 @@
 .blogs-component-container {
   width: 100%;
   max-width: 1012px;
-  margin: 82px auto;
+  margin: 0px auto;
   padding: 0;
   width: 100vw;
   display: flex;

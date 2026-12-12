@@ -254,3 +254,16 @@ img {
   padding-left: 24px;
   padding-top: 24px;
 }
+
+.seperators{
+  height: 60px;
+  background-color: #57B6CC;
+  border-radius: 50px;
+  margin-bottom: 0px;
+  color: #15284E;
+  font-family: "Manrope", sans-serif;
+  font-weight: 800;
+  font-size: 20px;
+  padding-left: 24px;
+  padding-top: 24px;
+}

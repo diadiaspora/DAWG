@@ -150,18 +150,19 @@ export default function HomePage({ user, setUser, hoots, setHoots }) {
             <div className="seperator">
               If you dont know where your going, go with your dawg
             </div>
+            <Feature />
             <Gallery />
             {/* <Destinations /> */}
-            <Feature />
+
             <div className="seperator">
               If you dont know what to say, talk about your dawg
             </div>
-     <HootFeature
-  hoots={hoots}
-  user={user}
-  setHoots={setHoots}
-  handleAddHoot={handleAddHoot}
-/>
+            <HootFeature
+              hoots={hoots}
+              user={user}
+              setHoots={setHoots}
+              handleAddHoot={handleAddHoot}
+            />
 
             <div
               className="mobile-dog"
@@ -190,7 +191,7 @@ export default function HomePage({ user, setUser, hoots, setHoots }) {
               <h2>Heres What Everyone's Saying</h2>
               <button
                 style={{
-                  backgroundColor: "#4AA692",
+                  backgroundColor: "red",
                   borderWidth: "0px",
                   borderRadius: "7px",
                   color: "#000000",
@@ -205,6 +206,7 @@ export default function HomePage({ user, setUser, hoots, setHoots }) {
                 Post
               </button>
             </div>
+
             <HootLongList
               user={user}
               setUser={setUser}
@@ -212,6 +214,7 @@ export default function HomePage({ user, setUser, hoots, setHoots }) {
               setHoots={setHoots}
               handleAddHoot={handleAddHoot}
             />
+
             <div
               className="mobile-dog"
               style={{
@@ -253,6 +256,9 @@ export default function HomePage({ user, setUser, hoots, setHoots }) {
               >
                 View All
               </button>
+            </div>
+            <div className="seperators" style={{ marginTop: "24px" , marginBottom: "0px" }}>
+              If you dont know what to do, do it ffor your dawg
             </div>
             <BlogsComponent />
           </main>

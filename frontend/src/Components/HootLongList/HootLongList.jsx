@@ -25,37 +25,11 @@ export default function HootLongList(props) {
     }
   }, [props.hoots]);
 
-  const hootlong = (
-    <div className="hoot-long-header">
-      <h1>Heres What Everyone Saying</h1>
-      <Link to="/allposts">
-        <button
-          style={{
-            boxShadow: "0 4px 8px rgba(0, 0, 0, 0.2)",
-            borderWidth: "1px",
-            backgroundColor: hover ? "#4AA692" : "#ffffff",
-            width: "240px",
-            height: "44px",
-            fontWeight: "bold",
-            cursor: "pointer",
-            fontSize: "16px",
-            fontFamily: "Roboto",
-            borderColor: hover ? "#4AA692" : "#1E3769",
-            color: hover ? "#1E3769" : "#1E3769",
-            borderRadius: "7px",
-          }}
-          onMouseEnter={() => setHover(true)}
-          onMouseLeave={() => setHover(false)}
-        >
-          View Posts
-        </button>
-      </Link>
-    </div>
-  );
+
 
   return (
-    <div className="hootmargin" style={{ marginRight: "42px" }}>
-      {hootlong}
+    <div className="hootmargin" style={{ marginRight: "0px" }}>
+     
 
       <div className="visible">
         <div className="hoot-scroll-container">
@@ -64,9 +38,10 @@ export default function HootLongList(props) {
               key={hoot._id}
               style={{
                 borderStyle: "solid",
-                borderColor: "#BCC7D4",
+                borderColor: "#d3d3d3",
+                backgroundColor: "#ffffff",
                 borderWidth: "1px",
-                borderRadius: "7px",
+                borderRadius: "50px",
                 height: "380px",
                 minWidth: "320px",
                 maxWidth: "320px",
@@ -149,7 +124,7 @@ export default function HootLongList(props) {
                     width: "100%",
                     height: "150px",
                     objectFit: "cover",
-                    borderRadius: "6px",
+                    borderRadius: "25px",
                     marginBottom: "8px",
                   }}
                 />

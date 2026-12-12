@@ -6,8 +6,8 @@
 
 .hootmargin {
   width: 100%;
-  max-width: 1012px;
-  margin: 82px auto;
+  max-width: 1080px;
+  margin: 0px auto;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -60,18 +60,18 @@
 }
 
 .hoot-scroll-container::-webkit-scrollbar-thumb {
-  background-color: #1e3769;
+  background-color: #6C6B6B;
   border-radius: 4px;
   transition: background-color 0.3s ease;
 }
 
 .hoot-scroll-container:hover::-webkit-scrollbar-thumb {
-  background-color: #4aa692;
+  background-color: #6C6B6B;
 }
 
 .visible {
   width: 100%;
-  max-width: 1012px;
+  max-width: 1080px;
   margin: 0 auto;
   display: flex;
   justify-content: center;
@@ -83,7 +83,7 @@
   justify-content: start;
   align-items: start;
   width: 100%;
-  max-width: 1012px;
+  max-width: 1080px;
   margin-left: 0px;
   border: none;
   overflow-x: scroll;
@@ -93,21 +93,21 @@
 .hoot-card-link {
   text-decoration: none;
   color: inherit;
-  border: 1px solid #bcc7d4;
-  border-radius: 7px;
+  border: 1px solid #d3d3d3;
+  border-radius: 25px;
   padding: 16px;
   transition: border 0.2s ease, box-shadow 0.2s ease;
   margin-bottom: 8px;
 }
 
 .hoot-card-link:hover {
-  border-color: #4aa692;
-  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.1);
-  border-width: 2px;
+  border-color: #57B6CC;
+  
+  border-width: 1px;
 }
 
 .hoot-card {
-  border: 1px solid #bcc7d4;
+  border: 1px solid #d3d3d3;
   border-radius: 7px;
   padding: 12px;
   transition: background-color 0.2s ease;

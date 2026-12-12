@@ -18,7 +18,7 @@
 .cardi {
   height: 380px;
   width: 237px;
-  border-radius: 7px;
+  border-radius: 50px;
   border: 1px solid #bcc7d4;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 }

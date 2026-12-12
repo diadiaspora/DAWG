@@ -8,17 +8,14 @@
 
 }
 
-.custom-input:focus {
-    border: 1px solid #bcc7d4;
-height: 54px;
 
-}
 
 .custom-input:focus,
 .custom-input:focus-visible {
   border: 1px solid #57B6CC !important;
   outline: none !important;
   box-shadow: none !important;
+  height: 54px;
 }
 
 .custom-dropdown {
@@ -31,4 +28,20 @@ font-size: 14px !important;
 font-family: "Manrope", sans-serif;
 margin-top: 18px;
 margin-bottom: 6px;
+}
+
+.custom-input-text {
+    border: 1px solid #bcc7d4;
+  padding: 6px;
+  height: 140px;
+  border-radius: 25px !important;
+  outline: none;
+  transition: border-color 0.2s ease-in-out;
+}
+
+.custom-input-text:focus,
+.custom-input-text:focus-visible {
+  border: 1px solid #57B6CC !important;
+  outline: none !important;
+  box-shadow: none !important;
 }
