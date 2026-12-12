@@ -1,10 +1,12 @@
 .custom-input {
-  border: 1px solid #bcc7d4;
+  border: 1px solid #d3d3d3 !important;
   padding: 6px;
   height: 54px;
   border-radius: 50px !important;
   outline: none;
   transition: border-color 0.2s ease-in-out;
+    font-family: "Manrope", sans-serif;
+  background-color: #f9f9f9;
 
 }
 
@@ -22,6 +24,8 @@
    border: 1px solid #57B6CC !important;
    height: 44px;
    border-radius: 50px;
+   font-family: "Manrope", sans-serif;
+   background-color: #f9f9f9;
 }
 .label {
 font-size: 14px !important;
@@ -31,12 +35,14 @@ margin-bottom: 6px;
 }
 
 .custom-input-text {
-    border: 1px solid #bcc7d4;
+    border: 1px solid #d3d3d3;
   padding: 6px;
-  height: 140px;
+  height: 210px;
   border-radius: 25px !important;
   outline: none;
   transition: border-color 0.2s ease-in-out;
+  font-family: "Manrope", sans-serif;
+  background-color: #f9f9f9;
 }
 
 .custom-input-text:focus,
@@ -44,4 +50,16 @@ margin-bottom: 6px;
   border: 1px solid #57B6CC !important;
   outline: none !important;
   box-shadow: none !important;
+}
+
+.custom-dropdown,
+.custom-dropdown:hover,
+.custom-dropdown:focus,
+.custom-dropdown:focus-visible,
+.custom-dropdown:active {
+  border: 1px solid #57B6CC !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background-color: #f9f9f9 !important;
+  accent-color: #57B6CC;
 }

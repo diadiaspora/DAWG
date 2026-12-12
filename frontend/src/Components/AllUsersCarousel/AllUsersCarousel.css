@@ -4,9 +4,11 @@
   gap: 16px;
   overflow-x: auto;
   scroll-behavior: smooth;
-  padding: 8px;
-background-color: transparent;
-  border-radius: 50px;
+  padding: 20px 0 20px;
+  margin-top: 0px;
+  margin-bottom: 0px;
+  background-color: transparent;
+  border-radius: 0px;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
   -ms-overflow-style: none;

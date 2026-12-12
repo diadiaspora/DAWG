@@ -14,7 +14,8 @@ const HootForm = (props) => {
 
   const [gifResetKey, setGifResetKey] = useState(0);
   const [successMessage, setSuccessMessage] = useState("");
-  
+  const hasLink = /(https?:\/\/[^\s]+|www\.[^\s]+)/i.test(formData.text);
+
   const handleChange = (evt) => {
     setFormData({ ...formData, [evt.target.name]: evt.target.value });
   };
@@ -72,7 +73,7 @@ const HootForm = (props) => {
             marginTop: "0px",
             fontFamily: "Manrope, sans-serif",
             fontWeight: "800",
-            fontSize: "24px",
+            fontSize: "18px",
           }}
         >
           Create a Post
@@ -102,6 +103,18 @@ const HootForm = (props) => {
           onChange={handleChange}
           className="custom-input-text"
         />
+        {hasLink && (
+          <p
+            style={{
+              color: "#57B6CC",
+              fontSize: "12px",
+              fontFamily: "Manrope, sans-serif",
+              marginTop: "6px",
+            }}
+          >
+            <span>✓</span> Link detected in your post
+          </p>
+        )}
 
         <label htmlFor="category-input" className="label">
           Category
@@ -172,9 +185,11 @@ const HootForm = (props) => {
             color: "#fff",
             borderRadius: "50px",
             marginTop: "0px",
+            fonFamily: "Manrope, sans-serif",
+            fontSize: "16px",
           }}
         >
-          SUBMIT
+          Submit
         </button>
         {successMessage && (
           <p

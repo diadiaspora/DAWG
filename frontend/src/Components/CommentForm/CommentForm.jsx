@@ -28,7 +28,7 @@ const CommentForm = ({ handleAddComment, parentId = null, onCancel }) => {
   return (
     <form
       onSubmit={handleSubmit}
-      style={{ marginLeft: parentId ? "60px" : "42px", marginBottom: "0px" }}
+      style={{ marginLeft: parentId ? "60px" : "0px", marginBottom: "0px" }}
     >
       <div>
         <label htmlFor="text-input" hidden>
@@ -40,7 +40,7 @@ const CommentForm = ({ handleAddComment, parentId = null, onCancel }) => {
             display: "flex",
             flexDirection: isMobile ? "column" : "row",
             width: "100%",
-            marginLeft: "-40px",
+            marginLeft: "0px",
             gap: isMobile ? "8px" : "0",
           }}
         >
@@ -54,7 +54,8 @@ const CommentForm = ({ handleAddComment, parentId = null, onCancel }) => {
             style={{
               flex: 1,
               borderWidth: "1px",
-              borderColor: "#6C6B6B",
+              borderColor: "#d3d3d3",
+              backgroundColor: "#F9F9F9",
               padding: "8px",
               borderRadius: "50px",
               width: isMobile ? "calc(100% + 20px)" : "auto",

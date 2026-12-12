@@ -44,8 +44,8 @@
   width: 746px;
   min-width: 0;
   min-height: 550px;
-  height: 600px;
-  max-height: 600px;
+  height: 650px;
+  max-height: 650px;
   flex: 0 0 746px;
   overflow-y: auto;
   overflow-x: hidden;
@@ -76,7 +76,7 @@
 }
 
 .style:hover::-webkit-scrollbar-thumb {
-  background-color: #6C6B6B;
+  background-color: #d3d3d3;
 }
 
 .featcard {
@@ -96,7 +96,7 @@
   min-width: 0;
   flex: 0 0 310px;
  
-  height: 600px;
+  height: 650px;
   margin: 0 !important;
   padding: 0px;
   border-radius: 50px;
@@ -173,6 +173,7 @@ overflow-x: hidden;
   border-radius: 20px;
   padding: 12px;
   margin-top: -10px;
+  background-color: #F9F9F9;
 
 }
 
@@ -217,4 +218,9 @@ overflow-x: hidden;
     gap: 24px;
     margin: 0;
   }
+}
+
+.comment-link .icon.hover {
+  fill: #57B6CC !important;
+  color: #57B6CC !important;
 }

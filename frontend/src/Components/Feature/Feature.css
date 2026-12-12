@@ -25,15 +25,19 @@
 }
 
 .start-planning {
+  font-family: "Manrope", sans-serif;
   position: absolute;
   bottom: 24px;
   left: 24px;
   padding: 12px 24px;
   background-color: #1e3769;
   color: white;
-  border: none;
-  border-radius: 7px;
+   border: 3px solid #1e3769;
+  border-radius: 50px;
   cursor: pointer;
+  font-size: 16px;
+  width: 700px;
+  font-weight: 700;
   font-size: 16px;
 }
 

@@ -71,57 +71,72 @@ export default function AllUsersCarousel() {
             <div
               style={{
                 display: "flex",
+                width: "100%",
+                boxSizing: "border-box",
                 marginBottom: "6px",
+                alignItems: "center",
                 justifyContent: "flex-start",
+                overflow: "hidden",
               }}
             >
               <img
                 src={img.avatarUrl}
                 alt="avatar"
                 style={{
-                  marginLeft: "-73px",
-                  width: "24px",
-                  height: "24px",
+                  marginLeft: "0px",
+                  width: "32px",
+                  height: "32px",
                   borderRadius: "150%",
                   objectFit: "cover",
-                  marginBottom: "4px",
+                  marginBottom: "0px",
                 }}
               />
               <div
                 style={{
                   fontWeight: "bold",
-                  fontSize: "14px",
+                  fontSize: "18px",
                   color: "#000000",
                   marginLeft: "8px",
-                  marginTop: "3px",
+                  marginTop: "0px",
                   fontFamily: "Manrope, sans-serif",
                 }}
               >
-                {img.username}
+                {img.username?.charAt(0).toUpperCase() + img.username?.slice(1)}
               </div>
               <div
                 style={{
-                  marginTop: "4px",
+                  marginTop: "0px",
                   fontWeight: "bold",
                   marginLeft: "6px",
-                  fontSize: "14px",
-                  fontFamily: "Manrope, sans-serif",
+                
                 }}
               >
-                <IoIosHeart />
-                's'
+                <div style={{ display: "flex" }}>
+                  <IoIosHeart size={18} color="red" />
+                  <div
+                    style={{
+                      marginTop: "0px",
+                      fontWeight: "bold",
+                      marginLeft: "0px",
+                      fontSize: "18px",
+                      fontFamily: "Manrope, sans-serif",
+                    }}
+                  >
+                    's
+                  </div>
+                </div>
               </div>
               <div
                 style={{
                   fontFamily: "Manrope, sans-serif",
                   fontWeight: "bold",
-                  fontSize: "14px",
+                  fontSize: "18px",
                   color: "#000000",
                   marginLeft: "4px",
-                  marginTop: "3px",
+                  marginTop: "0px",
                 }}
               >
-                {img.petName}
+                {img.petName?.charAt(0).toUpperCase() + img.petName?.slice(1)}
               </div>
             </div>
 
@@ -129,10 +144,10 @@ export default function AllUsersCarousel() {
               src={img.imageUrl}
               alt={`Gallery image ${idx + 1}`}
               style={{
-                height: "200px",
+                height: "260px",
                 width: "100%",
                 borderRadius: "20px",
-               
+
                 objectFit: "cover",
                 cursor: "pointer",
                 userSelect: "none",

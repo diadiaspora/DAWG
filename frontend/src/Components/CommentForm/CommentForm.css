@@ -19,13 +19,14 @@
 }
 
 .comment-btn {
-  font-family: Roboto, Helvetica, sans-serif;
-  background-color: #15284d;
-   border: 2px solid #15284d;
+  font-family: "Manrope", sans-serif;
+  background-color: #1E3769;
+   border: 2px solid #1E3769;
   height: 44px;
-  padding: 12px;
+  padding: 0px;
   color: #ffffff;
   border-radius: 50px;
+    font-weight: 700;
   font-size: 16px;
   transition: all 0.3s ease;
   cursor: pointer;

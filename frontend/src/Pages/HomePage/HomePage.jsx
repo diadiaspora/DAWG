@@ -50,11 +50,11 @@ export default function HomePage({ user, setUser, hoots, setHoots }) {
           <div className="header-wrapper">
             <Header user={user} setUser={setUser} />
           </div>
-          <div className="mobile-only flight-wrapper">
+          {/* <div className="mobile-only flight-wrapper">
             <div>
               <FlightMobile />
             </div>
-          </div>
+          </div> */}
           <SearchComponent />
         </div>
 

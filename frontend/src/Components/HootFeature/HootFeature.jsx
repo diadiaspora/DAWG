@@ -8,6 +8,7 @@ import CommentTree from "../CommentTree/CommentTree";
 import CommentThread from "../CommentThread/CommentThread";
 import HootForm from "../HootForm/HootForm";
 import "./HootFeature.css";
+import LinkifyText from "../LinkifyText/LinkifyText";
 
 export default function HootFeature(props) {
   const [featuredHoot, setFeaturedHoot] = useState(null);
@@ -78,7 +79,7 @@ export default function HootFeature(props) {
           <div key={featuredHoot._id} className="featcard">
             <header
               style={{
-                marginBottom: "8px",
+                marginBottom: "18px",
                 display: "flex",
                 alignItems: "center",
               }}
@@ -94,15 +95,39 @@ export default function HootFeature(props) {
                   height: "32px",
                   borderRadius: "50%",
                   objectFit: "cover",
+                  border: "1px solid #d3d3d3",
                 }}
               />
 
-              <p style={{ fontSize: "16px", marginLeft: "6px" }}>
-                <strong>{featuredHoot.author?.username || "Anonymous"}</strong>
+              <p
+                style={{
+                  fontWeight: "bold",
+                  fontSize: "18px",
+                  color: "#000000",
+                  marginLeft: "6px",
+                  marginTop: "0px",
+                  fontFamily: "Manrope, sans-serif",
+                }}
+              >
+                <strong>
+                  {featuredHoot.author?.username
+                    ? featuredHoot.author.username.charAt(0).toUpperCase() +
+                      featuredHoot.author.username.slice(1)
+                    : "Anonymous"}
+                </strong>
               </p>
 
               <div style={{ marginLeft: "auto" }}>
-                <p style={{ fontSize: "12px" }}>
+                <p
+                  style={{
+                    fontWeight: "bold",
+                    fontSize: "18px",
+                    color: "#000000",
+                    marginLeft: "6px",
+                    marginTop: "0px",
+                    fontFamily: "Manrope, sans-serif",
+                  }}
+                >
                   {new Date(featuredHoot.createdAt).toLocaleDateString(
                     "en-US",
                     {
@@ -124,12 +149,25 @@ export default function HootFeature(props) {
                   height: featuredHoot.gifUrl ? "126px" : "276px",
                 }}
               >
-                <h2 style={{ fontSize: "18px", margin: "0" }}>
+                <h2
+                  style={{
+                    fontWeight: "bold",
+                    fontSize: "16px",
+                    color: "#000000",
+
+                    fontFamily: "Manrope, sans-serif",
+                  }}
+                >
                   {featuredHoot.title}
                 </h2>
 
                 <p
                   style={{
+                    fontWeight: "500",
+                    fontSize: "14px",
+                    color: "#000000",
+
+                    fontFamily: "Manrope, sans-serif",
                     margin: 0,
                     lineHeight: "1.5em",
                     overflow: "hidden",
@@ -151,7 +189,7 @@ export default function HootFeature(props) {
                 alt="GIF"
                 style={{
                   width: "100%",
-                  height: "300px",
+                  height: "350px",
                   objectFit: "cover",
                   borderRadius: "20px",
                   marginTop: "8px",
@@ -164,6 +202,7 @@ export default function HootFeature(props) {
                 display: "flex",
                 justifyContent: "flex-end",
                 marginTop: "12px",
+                marginBottom: "12px",
               }}
             >
               <div
@@ -171,6 +210,8 @@ export default function HootFeature(props) {
                   display: "flex",
                   alignItems: "center",
                   gap: "8px",
+                  fontSize: "16px",
+                  fontFamily: "Manrope, sans-serif",
                 }}
               >
                 {(props.user && featuredHoot.likes.includes(props.user._id)) ||
@@ -189,8 +230,6 @@ export default function HootFeature(props) {
                         featuredHoot._id,
                       );
 
-                  
-
                       setFeaturedHoot(updated);
                     }}
                   />
@@ -202,12 +241,17 @@ export default function HootFeature(props) {
                         featuredHoot._id,
                       );
 
-               setFeaturedHoot(updated);
+                      setFeaturedHoot(updated);
                     }}
                   />
                 )}
 
-                <span>
+                <span
+                  style={{
+                    fontSize: "16px",
+                    fontFamily: "Manrope, sans-serif",
+                  }}
+                >
                   {featuredHoot.likes.length +
                     (featuredHoot.guestLikes?.length || 0)}
                 </span>
@@ -222,7 +266,13 @@ export default function HootFeature(props) {
                   <FaComment className="icon hover" />
                 </Link>
 
-                <span style={{ marginLeft: "6px", fontSize: "16px" }}>
+                <span
+                  style={{
+                    marginLeft: "6px",
+                    fontSize: "16px",
+                    fontFamily: "Manrope, sans-serif",
+                  }}
+                >
                   {featuredHoot.comments.length}
                 </span>
               </div>

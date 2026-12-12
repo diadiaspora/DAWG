@@ -50,13 +50,30 @@ setLocalGuestLikes(updatedComment.guestLikes || []);
       }}
     >
       <header>
-        <p style={{ fontSize: "14px", marginBottom: "6px" }}>
+        <p
+          style={{
+            fontSize: "14px",
+            marginBottom: "12px",
+            fontSize: "16px",
+            fontFamily: "Manrope, sans-serif",
+            fontWeight: "700",
+          }}
+        >
           <strong>{comment.author?.name || "Anonymous"}</strong> —{" "}
           {new Date(comment.createdAt).toLocaleDateString()}
         </p>
       </header>
 
-      <p style={{ marginBottom: "8px" }}>{comment.text}</p>
+      <p
+        style={{
+          marginBottom: "8px",
+          fontSize: "14px",
+          fontFamily: "Manrope, sans-serif",
+          fontWeight: 500,
+        }}
+      >
+        {comment.text}
+      </p>
       <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
         {(user &&
           localLikes.some(
@@ -80,13 +97,14 @@ setLocalGuestLikes(updatedComment.guestLikes || []);
       <button
         onClick={toggleReplyForm}
         style={{
-          fontSize: "14px",
+          fontSize: "12px",
           background: "none",
           border: "none",
           color: "#1E3769",
           cursor: "pointer",
           padding: 0,
           fontFamily: "Manrope, sans-serif",
+          fontWeight: 600,
         }}
       >
         {showReplyForm ? "Cancel" : "Reply"}

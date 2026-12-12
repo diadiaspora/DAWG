@@ -4,6 +4,7 @@ import HootForm from "../../Components/HootForm/HootForm";
 import CommentForm from "../CommentForm/CommentForm";
 import CommentTree from "../CommentTree/CommentTree";
 import CommentThread from "../CommentThread/CommentThread";
+import LinkifyText from "../LinkifyText/LinkifyText";
 
 const HootDetails = ({ hootId, user, setUser }) => {
   const [hoot, setHoot] = useState(null);
@@ -89,7 +90,6 @@ const HootDetails = ({ hootId, user, setUser }) => {
                     width: "100%",
                     display: "flex",
                     justifyContent: "center",
-                   
                   }}
                 >
                   <img
@@ -108,7 +108,9 @@ const HootDetails = ({ hootId, user, setUser }) => {
               )}
               <div style={{ marginLeft: "40px" }}>
                 <h1>{hoot.title}</h1>
-                <p>{hoot.text}</p>
+                <p>
+                  <LinkifyText text={hoot.text || ""} />
+                </p>
               </div>
               <CommentForm
                 handleAddComment={handleAddComment}

@@ -60,13 +60,13 @@
 }
 
 .hoot-scroll-container::-webkit-scrollbar-thumb {
-  background-color: #6C6B6B;
+  background-color: #d3d3d3;
   border-radius: 4px;
   transition: background-color 0.3s ease;
 }
 
 .hoot-scroll-container:hover::-webkit-scrollbar-thumb {
-  background-color: #6C6B6B;
+  background-color: #d3d3d3;
 }
 
 .visible {
@@ -77,6 +77,7 @@
   justify-content: center;
   align-items: center;
 }
+
 .hoot-scroll-container {
   display: flex;
   gap: 16px;
@@ -85,9 +86,11 @@
   width: 100%;
   max-width: 1080px;
   margin-left: 0px;
+  margin-top: -12px;
+  margin-bottom: -12px;
   border: none;
   overflow-x: scroll;
-  padding-bottom: 21px;
+  padding: 12px 0px 33px;
 }
 
 .hoot-card-link {
@@ -98,6 +101,13 @@
   padding: 16px;
   transition: border 0.2s ease, box-shadow 0.2s ease;
   margin-bottom: 8px;
+  background-color: #f9f9f9;
+  height: 140px;
+  min-height: 140px;
+  max-height: 140px;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  overflow: hidden;
 }
 
 .hoot-card-link:hover {
@@ -120,7 +130,7 @@
 .hoot-card-link:hover {
   color: #000000;
   text-decoration: none;
-  background-color: #f2f4f7;
+  background-color: #f9f9f9;
 }
 
 .hoot-container:hover {
@@ -133,24 +143,28 @@
   color: #ffffff;
   font-size: 18px;
 }
-
 .hoot-card-text {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 4;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .hoot-card-text h2 {
-  font-size: 18px;
+  font-size: 16px;
   margin: 0;
   line-height: 1.3em;
+    font-weight: 800 !important;
+  font-size: 14px !important;
+  color: #000000 !important;
+ font-family: "Manrope", sans-serif !important;
 }
 
 .hoot-card-text p {
   margin: 0;
   line-height: 1.5em;
+    font-weight: 500 !important;
+  font-size: 14px !important;
+  color: #000000 !important;
+ font-family: "Manrope", sans-serif !important;
 }
 
 .comment-link {
