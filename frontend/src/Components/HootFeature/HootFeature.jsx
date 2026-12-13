@@ -341,14 +341,15 @@ export default function HootFeature(props) {
           </div>
           <div
             style={{
-              backgroundColor: "#1E3769",
+              backgroundColor: "transparent",
               borderRadius: "50px",
               width: "310px",
               display: "flex",
               justifyContent: "center",
               alignItems: "center",
               height: "270px",
-              marginTop: "24px",
+              marginTop: "0px",
+              padding: "0px",
             }}
           >
             <div
