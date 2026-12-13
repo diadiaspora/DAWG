@@ -44,8 +44,8 @@
   width: 746px;
   min-width: 0;
   min-height: 550px;
-  height: 650px;
-  max-height: 650px;
+  height: 860px;
+  max-height: 860px;
   flex: 0 0 746px;
   overflow-y: auto;
   overflow-x: hidden;
@@ -223,4 +223,11 @@ overflow-x: hidden;
 .comment-link .icon.hover {
   fill: #57B6CC !important;
   color: #57B6CC !important;
+}
+
+.widget {
+  width: 300px;
+  height: 250px;
+  overflow: hidden;
+  border-radius: 50px;
 }

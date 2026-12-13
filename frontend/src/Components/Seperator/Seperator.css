@@ -1,0 +1,21 @@
+.seperatorz {
+    display: flex;
+    justify-content: space-between;
+  height: 60px;
+  background-color: transparent;
+  border-radius: 50px;
+margin-bottom: 24px;
+  color: #15284E;
+  font-family: "Manrope", sans-serif;
+  font-weight: 800;
+  font-size: 20px;
+  
+
+}
+
+.seperatorz {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+}

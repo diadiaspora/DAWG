@@ -13,6 +13,7 @@ import HeaderCarousel from "../../Components/HeaderCarousel/HeaderCarousel";
 import MobileCarousel from "../../Components/MobileCarousel/MobileCarousel";
 import Destinations from "../../Components/Destinations/Destinations";
 import Feature from "../../Components/Feature/Feature";
+import Seperator from "../../Components/Seperator/Seperator";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import "./HomePage.css";
@@ -163,6 +164,7 @@ export default function HomePage({ user, setUser, hoots, setHoots }) {
               setHoots={setHoots}
               handleAddHoot={handleAddHoot}
             />
+        
 
             <div
               className="mobile-dog"

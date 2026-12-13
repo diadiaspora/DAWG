@@ -3,7 +3,7 @@ import SafeTravel from "../Components/Blogs/SafeTravel";
 export const blogPosts = [
   {
     id: "SafeTravel",
-    title: "Safe Journeys: Essential Tips for Stress-Free Pet Travel",
+    title: "Essential Tips for Stress-Free Pet Travel",
     excerpt:
       "Everything you need to know about packing, planning, and flying with your furry friend.",
     content: <SafeTravel />,

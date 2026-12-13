@@ -75,49 +75,31 @@ export default function HootFeature(props) {
   return (
     <div className="hoot-feature">
       <div className="feature-card">
-        <div className="style">
-          <div key={featuredHoot._id} className="featcard">
-            <header
-              style={{
-                marginBottom: "18px",
-                display: "flex",
-                alignItems: "center",
-              }}
-            >
-              <img
-                src={
-                  featuredHoot.author?.avatar ||
-                  "https://i.ibb.co/5x5Td7ks/av-1.png"
-                }
-                alt="Author avatar"
+        <div className="left">
+          <div className="style">
+            <div key={featuredHoot._id} className="featcard">
+              <header
                 style={{
-                  width: "32px",
-                  height: "32px",
-                  borderRadius: "50%",
-                  objectFit: "cover",
-                  border: "1px solid #d3d3d3",
-                }}
-              />
-
-              <p
-                style={{
-                  fontWeight: "bold",
-                  fontSize: "18px",
-                  color: "#000000",
-                  marginLeft: "6px",
-                  marginTop: "0px",
-                  fontFamily: "Manrope, sans-serif",
+                  marginBottom: "18px",
+                  display: "flex",
+                  alignItems: "center",
                 }}
               >
-                <strong>
-                  {featuredHoot.author?.username
-                    ? featuredHoot.author.username.charAt(0).toUpperCase() +
-                      featuredHoot.author.username.slice(1)
-                    : "Anonymous"}
-                </strong>
-              </p>
+                <img
+                  src={
+                    featuredHoot.author?.avatar ||
+                    "https://i.ibb.co/5x5Td7ks/av-1.png"
+                  }
+                  alt="Author avatar"
+                  style={{
+                    width: "32px",
+                    height: "32px",
+                    borderRadius: "50%",
+                    objectFit: "cover",
+                    border: "1px solid #d3d3d3",
+                  }}
+                />
 
-              <div style={{ marginLeft: "auto" }}>
                 <p
                   style={{
                     fontWeight: "bold",
@@ -128,196 +110,279 @@ export default function HootFeature(props) {
                     fontFamily: "Manrope, sans-serif",
                   }}
                 >
-                  {new Date(featuredHoot.createdAt).toLocaleDateString(
-                    "en-US",
-                    {
-                      month: "short",
-                      day: "numeric",
-                    },
-                  )}
+                  <strong>
+                    {featuredHoot.author?.username
+                      ? featuredHoot.author.username.charAt(0).toUpperCase() +
+                        featuredHoot.author.username.slice(1)
+                      : "Anonymous"}
+                  </strong>
                 </p>
-              </div>
-            </header>
 
-            <Link
-              to={`/hoots/${featuredHoot._id}`}
-              style={{ textDecoration: "none", color: "inherit" }}
-            >
-              <div
-                className="hoot-content"
-                style={{
-                  height: featuredHoot.gifUrl ? "126px" : "276px",
-                }}
+                <div style={{ marginLeft: "auto" }}>
+                  <p
+                    style={{
+                      fontWeight: "bold",
+                      fontSize: "18px",
+                      color: "#000000",
+                      marginLeft: "6px",
+                      marginTop: "0px",
+                      fontFamily: "Manrope, sans-serif",
+                    }}
+                  >
+                    {new Date(featuredHoot.createdAt).toLocaleDateString(
+                      "en-US",
+                      {
+                        month: "short",
+                        day: "numeric",
+                      },
+                    )}
+                  </p>
+                </div>
+              </header>
+
+              <Link
+                to={`/hoots/${featuredHoot._id}`}
+                style={{ textDecoration: "none", color: "inherit" }}
               >
-                <h2
+                <div
+                  className="hoot-content"
                   style={{
-                    fontWeight: "bold",
-                    fontSize: "16px",
-                    color: "#000000",
-
-                    fontFamily: "Manrope, sans-serif",
+                    height: featuredHoot.gifUrl ? "200px" : "276px",
                   }}
                 >
-                  {featuredHoot.title}
-                </h2>
+                  <h2
+                    style={{
+                      fontWeight: "bold",
+                      fontSize: "16px",
+                      color: "#000000",
 
-                <p
+                      fontFamily: "Manrope, sans-serif",
+                    }}
+                  >
+                    {featuredHoot.title}
+                  </h2>
+
+                  <p
+                    style={{
+                      fontWeight: "500",
+                      fontSize: "14px",
+                      color: "#000000",
+
+                      fontFamily: "Manrope, sans-serif",
+                      margin: 0,
+                      lineHeight: "1.5em",
+                      overflow: "hidden",
+                      textOverflow: "ellipsis",
+                      display: "-webkit-box",
+                      WebkitBoxOrient: "vertical",
+                      WebkitLineClamp: featuredHoot.gifUrl ? 7 : 10,
+                      maxHeight: featuredHoot.gifUrl ? "11em" : "15em",
+                    }}
+                  >
+                    {featuredHoot.text}
+                  </p>
+                </div>
+              </Link>
+
+              {featuredHoot.gifUrl && (
+                <img
+                  src={featuredHoot.gifUrl}
+                  alt="GIF"
                   style={{
-                    fontWeight: "500",
-                    fontSize: "14px",
-                    color: "#000000",
-
-                    fontFamily: "Manrope, sans-serif",
-                    margin: 0,
-                    lineHeight: "1.5em",
-                    overflow: "hidden",
-                    textOverflow: "ellipsis",
-                    display: "-webkit-box",
-                    WebkitBoxOrient: "vertical",
-                    WebkitLineClamp: featuredHoot.gifUrl ? 3 : 10,
-                    maxHeight: featuredHoot.gifUrl ? "4.5em" : "15em",
+                    width: "100%",
+                    height: "400px",
+                    objectFit: "cover",
+                    borderRadius: "20px",
+                    marginTop: "8px",
                   }}
-                >
-                  {featuredHoot.text}
-                </p>
-              </div>
-            </Link>
+                />
+              )}
 
-            {featuredHoot.gifUrl && (
-              <img
-                src={featuredHoot.gifUrl}
-                alt="GIF"
-                style={{
-                  width: "100%",
-                  height: "350px",
-                  objectFit: "cover",
-                  borderRadius: "20px",
-                  marginTop: "8px",
-                }}
-              />
-            )}
-
-            <div
-              style={{
-                display: "flex",
-                justifyContent: "flex-end",
-                marginTop: "12px",
-                marginBottom: "12px",
-              }}
-            >
               <div
                 style={{
                   display: "flex",
-                  alignItems: "center",
-                  gap: "8px",
-                  fontSize: "16px",
-                  fontFamily: "Manrope, sans-serif",
+                  justifyContent: "flex-end",
+                  marginTop: "12px",
+                  marginBottom: "12px",
                 }}
               >
-                {(props.user && featuredHoot.likes.includes(props.user._id)) ||
-                (featuredHoot.guestLikes || []).includes(
-                  localStorage.getItem("dawgGuestId"),
-                ) ? (
-                  <FaHeart
-                    style={{
-                      color: "red",
-                      cursor: props.user ? "pointer" : "default",
-                    }}
-                    onClick={async () => {
-                      if (!props.user) return;
-
-                      const updated = await hootService.unlikeHoot(
-                        featuredHoot._id,
-                      );
-
-                      setFeaturedHoot(updated);
-                    }}
-                  />
-                ) : (
-                  <FaRegHeart
-                    style={{ cursor: "pointer" }}
-                    onClick={async () => {
-                      const updated = await hootService.likeHoot(
-                        featuredHoot._id,
-                      );
-
-                      setFeaturedHoot(updated);
-                    }}
-                  />
-                )}
-
-                <span
+                <div
                   style={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "8px",
                     fontSize: "16px",
                     fontFamily: "Manrope, sans-serif",
                   }}
                 >
-                  {featuredHoot.likes.length +
-                    (featuredHoot.guestLikes?.length || 0)}
-                </span>
-              </div>
+                  {(props.user &&
+                    featuredHoot.likes.includes(props.user._id)) ||
+                  (featuredHoot.guestLikes || []).includes(
+                    localStorage.getItem("dawgGuestId"),
+                  ) ? (
+                    <FaHeart
+                      style={{
+                        color: "red",
+                        cursor: props.user ? "pointer" : "default",
+                      }}
+                      onClick={async () => {
+                        if (!props.user) return;
 
-              <div style={{ marginLeft: "12px" }}>
-                <Link
-                  to={`/hoots/${featuredHoot._id}`}
-                  className="comment-link"
-                >
-                  <FaRegComment className="icon default" />
-                  <FaComment className="icon hover" />
-                </Link>
+                        const updated = await hootService.unlikeHoot(
+                          featuredHoot._id,
+                        );
 
-                <span
-                  style={{
-                    marginLeft: "6px",
-                    fontSize: "16px",
-                    fontFamily: "Manrope, sans-serif",
-                  }}
-                >
-                  {featuredHoot.comments.length}
-                </span>
-              </div>
-            </div>
-
-            <CommentForm handleAddComment={handleAddComment} parentId={null} />
-
-            <div style={{ marginTop: "16px" }}>
-              {nestedComments.length > 0 ? (
-                nestedComments
-                  .slice(0, 2)
-                  .map((comment) => (
-                    <CommentThread
-                      key={comment._id}
-                      comment={comment}
-                      handleAddComment={handleAddComment}
-                      hootId={featuredHoot._id}
-                      user={props.user}
+                        setFeaturedHoot(updated);
+                      }}
                     />
-                  ))
-              ) : (
-                <p
-                  style={{
-                    fontSize: "14px",
-                    color: "#888",
-                    fontStyle: "italic",
-                  }}
-                >
-                  No comments yet.
-                </p>
-              )}
+                  ) : (
+                    <FaRegHeart
+                      style={{ cursor: "pointer" }}
+                      onClick={async () => {
+                        const updated = await hootService.likeHoot(
+                          featuredHoot._id,
+                        );
+
+                        setFeaturedHoot(updated);
+                      }}
+                    />
+                  )}
+
+                  <span
+                    style={{
+                      fontSize: "16px",
+                      fontFamily: "Manrope, sans-serif",
+                    }}
+                  >
+                    {featuredHoot.likes.length +
+                      (featuredHoot.guestLikes?.length || 0)}
+                  </span>
+                </div>
+
+                <div style={{ marginLeft: "12px" }}>
+                  <Link
+                    to={`/hoots/${featuredHoot._id}`}
+                    className="comment-link"
+                  >
+                    <FaRegComment className="icon default" />
+                    <FaComment className="icon hover" />
+                  </Link>
+
+                  <span
+                    style={{
+                      marginLeft: "6px",
+                      fontSize: "16px",
+                      fontFamily: "Manrope, sans-serif",
+                    }}
+                  >
+                    {featuredHoot.comments.length}
+                  </span>
+                </div>
+              </div>
+
+              <CommentForm
+                handleAddComment={handleAddComment}
+                parentId={null}
+              />
+
+              <div style={{ marginTop: "16px" }}>
+                {nestedComments.length > 0 ? (
+                  nestedComments
+                    .slice(0, 2)
+                    .map((comment) => (
+                      <CommentThread
+                        key={comment._id}
+                        comment={comment}
+                        handleAddComment={handleAddComment}
+                        hootId={featuredHoot._id}
+                        user={props.user}
+                      />
+                    ))
+                ) : (
+                  <p
+                    style={{
+                      fontSize: "14px",
+                      color: "#888",
+                      fontStyle: "italic",
+                    }}
+                  >
+                    No comments yet.
+                  </p>
+                )}
+              </div>
             </div>
           </div>
+          <div>
+            <button
+              style={{
+                width: "746px",
+                height: "60px",
+                borderRadius: "50px",
+                marginTop: "24px",
+                backgroundColor: "#1E3769",
+                borderColor: "#1E3769",
+              }}
+            >
+              View All Posts
+            </button>
+          </div>
         </div>
+        <div>
+          <div
+            className="flightdeals"
+            style={{
+              borderRadius: "50px",
+              padding: "0px",
+              width: "310px",
+              marginLeft: "12px",
+            }}
+          >
+            <HootForm handleAddHoot={props.handleAddHoot} />
+          </div>
+          <div
+            style={{
+              backgroundColor: "#1E3769",
+              borderRadius: "50px",
+              width: "310px",
+              display: "flex",
+              justifyContent: "center",
+              alignItems: "center",
+              height: "270px",
+              marginTop: "24px",
+            }}
+          >
+            <div
+              className="widget"
+              ref={(element) => {
+                if (element && !element.dataset.initialized) {
+                  element.dataset.initialized = "true";
 
-        <div
-          className="flightdeals"
-          style={{
-            borderRadius: "50px",
-            padding: "0px",
-            width: "310px",
-            marginLeft: "12px",
-          }}
+                  element.innerHTML = `
+        <ins
+          class="klk-aff-widget"
+          data-wid="93395"
+          data-bgtype="Hotel"
+          data-adid="1643258"
+          data-lang="en-BS"
+          data-prod="banner"
+          data-width="300"
+          data-height="250"
         >
-          <HootForm handleAddHoot={props.handleAddHoot} />
+          <a href="//www.klook.com/?aid=">Klook.com</a>
+        </ins>
+      `;
+
+                  const script = document.createElement("script");
+                  script.type = "text/javascript";
+                  script.async = true;
+                  script.src =
+                    "https://affiliate.klook.com/widget/fetch-iframe-init.js";
+
+                  element.appendChild(script);
+                }
+              }}
+            ></div>
+          </div>
         </div>
       </div>
     </div>
