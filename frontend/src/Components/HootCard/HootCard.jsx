@@ -76,18 +76,8 @@ const handleLikeClick = async (e) => {
 
   return (
     <div
+      className="hoot-card"
       onClick={() => navigate(`/hoots/${localHoot._id}`)}
-      style={{
-        border: "1px solid #E9E9E9",
-        borderRadius: "8px",
-        padding: "12px",
-        marginBottom: "16px",
-        cursor: "pointer",
-        boxShadow: "0 2px 5px rgba(0,0,0,0.05)",
-        backgroundColor: "#fff",
-        display: "flex",
-        flexDirection: "column",
-      }}
     >
       <div
         style={{ display: "flex", alignItems: "center", marginBottom: "8px" }}

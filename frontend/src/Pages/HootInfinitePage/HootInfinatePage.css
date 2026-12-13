@@ -1,40 +1,75 @@
+
 .wide {
   display: flex;
   width: 100%;
-  max-width: 1012px;
+  max-width: 1080px;
   margin: 0 auto;
+  box-sizing: border-box;
+  align-items: flex-start;
+}
+
+.mainly {
+  flex: 1;
+  width: 100%;
+  max-width: 662px;
+  margin-right: 42px;
+  height: 100vh;
+  overflow-y: auto;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.formerly {
+  flex: 0 0 300px;
+  width: 300px;
+  position: sticky;
+  top: 20px;
+  align-self: flex-start;
 }
 
 .mobile-form {
   display: none;
 }
 
-.mainly {
-  flex: 1;
-  max-width: 662px;
-  margin-right: 42px;
-  height: 100vh;
-  overflow-y: auto;
+.hoot-feed-item {
+  margin-bottom: 42px;
 }
 
-.formerly {
-  flex: 0 0 300px;
-  position: sticky;
-  top: 20px;
-  align-self: flex-start;
+.end-message {
+  text-align: center;
+  color: #888;
+  margin: 20px 0;
 }
+
+/* Tablet */
+
+@media screen and (max-width: 900px) {
+  .wide {
+    width: 100%;
+    padding: 0 16px;
+  }
+
+  .mainly {
+    flex: 1;
+    max-width: none;
+    margin-right: 24px;
+  }
+
+  .formerly {
+    flex: 0 0 280px;
+    width: 280px;
+  }
+}
+
+/* Mobile */
 
 @media screen and (max-width: 480px) {
   .page-container-hoot {
     display: none;
   }
 
-  .mobile-form {
-    display: block;
-  }
-
   .wide {
-    display: block; /* stack layout instead of flex */
+    display: block;
     width: 100%;
     max-width: 100%;
     margin: 0 auto;
@@ -42,17 +77,23 @@
   }
 
   .mainly {
-    height: auto !important; /* undo desktop 100vh */
-    min-height: auto !important;
-    overflow-y: visible !important;
+    height: auto;
+    min-height: auto;
+    overflow-y: visible;
     flex: none;
+    width: 100%;
+    max-width: 100%;
     margin-right: 0;
-    width: 100%; /* reset desktop spacing */
   }
 
   .formerly {
     display: none;
   }
+
+  .mobile-form {
+    display: block;
+  }
+
   .mobile-create-rapper {
     display: block;
     width: 100%;
@@ -70,18 +111,4 @@
     overflow-y: auto;
     display: block;
   }
-}
-
-.header-wrapper {
-  margin-left: -3vw;
-}
-
-.mainly > *:not(:last-child) {
-  margin-bottom: 42px;
-}
-
-.end-message {
-  text-align: center;
-  color: #888;
-  margin: 20px 0;
 }

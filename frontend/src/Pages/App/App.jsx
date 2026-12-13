@@ -266,6 +266,8 @@ export default function App() {
                     <PostListPage user={user} setUser={setUser} hoots={hoots} />
                   }
                 />
+                <Route path="/plans" element={<PlanPage />} />
+
                 <Route path="/posts/new" element={<NewPostPage />} />
                 <Route path="/flights" element={<FlightInfoPage />} />
                 <Route path="/fly" element={<FlyPage />} />

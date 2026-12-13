@@ -55,12 +55,7 @@ export default function PlanPage({ user }) {
   return (
     <>
       <section className="plan">
-        <div className="plan-header">
-          <Header />
-        </div>
-        <div className="plan-search">
-          <SearchComponent />
-        </div>
+    
         <div>
           <div>
             <PlanBasicsForm planId={planId} setPlanId={setPlanId} />

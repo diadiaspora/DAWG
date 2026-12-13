@@ -43,29 +43,38 @@ const HootDetails = ({ hootId, user, setUser }) => {
   const nestedComments = hoot?.comments ? CommentTree(hoot.comments) : [];
 
   return (
-    <main style={{ display: "flex", width: "1012px", marginTop: "100px" }}>
-      <div> </div>
+    <main
+      style={{
+        display: "flex",
+        width: "1080px",
+        marginTop: "24px",
+        marginBottom: "24px",
+      }}
+    >
       <div style={{ display: "flex", flexDirection: "column" }}>
-        <section style={{ width: "662px", marginLeft: "42px" }}>
+        <section style={{ width: "746px", marginLeft: "0px" }}>
           <header></header>
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div
               style={{
                 borderStyle: "solid",
                 borderWidth: "1px",
-                borderColor: "#E9E9E9",
-                borderRadius: "7px",
-                padding: "12px",
-
+                borderColor: "#d3d3d3",
+                borderRadius: "50px",
+                paddingBottom: "24px",
+                backgroundColor: "#ffffff",
                 overflowY: "auto",
-                height: "50vw",
+                height: "100%",
+                paddingLeft: "12px",
+                paddingRight: "12px",
+                paddingTop: "24px",
               }}
             >
               <div
                 style={{
+                  marginBottom: "18px",
                   display: "flex",
-                  marginLeft: "40px",
-                  marginTop: "5px",
+                  alignItems: "center",
                 }}
               >
                 <img
@@ -78,37 +87,92 @@ const HootDetails = ({ hootId, user, setUser }) => {
                     height: "32px",
                     borderRadius: "50%",
                     objectFit: "cover",
+                    border: "1px solid #d3d3d3",
                   }}
                 />
-                <p style={{ marginLeft: "12px", marginTop: "6px" }}>
-                  <strong>{hoot.author?.username || "Anonymous"}</strong>
+                <p
+                  style={{
+                    fontWeight: "bold",
+                    fontSize: "18px",
+                    color: "#000000",
+                    marginLeft: "6px",
+                    marginTop: "0px",
+                    fontFamily: "Manrope, sans-serif",
+                  }}
+                >
+                  <strong>
+                    {hoot.author?.username
+                      ? hoot.author.username.charAt(0).toUpperCase() +
+                        hoot.author.username.slice(1)
+                      : "Anonymous"}
+                  </strong>
                 </p>
+                <div style={{ marginLeft: "auto" }}>
+                  <p
+                    style={{
+                      fontWeight: "bold",
+                      fontSize: "18px",
+                      color: "#000000",
+                      marginLeft: "6px",
+                      marginTop: "0px",
+                      fontFamily: "Manrope, sans-serif",
+                    }}
+                  >
+                    {new Date(hoot.createdAt).toLocaleDateString("en-US", {
+                      month: "short",
+                      day: "numeric",
+                    })}
+                  </p>
+                </div>
               </div>
               {hoot.gifUrl && (
                 <div
                   style={{
                     width: "100%",
+                    boxSizing: "border-box",
                     display: "flex",
-                    justifyContent: "center",
                   }}
                 >
                   <img
                     src={hoot.gifUrl}
                     alt="GIF"
                     style={{
+                      width: "100%",
+                      height: "400px",
                       objectFit: "cover",
-                      maxWidth: "100%",
-                      height: "100%",
-                      maxHeight: "100%",
-                      borderRadius: "8px",
+                      display: "block",
+                      borderRadius: "20px",
                       boxShadow: "0 4px 8px rgba(0,0,0,0.1)",
                     }}
                   />
                 </div>
               )}
-              <div style={{ marginLeft: "40px" }}>
-                <h1>{hoot.title}</h1>
-                <p>
+              <div style={{ marginLeft: "0px",   border: "1px solid #d3d3d3", padding: "12px",
+  borderRadius: "20px",
+  
+  backgroundColor: "#F9F9F9", marginTop: "24px", marginBottom: "24px"}}>
+                <h1
+                  style={{
+                    fontWeight: "bold",
+                    fontSize: "16px",
+                    color: "#000000",
+
+                    fontFamily: "Manrope, sans-serif",
+                  }}
+                >
+                  {hoot.title}
+                </h1>
+                <p
+                  style={{
+                    fontWeight: "500",
+                    fontSize: "14px",
+                    color: "#000000",
+
+                    fontFamily: "Manrope, sans-serif",
+                   
+                    lineHeight: "1.5em",
+                  }}
+                >
                   <LinkifyText text={hoot.text || ""} />
                 </p>
               </div>
@@ -116,7 +180,8 @@ const HootDetails = ({ hootId, user, setUser }) => {
                 handleAddComment={handleAddComment}
                 parentId={null}
               />
-              <div>
+
+              <div style={{marginTop: "24px"}}>
                 {!hoot.comments?.length && (
                   <p
                     style={{
@@ -144,7 +209,15 @@ const HootDetails = ({ hootId, user, setUser }) => {
 
         <section></section>
       </div>
-      <div style={{ marginLeft: "42px" }}>
+      <div
+        style={{
+          marginLeft: "24px",
+          border: "1px solid #d3d3d3",
+          borderRadius: "50px",
+          width: "310px",
+          backgroundColor: "#ffffff",
+        }}
+      >
         <HootForm handleAddHoot={handleAddHoot} />
       </div>
     </main>

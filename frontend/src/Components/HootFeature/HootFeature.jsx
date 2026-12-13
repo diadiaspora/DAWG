@@ -313,18 +313,7 @@ export default function HootFeature(props) {
             </div>
           </div>
           <div>
-            <button
-              style={{
-                width: "746px",
-                height: "60px",
-                borderRadius: "50px",
-                marginTop: "24px",
-                backgroundColor: "#1E3769",
-                borderColor: "#1E3769",
-              }}
-            >
-              View All Posts
-            </button>
+            <button className="view-all-posts">View All Posts</button>
           </div>
         </div>
         <div>

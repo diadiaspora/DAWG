@@ -1,7 +1,8 @@
 import * as hootService from "../../services/hootService";
 import { useNavigate, useParams } from "react-router-dom";
 import HootDetails from "../../Components/HootDetails/HootDetails";
-import HootLongList from "../../Components/HootList/HootList";
+import HootLongList from "../../Components/HootLongList/HootLongList";
+import "./HootDetailPage.css";
 
 const HootDetailsPage = ({ user, setUser, hoots, setHoots }) => {
   const { hootId } = useParams();
@@ -17,7 +18,9 @@ const HootDetailsPage = ({ user, setUser, hoots, setHoots }) => {
     <>
       <div>
         <HootDetails hootId={hootId} user={user} setUser={setUser} />
-
+        <div className="seperator">
+          If you dont know what to say, talk about your dawg
+        </div>
         <HootLongList
           user={user}
           setUser={setUser}

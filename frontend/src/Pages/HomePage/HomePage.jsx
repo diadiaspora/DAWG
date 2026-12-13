@@ -153,6 +153,13 @@ export default function HomePage({ user, setUser, hoots, setHoots }) {
             </div>
             <Feature />
             <Gallery />
+            <div className="signup-links">
+              <a href="/signup">Sign Up</a>
+              <div style={{ marginLeft: "-18px", marginRight: "-12px" }}>,</div>
+              <a href="/login">Sign In</a>
+              <div style={{ marginLeft: "-18px", marginRight: "-12px" }}>,</div>
+              <a href="/share-picture">Share a Picture</a>
+            </div>
             {/* <Destinations /> */}
 
             <div className="seperator">
@@ -164,7 +171,6 @@ export default function HomePage({ user, setUser, hoots, setHoots }) {
               setHoots={setHoots}
               handleAddHoot={handleAddHoot}
             />
-        
 
             <div
               className="mobile-dog"
@@ -259,7 +265,10 @@ export default function HomePage({ user, setUser, hoots, setHoots }) {
                 View All
               </button>
             </div>
-            <div className="seperators" style={{ marginTop: "24px" , marginBottom: "0px" }}>
+            <div
+              className="seperators"
+              style={{ marginTop: "24px", marginBottom: "0px" }}
+            >
               If you dont know what to do, do it ffor your dawg
             </div>
             <BlogsComponent />

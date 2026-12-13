@@ -15,145 +15,117 @@ export default function HootInfinatePage({ user, setUser }) {
   const [loading, setLoading] = useState(false);
   const [showForm, setShowForm] = useState(false);
 
-  const observer = useRef();
+  const observer = useRef(null);
 
   const lastHootRef = useCallback(
     (node) => {
       if (loading) return;
-      if (observer.current) observer.current.disconnect();
 
-      observer.current = new IntersectionObserver((entries) => {
-        if (entries[0].isIntersecting && hasMore) {
-          setPage((prev) => prev + 1);
-        }
-      });
+      if (observer.current) {
+        observer.current.disconnect();
+      }
 
-      if (node) observer.current.observe(node);
+      if (!node || !hasMore) return;
+
+      observer.current = new IntersectionObserver(
+        (entries) => {
+          if (entries[0].isIntersecting && hasMore && !loading) {
+            setPage((prev) => prev + 1);
+          }
+        },
+        {
+          rootMargin: "200px",
+        },
+      );
+
+      observer.current.observe(node);
     },
-    [loading, hasMore]
+    [loading, hasMore],
   );
 
   useEffect(() => {
+    let cancelled = false;
+
     const fetchHoots = async () => {
       setLoading(true);
+
       try {
         const { data, hasMore: more } = await hootService.getPaginated(page);
-        setHoots((prev) => {
-          const newHootIds = new Set(prev.map((h) => h._id));
-          const deduped = data.filter((h) => !newHootIds.has(h._id));
-          return [...prev, ...deduped];
-        });
-        setHasMore(more);
+
+        if (!cancelled) {
+          setHoots((prev) => {
+            const existingIds = new Set(prev.map((hoot) => hoot._id));
+
+            const newHoots = data.filter((hoot) => !existingIds.has(hoot._id));
+
+            return [...prev, ...newHoots];
+          });
+
+          setHasMore(more);
+        }
       } catch (err) {
-        console.error("Failed to load hoots", err);
+        if (!cancelled) {
+          console.error("Failed to load hoots", err);
+        }
+      } finally {
+        if (!cancelled) {
+          setLoading(false);
+        }
       }
-      setLoading(false);
     };
 
     fetchHoots();
+
+    return () => {
+      cancelled = true;
+    };
   }, [page]);
+
+  useEffect(() => {
+    return () => {
+      if (observer.current) {
+        observer.current.disconnect();
+      }
+    };
+  }, []);
 
   const handleAddHoot = async (formData) => {
     const createdHoot = await hootService.create(formData);
+
     setHoots((prev) => [createdHoot, ...prev]);
     setShowForm(false);
+
     return createdHoot;
   };
 
   return (
-    <>
-      <section className="home">
-        <div className="page-container-hoot">
-          <div className="header-wrapper">
-            <Header user={user} setUser={setUser} />
-          </div>
-          <SearchComponent />
-        </div>
+    <section className="home">
+      <div className="wide">
+        <main className="mainly">
+          {hoots.map((hoot, index) => {
+            const isLast = index === hoots.length - 1;
 
-        <div
-          className="mobile-dog"
-          style={{
-            width: "380px",
-            marginTop: "18px",
-            marginBottom: "0px",
-          }}
-        >
-          <div>
-            <img src="/lab.png" className="dog-mobile" alt="labrador" />
-          </div>
-          <div>
-            <img src="/shitzu.png" className="dog-mobile" alt="shitzu" />
-          </div>
-          <div>
-            <img
-              src="/terrier.png"
-              className="dog-mobile"
-              alt="terrier"
-              style={{ marginTop: "30.5px" }}
-            />
-          </div>
-        </div>
-        <div className="mobile-text-tea">
-          <h2>Create a Post</h2>
-        </div>
-        <div className="mobile-form" style={{ marginTop: "24px" }}>
-          <HootFormMobile handleAddHoot={handleAddHoot} />
-        </div>
+            return (
+              <div key={hoot._id} className="hoot-feed-item">
+                <HootCard
+                  hoot={hoot}
+                  user={user}
+                  setUser={setUser}
+                  ref={isLast ? lastHootRef : null}
+                />
+              </div>
+            );
+          })}
 
-        <div
-          className="mobile-dog"
-          style={{
-            width: "380px",
-            marginTop: "18px",
-            marginBottom: "0px",
-          }}
-        >
-          <div>
-            <img src="/lab.png" className="dog-mobile" alt="labrador" />
-          </div>
-          <div>
-            <img src="/shitzu.png" className="dog-mobile" alt="shitzu" />
-          </div>
-          <div>
-            <img
-              src="/terrier.png"
-              className="dog-mobile"
-              alt="terrier"
-              style={{ marginTop: "30.5px" }}
-            />
-          </div>
-        </div>
-        <div className="mobile-text-tea">
-          <h2>Heres What Everyone's Saying</h2>
-        </div>
-        <div className="wide">
-          <main className="mainly">
-            {hoots.map((hoot, index) => {
-              const isLast = index === hoots.length - 1;
-              return (
-                <div key={hoot._id} style={{ marginBottom: "42px" }}>
-                  <HootCard
-                    hoot={hoot}
-                    user={user}
-                    setUser={setUser}
-                    ref={isLast ? lastHootRef : null}
-                  />
-                </div>
-              );
-            })}
+          {loading && <Spinner />}
 
-            {loading && <Spinner />}
-            {!hasMore && (
-              <p style={{ textAlign: "center", color: "#888" }}>
-                No more hoots.
-              </p>
-            )}
-          </main>
-          <div className="formerly">
-            <HootForm handleAddHoot={handleAddHoot} />
-          </div>
-        </div>
-      </section>
-    </>
+          {!hasMore && <p className="end-message">No more hoots.</p>}
+        </main>
+
+        <aside className="formerly">
+          <HootForm handleAddHoot={handleAddHoot} />
+        </aside>
+      </div>
+    </section>
   );
 }
