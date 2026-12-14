@@ -1,0 +1,51 @@
+.custom-shop {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 30px 20px;
+  box-sizing: border-box;
+}
+
+.custom-shop-header {
+  margin-bottom: 30px;
+}
+
+.custom-shop-header h2 {
+  font-family: "Manrope", sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: #1e3769;
+  margin: 0 0 8px;
+}
+
+.custom-shop-header p {
+  font-family: "Manrope", sans-serif;
+  font-size: 15px;
+  color: #666;
+  margin: 0;
+}
+
+.custom-shop-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+
+@media (max-width: 900px) {
+  .custom-shop-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .custom-shop-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+@media (max-width: 400px) {
+  .custom-shop-grid {
+    grid-template-columns: 1fr;
+  }
+}

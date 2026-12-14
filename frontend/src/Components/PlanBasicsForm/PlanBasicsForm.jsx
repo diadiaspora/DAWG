@@ -69,49 +69,170 @@ export default function PlanBasicsForm({ user, setUser }) {
   const [errorMsg, setErrorMsg] = useState("");
   const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
 
+  const [destinationPhotos, setDestinationPhotos] = useState([]);
+  const [selectedImage, setSelectedImage] = useState(null);
+  const [photosLoading, setPhotosLoading] = useState(false);
+  const [photoError, setPhotoError] = useState("");
+  const [destinationWeather, setDestinationWeather] = useState(null);
+  const [weatherLoading, setWeatherLoading] = useState(false);
+  const [weatherError, setWeatherError] = useState("");
+
   const navigate = useNavigate();
 
   useEffect(() => {
     function handleResize() {
       setIsMobile(window.innerWidth <= 768);
     }
+
     window.addEventListener("resize", handleResize);
+
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
+  // Search Unsplash after the user finishes typing.
+  useEffect(() => {
+    const city = formData.city.trim();
+    const countryName = countries.find(
+      ([code]) => code === formData.country,
+    )?.[1];
+
+    setSelectedImage(null);
+    setDestinationPhotos([]);
+    setPhotoError("");
+
+    if (city.length < 2 || !countryName) {
+      setPhotosLoading(false);
+      return;
+    }
+
+    let active = true;
+
+    setPhotosLoading(true);
+
+    const timeout = setTimeout(async () => {
+      try {
+        const photos = await planService.searchDestinationImages(
+          city,
+          countryName,
+        );
+
+        if (active) {
+          setDestinationPhotos(photos);
+        }
+      } catch (err) {
+        if (active) {
+          setPhotoError("Unable to load destination photos. Please try again.");
+          setDestinationPhotos([]);
+        }
+      } finally {
+        if (active) {
+          setPhotosLoading(false);
+        }
+      }
+    }, 600);
+
+    return () => {
+      active = false;
+      clearTimeout(timeout);
+    };
+  }, [formData.city, formData.country]);
+
+  // Search destination weather using the same city and country.
+  useEffect(() => {
+    const city = formData.city.trim();
+    const countryName = countries.find(
+      ([code]) => code === formData.country,
+    )?.[1];
+
+    setDestinationWeather(null);
+    setWeatherError("");
+
+    if (city.length < 2 || !countryName) {
+      setWeatherLoading(false);
+      return;
+    }
+
+    let active = true;
+
+    setWeatherLoading(true);
+
+    const timeout = setTimeout(async () => {
+      try {
+        const weather = await planService.getDestinationWeather(
+          city,
+          countryName,
+        );
+
+        if (active) {
+          setDestinationWeather(weather);
+        }
+      } catch (err) {
+        if (active) {
+          setWeatherError("Unable to load destination weather.");
+          setDestinationWeather(null);
+        }
+      } finally {
+        if (active) {
+          setWeatherLoading(false);
+        }
+      }
+    }, 600);
+
+    return () => {
+      active = false;
+      clearTimeout(timeout);
+    };
+  }, [formData.city, formData.country]);
+
   function handleChange(evt) {
     const { name, value } = evt.target;
-    setFormData({ ...formData, [name]: value });
+
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
   }
 
   function handleDateChange(evt) {
     const date = evt.target.value;
 
     if (!date) {
-      setFormData({
-        ...formData,
+      setFormData((prev) => ({
+        ...prev,
         month: "",
         day: "",
         year: "",
-      });
+      }));
       return;
     }
 
     const [year, month, day] = date.split("-");
 
-    setFormData({
-      ...formData,
+    setFormData((prev) => ({
+      ...prev,
       year,
       month: new Date(year, month - 1).toLocaleString("default", {
         month: "long",
       }),
       day,
-    });
+    }));
+  }
+
+  async function handleSelectImage(photo) {
+    // Show the selected image immediately, even for guests.
+    setSelectedImage(photo);
+
+    try {
+      await planService.trackDestinationImageDownload(photo.downloadLocation);
+    } catch (err) {
+      console.error("Unsplash download tracking failed:", err);
+    }
   }
 
   async function handleSubmit(evt) {
     evt.preventDefault();
 
+    // Visitors can select photos, but only logged-in users can save plans.
     if (!user) return;
 
     try {
@@ -123,11 +244,14 @@ export default function PlanBasicsForm({ user, setUser }) {
           countries.find(([code]) => code === formData.country)?.[1] || ""
         }, ${formData.city}`,
         notes: formData.notes,
+        destinationImage: selectedImage,
       };
 
       const plan = await planService.create(planData);
+
       navigate(`/plans/${plan._id}`);
     } catch (err) {
+      console.error("Saving plan failed:", err);
       setErrorMsg("Saving Plan Failed");
     }
   }
@@ -149,49 +273,28 @@ export default function PlanBasicsForm({ user, setUser }) {
         <form
           className="formula"
           onSubmit={handleSubmit}
-          style={{ height: isMobile ? "auto" : "320px" }}
+          style={{ height: "auto" }}
         >
-          <div className="destination">
+          {/* ROW 1: DATE */}
+          <div className="plan-date-row">
             {isMobile ? (
-              <div
-                style={{
-                  display: "flex",
-                  flexDirection: "column",
-                  width: "100%",
-                }}
-              >
-                <label style={{ marginLeft: "0px" }}>Date</label>
+              <div className="plan-date-field">
+                <label>Date</label>
                 <input
                   type="date"
                   onChange={handleDateChange}
-                  style={{
-                    borderRadius: "50px",
-                    height: "44px",
-                    backgroundColor: "#F2F4F7",
-                    border: "1px solid #d3d3d3",
-                    padding: "0 10px",
-                    width: "300px",
-                    marginLeft: "12px",
-                  }}
+                  className="plan-date-input"
                 />
               </div>
             ) : (
               <>
-                <div style={{ display: "flex", flexDirection: "column" }}>
-                  <label style={{ marginLeft: "0px", width: "180px" }}>
-                    Month
-                  </label>
+                <div className="plan-date-field">
+                  <label>Month</label>
                   <select
                     name="month"
                     value={formData.month}
                     onChange={handleChange}
-                    style={{
-                      width: "150px",
-                      borderRadius: "50px",
-                      height: "54px",
-                      backgroundColor: "#f9f9f9",
-                      border: "1px solid #d3d3d3",
-                    }}
+                    required
                   >
                     <option value="">-- Select Month --</option>
                     {[
@@ -215,25 +318,13 @@ export default function PlanBasicsForm({ user, setUser }) {
                   </select>
                 </div>
 
-                <div
-                  style={{
-                    display: "flex",
-                    flexDirection: "column",
-                    marginLeft: "-20px",
-                  }}
-                >
-                  <label style={{ marginLeft: "0px" }}>Day</label>
+                <div className="plan-date-field">
+                  <label>Day</label>
                   <select
                     name="day"
                     value={formData.day}
                     onChange={handleChange}
-                    style={{
-                      width: "70px",
-                      borderRadius: "50px",
-                      height: "54px",
-                      backgroundColor: "#f9f9f9",
-                      border: "1px solid #d3d3d3",
-                    }}
+                    required
                   >
                     <option value="">Day</option>
                     {[...Array(31).keys()].map((d) => (
@@ -244,28 +335,16 @@ export default function PlanBasicsForm({ user, setUser }) {
                   </select>
                 </div>
 
-                <div
-                  style={{
-                    display: "flex",
-                    flexDirection: "column",
-                    marginLeft: "10px",
-                  }}
-                >
-                  <label style={{ marginLeft: "0px" }}>Year</label>
+                <div className="plan-date-field">
+                  <label>Year</label>
                   <select
                     name="year"
                     value={formData.year}
                     onChange={handleChange}
-                    style={{
-                      width: "100px",
-                      borderRadius: "50px",
-                      height: "54px",
-                      backgroundColor: "#f9f9f9",
-                      border: "1px solid #d3d3d3",
-                    }}
+                    required
                   >
                     <option value="">Year</option>
-                    {[2025, 2026, 2027, 2028].map((y) => (
+                    {[2026, 2027, 2028, 2029, 2030].map((y) => (
                       <option key={y} value={y}>
                         {y}
                       </option>
@@ -274,49 +353,12 @@ export default function PlanBasicsForm({ user, setUser }) {
                 </div>
               </>
             )}
+          </div>
 
-            <div
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                marginLeft: "10px",
-                flexGrow: 1,
-              }}
-            >
-              <label style={{ marginLeft: "0px" }}>Country</label>
-              <select
-                name="country"
-                value={formData.country}
-                onChange={handleChange}
-                required
-                style={{
-                  width: "100%",
-                  minWidth: "150px",
-                  height: "54px",
-                  borderRadius: "50px",
-                  backgroundColor: "#f9f9f9",
-                  border: "1px solid #d3d3d3",
-                  padding: "0 14px",
-                }}
-              >
-                <option value="">Select Country</option>
-                {countries.map(([code, name]) => (
-                  <option key={code} value={code}>
-                    {getFlag(code)} {name}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                marginLeft: "10px",
-                flexGrow: 1,
-              }}
-            >
-              <label style={{ marginLeft: "0px" }}>City</label>
+          {/* ROW 2: DESTINATION */}
+          <div className="plan-destination-row">
+            <div className="plan-destination-field">
+              <label>City</label>
               <input
                 type="text"
                 name="city"
@@ -327,35 +369,132 @@ export default function PlanBasicsForm({ user, setUser }) {
                 required
               />
             </div>
+
+            <div className="plan-destination-field">
+              <label>Country</label>
+              <select
+                name="country"
+                value={formData.country}
+                onChange={handleChange}
+                required
+              >
+                <option value="">Select Country</option>
+                {countries.map(([code, name]) => (
+                  <option key={code} value={code}>
+                    {getFlag(code)} {name}
+                  </option>
+                ))}
+              </select>
+            </div>
           </div>
 
+          {/* ROW 3: UNSPLASH PHOTO RESULTS */}
+          <div className="destination-photo-section">
+            <div className="destination-photo-heading">
+              Choose a destination cover photo
+            </div>
+
+            <p className="destination-photo-description">
+              Select a photo that represents your destination. This photo will
+              appear on your saved travel plan.
+            </p>
+
+            {photosLoading && (
+              <p className="destination-photo-status">
+                Searching destination photos...
+              </p>
+            )}
+
+            {photoError && (
+              <p className="destination-photo-error">{photoError}</p>
+            )}
+
+            {!photosLoading &&
+              !photoError &&
+              formData.city.trim().length >= 2 &&
+              formData.country &&
+              destinationPhotos.length === 0 && (
+                <p className="destination-photo-status">
+                  No photos found. Try another city name.
+                </p>
+              )}
+
+            {destinationPhotos.length > 0 && (
+              <div className="destination-photo-grid">
+                {destinationPhotos.map((photo) => (
+                  <button
+                    type="button"
+                    key={photo.id}
+                    className={`destination-photo-option ${
+                      selectedImage?.id === photo.id ? "selected" : ""
+                    }`}
+                    onClick={() => handleSelectImage(photo)}
+                    aria-label={`Select photo by ${photo.photographerName}`}
+                    aria-pressed={selectedImage?.id === photo.id}
+                  >
+                    <img
+                      src={photo.thumbnailUrl}
+                      alt={`Destination photo by ${photo.photographerName}`}
+                    />
+
+                    {selectedImage?.id === photo.id && (
+                      <span className="destination-photo-check">Selected</span>
+                    )}
+                  </button>
+                ))}
+              </div>
+            )}
+
+            {/* LARGE SELECTED IMAGE PREVIEW - AVAILABLE TO EVERYONE */}
+            {selectedImage && (
+              <div className="destination-selected-preview">
+                <div className="destination-selected-preview-heading">
+                  Your selected cover photo
+                </div>
+
+                <img
+                  className="destination-selected-preview-image"
+                  src={selectedImage.url}
+                  alt={`Selected destination cover by ${selectedImage.photographerName}`}
+                />
+
+                <div className="destination-photo-attribution">
+                  <span>Photo by </span>
+                  <a
+                    href={selectedImage.photographerUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    {selectedImage.photographerName}
+                  </a>
+                  <span> on </span>
+                  <a
+                    href={selectedImage.unsplashUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Unsplash
+                  </a>
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* NOTES */}
           {!isMobile && (
-            <div
-              style={{
-                marginTop: "-22px",
-                display: "flex",
-                flexDirection: "column",
-              }}
-            >
-              <label style={{ marginLeft: "0px" }}>Notes</label>
+            <div className="plan-notes">
+              <label>Notes</label>
               <textarea
                 name="notes"
                 value={formData.notes}
                 onChange={handleChange}
                 rows={4}
-                style={{
-                  width: "698px",
-                  borderRadius: "25px",
-                  backgroundColor: "#F9f9f9",
-                  borderStyle: "solid",
-                  borderWidth: "1px",
-                  borderColor: "#d3d3d3",
-                }}
               />
             </div>
           )}
 
-          <div style={{ textAlign: "right", marginRight: "-43px" }}>
+          {/* CREATE PLAN */}
+          <div className="plan-submit-row">
             <button
               type="submit"
               className="create-plan"
@@ -377,9 +516,88 @@ export default function PlanBasicsForm({ user, setUser }) {
 
       <div
         className="calendar-wrapper"
-        style={{ height: "100%", marginRight: "0px", marginLeft: "24px" }}
+        style={{
+          height: "100%",
+          marginRight: "0px",
+          marginLeft: "24px",
+        }}
       >
         {user ? <CalendarFull /> : <LoginComponent setUser={setUser} />}
+
+        <div className="destination-weather-card">
+          <h3>Destination Weather</h3>
+
+          {weatherLoading && <p>Checking the weather...</p>}
+
+          {weatherError && <p className="weather-error">{weatherError}</p>}
+
+          {!weatherLoading && !weatherError && destinationWeather && (
+            <>
+              <div className="weather-location">
+                {destinationWeather.location.city},{" "}
+                {destinationWeather.location.country}
+              </div>
+
+              <div className="weather-current">
+                <img
+                  src={`https:${destinationWeather.current.icon}`}
+                  alt={destinationWeather.current.condition}
+                />
+
+                <div>
+                  <div className="weather-temperature">
+                    {Math.round(destinationWeather.current.temperature)}°C
+                  </div>
+                  <div>{destinationWeather.current.condition}</div>
+                </div>
+              </div>
+
+              <div className="weather-details">
+                <div>
+                  Feels like: {Math.round(destinationWeather.current.feelsLike)}
+                  °C
+                </div>
+                <div>Humidity: {destinationWeather.current.humidity}%</div>
+                <div>Wind: {destinationWeather.current.wind} km/h</div>
+              </div>
+
+              <div className="weather-forecast">
+                <h4>3-Day Forecast</h4>
+
+                {destinationWeather.forecast.map((day) => (
+                  <div className="weather-forecast-day" key={day.date}>
+                    <span>{day.date}</span>
+
+                    <img src={`https:${day.icon}`} alt={day.condition} />
+
+                    <span>
+                      {Math.round(day.maxTemperature)}° /{" "}
+                      {Math.round(day.minTemperature)}°
+                    </span>
+                  </div>
+                ))}
+              </div>
+
+              <div className="weather-attribution">
+                Weather data by{" "}
+                <a
+                  href="https://www.weatherapi.com/"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  WeatherAPI.com
+                </a>
+              </div>
+            </>
+          )}
+
+          {!weatherLoading &&
+            !weatherError &&
+            !destinationWeather &&
+            formData.city.trim().length < 2 && (
+              <p>Enter a destination to see its weather.</p>
+            )}
+        </div>
       </div>
     </div>
   );

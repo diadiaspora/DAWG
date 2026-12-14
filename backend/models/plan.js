@@ -26,6 +26,16 @@ const planSchema = mongoose.Schema({
     required: true,
     ref: "User",
   },
+  destinationImage: {
+    id: String,
+    url: String,
+    thumbnailUrl: String,
+    photographerName: String,
+    photographerUsername: String,
+    photographerUrl: String,
+    unsplashUrl: String,
+    downloadLocation: String,
+  },
 });
 
 const Plan = mongoose.model("Plan", planSchema);

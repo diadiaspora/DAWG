@@ -26,3 +26,31 @@ export async function deletePlan(planId) {
 export async function getUserPlans() {
   return sendRequest(BASE_URL);
 }
+
+// Search Unsplash destination photos
+export async function searchDestinationImages(city, country) {
+  const params = new URLSearchParams({ city, country });
+
+  return sendRequest(
+    `${BASE_URL}/destination-images?${params.toString()}`,
+    "GET",
+  );
+}
+
+// Notify Unsplash when a photo is selected for a plan cover
+export async function trackDestinationImageDownload(downloadLocation) {
+  return sendRequest(`${BASE_URL}/destination-images/download`, "POST", {
+    downloadLocation,
+  });
+}
+
+
+// Get destination weather
+export async function getDestinationWeather(city, country) {
+  const params = new URLSearchParams({ city, country });
+
+  return sendRequest(
+    `${BASE_URL}/destination-weather?${params.toString()}`,
+    "GET",
+  );
+}

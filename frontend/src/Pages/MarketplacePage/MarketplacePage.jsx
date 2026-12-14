@@ -1,10 +1,10 @@
-import CustomMarketplace from "../../Components/CustomMarketplace/CustomMarketplace";
+import CustomShop from "../../Components/CustomShop/CustomShop";
 import "./MarketplacePage.css";
 
 export default function MarketplacePage() {
   return (
     <section className="marketplace-page">
-      <CustomMarketplace />
+      <CustomShop />
     </section>
   );
 }

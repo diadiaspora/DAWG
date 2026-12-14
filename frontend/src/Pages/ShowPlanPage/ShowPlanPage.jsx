@@ -55,8 +55,61 @@ export default function ShowPlanPage({ user, profile }) {
         >
           <div style={{ display: "flex" }}>
             <div>
+              {plan.destinationImage?.url && (
+                <div
+                  style={{
+                    width: "300px",
+                    marginBottom: "18px",
+                    border: "1px solid #d3d3d3",
+                    borderRadius: "7px",
+                    overflow: "hidden",
+                    backgroundColor: "#ffffff",
+                  }}
+                >
+                  <img
+                    src={plan.destinationImage.url}
+                    alt={`Destination: ${plan.destination}`}
+                    style={{
+                      display: "block",
+                      width: "100%",
+                      height: "200px",
+                      objectFit: "cover",
+                    }}
+                  />
+
+                  <div
+                    style={{
+                      padding: "10px 12px",
+                      fontSize: "11px",
+                      color: "#666666",
+                      lineHeight: "1.6",
+                    }}
+                  >
+                    Photo by{" "}
+                    <a
+                      href={plan.destinationImage.photographerUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      style={{ color: "#1e3769" }}
+                    >
+                      {plan.destinationImage.photographerName}
+                    </a>{" "}
+                    on{" "}
+                    <a
+                      href={plan.destinationImage.unsplashUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      style={{ color: "#1e3769" }}
+                    >
+                      Unsplash
+                    </a>
+                  </div>
+                </div>
+              )}
+
               {plan && <PlanBasicUpdate plan={plan} setPlan={setPlan} />}
             </div>
+
             <div
               style={{ marginLeft: "42px", marginTop: "0px", width: "632px" }}
             >

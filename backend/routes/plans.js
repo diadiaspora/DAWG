@@ -9,6 +9,15 @@ router.post("/", ensureLoggedIn, plansCtrl.create);
 
 router.get("/", ensureLoggedIn, plansCtrl.index);
 
+router.get("/destination-images", plansCtrl.searchDestinationImages);
+
+router.post(
+  "/destination-images/download",
+  plansCtrl.trackDestinationImageDownload,
+);
+
+router.get("/destination-weather", plansCtrl.getDestinationWeather);
+
 router.get("/:id", ensureLoggedIn, plansCtrl.show);
 
 router.put(
@@ -22,5 +31,7 @@ router.put(
 );
 
 router.delete("/:id", ensureLoggedIn, plansCtrl.deletePlan);
+
+
 
 module.exports = router;
