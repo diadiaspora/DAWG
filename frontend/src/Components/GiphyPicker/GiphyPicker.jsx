@@ -28,15 +28,28 @@ useEffect(() => {
   };
 
   return (
-    <div style={{ marginTop: "12px", width: "auto" }}>
+    <div
+      style={{
+        marginTop: "12px",
+        width: "100%",
+        maxWidth: "100%",
+        minWidth: 0,
+        boxSizing: "border-box",
+        overflow: "hidden",
+      }}
+    >
       <label className="label">Search GIFs</label>
-      <div style={{ display: "flex", gap: "8px" }}>
+      <div style={{ display: "flex", gap: "8px", width: "100%", minWidth: 0 }}>
         <input
           type="text"
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
           placeholder="Type a keyword"
-          style={{ flex: 1 }}
+          style={{
+            flex: 1,
+            minWidth: 0,
+            boxSizing: "border-box",
+          }}
           className="gif"
         />
         <button type="button" className="gifbutton" onClick={handleSearch}>
@@ -50,7 +63,10 @@ useEffect(() => {
           flexDirection: "row",
           gap: "8px",
           marginTop: "10px",
-          maxHeight: "200px",
+          width: "100%",
+          maxWidth: "100%",
+          boxSizing: "border-box",
+          maxHeight: "160px",
           overflowX: "auto",
           overflowY: "hidden",
           paddingBottom: "8px",
@@ -63,6 +79,8 @@ useEffect(() => {
             alt="gif"
             style={{
               height: "150px",
+              width: "auto",
+              maxWidth: "none",
               borderRadius: "6px",
               cursor: "pointer",
               flexShrink: 0,
