@@ -28,7 +28,7 @@ useEffect(() => {
   };
 
   return (
-    <div style={{ marginTop: "12px" , width: "100%"}}>
+    <div style={{ marginTop: "12px", width: "100%", paddingRight: "12px"}}>
       <label className="label">Search GIFs</label>
       <div style={{ display: "flex", gap: "8px" }}>
         <input
