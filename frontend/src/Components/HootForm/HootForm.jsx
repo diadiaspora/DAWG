@@ -195,7 +195,7 @@ const HootForm = (props) => {
           <p
             style={{
               textAlign: "center",
-              color: "#2E7D32",
+              color: "#197F97",
               fontFamily: "Manrope, sans-serif",
               fontWeight: "700",
               marginTop: "12px",
