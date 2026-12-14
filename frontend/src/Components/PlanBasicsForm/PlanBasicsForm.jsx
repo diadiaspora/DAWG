@@ -135,7 +135,11 @@ export default function PlanBasicsForm({ user, setUser }) {
   return (
     <div
       className="plan-containter"
-      style={{ marginTop: "24px", display: "flex" }}
+      style={{
+        marginTop: "24px",
+        display: "flex",
+        justifyContent: "center",
+      }}
     >
       <div>
         <div className="bluehead">
