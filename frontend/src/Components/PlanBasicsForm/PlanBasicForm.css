@@ -83,7 +83,7 @@ select {
  
   height: 54px;
   border-radius: 7px;
-  margin-left: 42px;
+  margin-left: 0px;
   width: 746px;
 }
 
@@ -100,7 +100,7 @@ select {
 
 .formula {
   background-color: white;
-  margin-left: 42px;
+  margin-left: 0px;
   width: 746px;
   display: grid;
   gap: 1.2vmin;
