@@ -36,8 +36,13 @@ import HootDetailPage from "../HootDetailPage/HootDetailPage";
 import * as hootService from "../../services/hootService";
 import HootFormPage from "../HootFormPage/HootFormPage";
 import VerticleHootList from "../../Components/VerticleHootList/VerticleHootList";
+import { StoreCartProvider } from "../../context/StoreCartContext";
+import CustomProductDetail from "../../Components/CustomProductDetail/CustomProductDetail";
 import AddPetPage from "../AddPetPage/AddPetPage";
 import { ToastContainer } from "react-toastify";
+import CustomCheckout from "../../Components/CustomCheckout/CustomCheckout";
+import OrderConfirmation from "../../Components/OrderConfirmation/OrderConfirmation";
+import OrderDashboard from "../../Components/OrderDashboard/OrderDashboard";
 import "react-toastify/dist/ReactToastify.css";
 import "./App.css";
 
@@ -117,208 +122,239 @@ export default function App() {
 
   return (
     <>
-      <main className="App">
-        <NavBar user={user} setUser={setUser} profile={profile} />
+      <StoreCartProvider>
+        <main className="App">
+          <NavBar user={user} setUser={setUser} profile={profile} />
 
-        <CartProvider>
-          <section id="main-section">
-            {user ? (
-              <Routes>
-                <Route
-                  path="/profiles"
-                  element={
-                    <UserProfilePage
-                      user={user}
-                      profile={profile}
-                      setProfile={setProfile}
-                    />
-                  }
-                />
-                <Route
-                  path="/"
-                  element={
-                    <HomePage
-                      user={user}
-                      setUser={setUser}
-                      hoots={hoots}
-                      setHoots={setHoots}
-                      handleAddHoot={handleAddHoot}
-                      profile={profile}
-                    />
-                  }
-                />
-                <Route path="/posts" element={<PostListPage />} />
-                <Route path="/posts/new" element={<NewPostPage />} />
-                <Route path="*" element={null} />
-                <Route path="/flights" element={<FlightInfoPage />} />
-                <Route
-                  path="/documents/:from/:to"
-                  element={<DocumentInfoPage />}
-                />
-                <Route
-                  path="/airlines/:airline/:location"
-                  element={<AirlineInfoPage />}
-                />
-                <Route
-                  path="/services/:service/:location"
-                  element={<ServicesInfoPage />}
-                />
-                <Route
-                  path="/plans"
-                  element={<PlanPage user={user} setUser={setUser} />}
-                />
-                <Route path="/marketplace" element={<MarketplacePage />} />
-                <Route
-                  path="/write"
-                  element={
-                    <NewBlogPage
-                      hoots={hoots}
-                      user={user}
-                      setUser={setUser}
-                      handleAddHoot={handleAddHoot}
-                    />
-                  }
-                />
-                <Route
-                  path="/plans/:id"
-                  element={<ShowPlanPage user={user} profile={profile} />}
-                />
-                <Route path="/blogs" element={<ViewBlogsPage />} />
-                <Route
-                  path="/profiles/:id"
-                  element={
-                    <UserProfilePage
-                      user={user}
-                      setUser={setUser}
-                      hoots={hoots}
-                      setHoots={setHoots}
-                      handleAddHoot={handleAddHoot}
-                    />
-                  }
-                />
-                <Route
-                  path="/blogs/:id"
-                  element={<BlogDetailPage user={user} setUser={setUser} />}
-                />
-                <Route path="/plans/:id/receipt" element={<ReceiptPage />} />
-                <Route path="/plans/:id/ticket" element={<TicketPage />} />
-                <Route path="/product/:productId" element={<ProductPage />} />
-                <Route path="/cart" element={<CartPage />} />
-                <Route path="/fly" element={<FlyPage />} />
+          <CartProvider>
+            <section id="main-section">
+              {user ? (
+                <Routes>
+                  <Route path="/admin/orders" element={<OrderDashboard />} />
+                  <Route
+                    path="/profiles"
+                    element={
+                      <UserProfilePage
+                        user={user}
+                        profile={profile}
+                        setProfile={setProfile}
+                      />
+                    }
+                  />
+                  <Route
+                    path="/"
+                    element={
+                      <HomePage
+                        user={user}
+                        setUser={setUser}
+                        hoots={hoots}
+                        setHoots={setHoots}
+                        handleAddHoot={handleAddHoot}
+                        profile={profile}
+                      />
+                    }
+                  />
+                  <Route path="/posts" element={<PostListPage />} />
+                  <Route path="/posts/new" element={<NewPostPage />} />
+                  <Route path="*" element={null} />
+                  <Route path="/flights" element={<FlightInfoPage />} />
+                  <Route
+                    path="/documents/:from/:to"
+                    element={<DocumentInfoPage />}
+                  />
+                  <Route
+                    path="/airlines/:airline/:location"
+                    element={<AirlineInfoPage />}
+                  />
+                  <Route
+                    path="/services/:service/:location"
+                    element={<ServicesInfoPage />}
+                  />
+                  <Route
+                    path="/plans"
+                    element={<PlanPage user={user} setUser={setUser} />}
+                  />
+                  <Route path="/marketplace" element={<MarketplacePage />} />
+                  <Route
+                    path="/custom-product/:productId"
+                    element={<CustomProductDetail />}
+                  />
+                  <Route path="/custom-checkout" element={<CustomCheckout />} />
+                  <Route
+                    path="/order-confirmation"
+                    element={<OrderConfirmation />}
+                  />
+                  <Route
+                    path="/write"
+                    element={
+                      <NewBlogPage
+                        hoots={hoots}
+                        user={user}
+                        setUser={setUser}
+                        handleAddHoot={handleAddHoot}
+                      />
+                    }
+                  />
+                  <Route
+                    path="/plans/:id"
+                    element={<ShowPlanPage user={user} profile={profile} />}
+                  />
+                  <Route path="/blogs" element={<ViewBlogsPage />} />
+                  <Route
+                    path="/profiles/:id"
+                    element={
+                      <UserProfilePage
+                        user={user}
+                        setUser={setUser}
+                        hoots={hoots}
+                        setHoots={setHoots}
+                        handleAddHoot={handleAddHoot}
+                      />
+                    }
+                  />
+                  <Route
+                    path="/blogs/:id"
+                    element={<BlogDetailPage user={user} setUser={setUser} />}
+                  />
+                  <Route path="/plans/:id/receipt" element={<ReceiptPage />} />
+                  <Route path="/plans/:id/ticket" element={<TicketPage />} />
+                  <Route path="/product/:productId" element={<ProductPage />} />
+                  <Route path="/cart" element={<CartPage />} />
+                  <Route path="/fly" element={<FlyPage />} />
 
-                <Route path="/articles" element={<BlogPage />} />
-                <Route path="/articles/:blogId" element={<NewBlogsDetail />} />
-                <Route
-                  path="/hoots/:hootId"
-                  element={
-                    <HootDetailPage
-                      hoots={hoots}
-                      user={user}
-                      setUser={setUser}
-                      handleAddHoot={handleAddHoot}
-                    />
-                  }
-                />
-                <Route
-                  path="/newhoot"
-                  element={
-                    <HootFormPage
-                      hoots={hoots}
-                      user={user}
-                      setUser={setUser}
-                      handleAddHoot={handleAddHoot}
-                    />
-                  }
-                />
-                <Route path="/addpet" element={<AddPetPage user={user} />} />
-                <Route
-                  path="/allposts"
-                  element={
-                    <HootInfinitePage
-                      hoots={hoots}
-                      user={user}
-                      setUser={setUser}
-                    />
-                  }
-                />
-              </Routes>
-            ) : (
-              <Routes>
-                <Route
-                  path="/"
-                  element={
-                    <HomePage user={user} setUser={setUser} hoots={hoots} />
-                  }
-                />
-                <Route
-                  path="/signup"
-                  element={<SignUpPage setUser={setUser} />}
-                />
-                <Route
-                  path="/login"
-                  element={<LogInPage setUser={setUser} />}
-                />
-                <Route path="*" element={null} />
-                <Route path="/product/:productId" element={<ProductPage />} />
-                <Route path="/cart" element={<CartPage />} />
-                <Route path="/marketplace" element={<MarketplacePage />} />
-                <Route path="/blogs" element={<ViewBlogsPage />} />
-                <Route
-                  path="/posts"
-                  element={
-                    <PostListPage user={user} setUser={setUser} hoots={hoots} />
-                  }
-                />
-                <Route
-                  path="/plans"
-                  element={<PlanPage user={user} setUser={setUser} />}
-                />
+                  <Route path="/articles" element={<BlogPage />} />
+                  <Route
+                    path="/articles/:blogId"
+                    element={<NewBlogsDetail />}
+                  />
+                  <Route
+                    path="/hoots/:hootId"
+                    element={
+                      <HootDetailPage
+                        hoots={hoots}
+                        user={user}
+                        setUser={setUser}
+                        handleAddHoot={handleAddHoot}
+                      />
+                    }
+                  />
+                  <Route
+                    path="/newhoot"
+                    element={
+                      <HootFormPage
+                        hoots={hoots}
+                        user={user}
+                        setUser={setUser}
+                        handleAddHoot={handleAddHoot}
+                      />
+                    }
+                  />
+                  <Route path="/addpet" element={<AddPetPage user={user} />} />
+                  <Route
+                    path="/allposts"
+                    element={
+                      <HootInfinitePage
+                        hoots={hoots}
+                        user={user}
+                        setUser={setUser}
+                      />
+                    }
+                  />
+                </Routes>
+              ) : (
+                <Routes>
+                  <Route
+                    path="/"
+                    element={
+                      <HomePage user={user} setUser={setUser} hoots={hoots} />
+                    }
+                  />
+                  <Route
+                    path="/signup"
+                    element={<SignUpPage setUser={setUser} />}
+                  />
+                  <Route
+                    path="/login"
+                    element={<LogInPage setUser={setUser} />}
+                  />
+                  <Route path="*" element={null} />
+                  <Route path="/product/:productId" element={<ProductPage />} />
+                  <Route path="/cart" element={<CartPage />} />
+                  <Route path="/marketplace" element={<MarketplacePage />} />
+                  <Route
+                    path="/custom-product/:productId"
+                    element={<CustomProductDetail />}
+                  />
+                  <Route path="/custom-checkout" element={<CustomCheckout />} />
+                  <Route
+                    path="/order-confirmation"
+                    element={<OrderConfirmation />}
+                  />
+                  <Route path="/blogs" element={<ViewBlogsPage />} />
+                  <Route
+                    path="/posts"
+                    element={
+                      <PostListPage
+                        user={user}
+                        setUser={setUser}
+                        hoots={hoots}
+                      />
+                    }
+                  />
+                  <Route
+                    path="/plans"
+                    element={<PlanPage user={user} setUser={setUser} />}
+                  />
 
-                <Route path="/posts/new" element={<NewPostPage />} />
-                <Route path="/flights" element={<FlightInfoPage />} />
-                <Route path="/fly" element={<FlyPage />} />
-                <Route path="/blogs/:id" element={<BlogDetailPage />} />
-                <Route path="/articles" element={<BlogPage />} />
-                <Route path="/articles/:blogId" element={<NewBlogsDetail />} />
-                <Route
-                  path="/hoots/:hootId"
-                  element={
-                    <HootDetailPage
-                      hoots={hoots}
-                      user={user}
-                      setUser={setUser}
-                      handleAddHoot={handleAddHoot}
-                    />
-                  }
-                />
-                <Route
-                  path="/airlines/:airline/:location"
-                  element={<AirlineInfoPage />}
-                />
-                <Route
-                  path="/documents/:from/:to"
-                  element={<DocumentInfoPage />}
-                />
-                <Route
-                  path="/services/:service/:location"
-                  element={<ServicesInfoPage />}
-                />
-                <Route
-                  path="/allposts"
-                  element={
-                    <HootInfinitePage
-                      hoots={hoots}
-                      user={user}
-                      setUser={setUser}
-                    />
-                  }
-                />
-              </Routes>
-            )}
-          </section>
-        </CartProvider>
-        <Footer />
-      </main>
+                  <Route path="/posts/new" element={<NewPostPage />} />
+                  <Route path="/flights" element={<FlightInfoPage />} />
+                  <Route path="/fly" element={<FlyPage />} />
+                  <Route path="/blogs/:id" element={<BlogDetailPage />} />
+                  <Route path="/articles" element={<BlogPage />} />
+                  <Route
+                    path="/articles/:blogId"
+                    element={<NewBlogsDetail />}
+                  />
+                  <Route
+                    path="/hoots/:hootId"
+                    element={
+                      <HootDetailPage
+                        hoots={hoots}
+                        user={user}
+                        setUser={setUser}
+                        handleAddHoot={handleAddHoot}
+                      />
+                    }
+                  />
+                  <Route
+                    path="/airlines/:airline/:location"
+                    element={<AirlineInfoPage />}
+                  />
+                  <Route
+                    path="/documents/:from/:to"
+                    element={<DocumentInfoPage />}
+                  />
+                  <Route
+                    path="/services/:service/:location"
+                    element={<ServicesInfoPage />}
+                  />
+                  <Route
+                    path="/allposts"
+                    element={
+                      <HootInfinitePage
+                        hoots={hoots}
+                        user={user}
+                        setUser={setUser}
+                      />
+                    }
+                  />
+                </Routes>
+              )}
+            </section>
+          </CartProvider>
+          <Footer />
+        </main>
+      </StoreCartProvider>
     </>
   );
 }

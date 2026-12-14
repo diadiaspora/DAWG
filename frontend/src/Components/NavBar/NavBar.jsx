@@ -1,6 +1,7 @@
 import { NavLink, Link } from "react-router-dom";
 import { logOut } from "../../services/authService";
 import NavBarMobile from "../NavBarMobile/NavBarMobile";
+import CustomCartDropdown from "../CustomCartDropdown/CustomCartDropdown";
 import "./NavBar.css";
 
 export default function NavBar({ user, setUser, profile }) {
@@ -17,34 +18,26 @@ export default function NavBar({ user, setUser, profile }) {
       <nav className="NavBar">
         <div className="navbar-container">
           <a href="/" className="logo-link">
-          Download the App
+            Download the App
           </a>
           <div className="navbar-links">
             {user ? (
               <>
-                <NavLink to="/fly">Flights</NavLink>
-                <NavLink to="/plans">Plan</NavLink>
-                <NavLink to="/allposts">Posts</NavLink>
-                <NavLink to="/marketplace">Shop</NavLink>
-                <NavLink to="/profiles/">Profile</NavLink>
+             
                 <Link to="/" onClick={handleLogOut}>
-                  Log Out
+                  Sign Out
                 </Link>
-                <span>
+                <NavLink to="/profiles/">
                   <img
                     src={avatarSrc}
                     className="avatar"
                     alt="User Avatar"
                     style={{ marginRight: "42px" }}
                   />
-                </span>
+                </NavLink>
               </>
             ) : (
               <>
-                {/* <NavLink to="/fly">Flights</NavLink>
-            <NavLink to="/allposts">Posts</NavLink>
-            <NavLink to="/blogs">Blogs</NavLink>
-            <NavLink to="/marketplace">Shop</NavLink> */}
                 <NavLink to="/login">Log In</NavLink>
                 <NavLink to="/signup">Sign Up</NavLink>
                 <span>
@@ -70,32 +63,19 @@ export default function NavBar({ user, setUser, profile }) {
           <div className="navbar-links">
             {user ? (
               <>
-                <NavLink to="/fly">Flights</NavLink>
                 <NavLink to="/plans">Plan</NavLink>
                 <NavLink to="/allposts">Posts</NavLink>
                 <NavLink to="/marketplace">Shop</NavLink>
-                <NavLink to="/profiles/">Profile</NavLink>
-                <Link to="/" onClick={handleLogOut}>
-                  Log Out
-                </Link>
-                <span>
-                  <img
-                    src={avatarSrc}
-                    className="avatar"
-                    alt="User Avatar"
-                    style={{ marginRight: "42px" }}
-                  />
-                </span>
+         
               </>
             ) : (
               <>
-                <NavLink to="/fly">Flights</NavLink>
                 <NavLink to="/plans">Plan</NavLink>
-                <NavLink to="/marketplace">Shop</NavLink>
                 <NavLink to="/allposts">Posts</NavLink>
-            
+                <NavLink to="/marketplace">Shop</NavLink>
               </>
             )}
+            <CustomCartDropdown />
           </div>
         </div>
       </nav>

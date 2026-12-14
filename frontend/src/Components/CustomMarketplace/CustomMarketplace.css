@@ -1,0 +1,64 @@
+
+.custom-marketplace {
+  width: 100%;
+  max-width: 1080px;
+  margin: 40px auto;
+  padding: 0;
+  font-family: "Manrope", sans-serif;
+}
+
+.custom-marketplace-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.custom-marketplace-header h2 {
+  color: #1e3769;
+  font-size: 26px;
+  font-weight: 800;
+  margin: 0 0 6px;
+}
+
+.custom-marketplace-header p {
+  color: #777777;
+  font-size: 14px;
+  margin: 0;
+}
+
+.custom-marketplace-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+@media (max-width: 768px) {
+  .custom-marketplace {
+    padding: 0 12px;
+    margin: 28px auto;
+  }
+
+  .custom-marketplace-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .custom-marketplace-header h2 {
+    font-size: 21px;
+  }
+}
+
+@media (max-width: 360px) {
+  .custom-marketplace-grid {
+    gap: 8px;
+  }
+
+  .custom-product-info {
+    padding: 10px;
+  }
+
+  .custom-add-cart {
+    margin: 0 10px 10px;
+  }
+}

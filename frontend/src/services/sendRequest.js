@@ -1,6 +1,11 @@
 import { getToken } from "./authService";
 
-export default async function sendRequest(url, method = "GET", payload = null, extraHeaders = {}) {
+export default async function sendRequest(
+  url,
+  method = "GET",
+  payload = null,
+  extraHeaders = {},
+) {
   const options = { method };
 
   if (payload instanceof FormData) {
@@ -9,10 +14,11 @@ export default async function sendRequest(url, method = "GET", payload = null, e
     options.headers = { "Content-Type": "application/json" };
     options.body = JSON.stringify(payload);
   }
+
   const token = getToken();
+
   if (token) {
     options.headers ||= {};
-
     options.headers.Authorization = `Bearer ${token}`;
   }
 
@@ -20,11 +26,24 @@ export default async function sendRequest(url, method = "GET", payload = null, e
     ...options.headers,
     ...extraHeaders,
   };
+
   const res = await fetch(url, options);
 
-  if (res.ok) return res.json();
+  const responseText = await res.text();
 
-  const err = await res.json();
+  let data = {};
 
-  throw new Error(err.message);
+  if (responseText) {
+    try {
+      data = JSON.parse(responseText);
+    } catch {
+      data = { message: responseText };
+    }
+  }
+
+  if (!res.ok) {
+    throw new Error(data.message || `Request failed with status ${res.status}`);
+  }
+
+  return data;
 }

@@ -14,6 +14,8 @@ import MobileCarousel from "../../Components/MobileCarousel/MobileCarousel";
 import Destinations from "../../Components/Destinations/Destinations";
 import Feature from "../../Components/Feature/Feature";
 import Seperator from "../../Components/Seperator/Seperator";
+import CustomMarketplace from "../../Components/CustomMarketplace/CustomMarketplace";
+
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import "./HomePage.css";
@@ -161,6 +163,10 @@ export default function HomePage({ user, setUser, hoots, setHoots }) {
               <a href="/share-picture">Share a Picture</a>
             </div>
             {/* <Destinations /> */}
+            <div className="seperator">
+              If you dont know what to buy, buy something for your dawg.
+            </div>
+            <CustomMarketplace />
 
             <div className="seperator">
               If you dont know what to say, talk about your dawg
