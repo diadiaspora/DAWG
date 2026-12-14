@@ -47,22 +47,8 @@ export default function UserProfilePage({ user }) {
   return (
     <>
       <section style={{ paddingTop: "100px" }}>
-        <div
-          style={{
-            backgroundColor: "#1E3769",
-            width: "1012px",
-            display: "flex",
-            borderRadius: "7px",
-            height: "70px",
-            alignItems: "center",
-            marginBottom: "60px",
-            padding: "12px",
-            gap: "20px",
-            marginLeft: "42px",
-            color: "#ffffff",
-          }}
-        >
-          Profile
+        <div className="seperator">
+          If you dont know where your going, go with your dawg
         </div>
 
         <div className="profilecards">
@@ -73,24 +59,20 @@ export default function UserProfilePage({ user }) {
               user={user}
             />
           </div>
+
           <div className="userpets">
             <UsersPets user={user} pets={pets} setPets={setPets} />
           </div>
-          <div className="userplans">
-            <UsersPlansShort user={user} />
-          </div>
+       
         </div>
 
         <div style={{ width: "1012px", marginLeft: "42px" }}>
           <UserCarousel user={user} profile={profile} />
         </div>
 
-        <div style={{ marginTop: "75px" }}>{!isMobile && <Destinations />}</div>
 
-        <div style={{ marginLeft: "-42px" }}>
-          <UsersBlogs user={user} />
-          {/* <Articles /> */}
-        </div>
+
+    
       </section>
     </>
   );

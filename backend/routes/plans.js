@@ -3,22 +3,24 @@ const router = express.Router();
 const multer = require("multer");
 const upload = multer({ storage: multer.memoryStorage() });
 const plansCtrl = require("../controllers/plans");
+const ensureLoggedIn = require("../middleware/ensureLoggedIn");
 
-router.post("/", plansCtrl.create);
+router.post("/", ensureLoggedIn, plansCtrl.create);
 
-router.get("/", plansCtrl.index);
+router.get("/", ensureLoggedIn, plansCtrl.index);
 
-router.get("/:id", plansCtrl.show);
+router.get("/:id", ensureLoggedIn, plansCtrl.show);
 
 router.put(
   "/:id",
+  ensureLoggedIn,
   upload.fields([
     { name: "receipt", maxCount: 1 },
     { name: "ticket", maxCount: 1 },
   ]),
-  plansCtrl.update
+  plansCtrl.update,
 );
 
-router.delete("/:id", plansCtrl.deletePlan);
+router.delete("/:id", ensureLoggedIn, plansCtrl.deletePlan);
 
 module.exports = router;

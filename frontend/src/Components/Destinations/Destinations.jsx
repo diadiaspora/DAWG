@@ -10,8 +10,8 @@ export default function Destinations() {
     widgetRef.current.innerHTML = "";
 
     const script = document.createElement("script");
-    script.src =
-      "https://tpwidg.com/content?currency=usd&trs=614678&shmarker=639991&locale=en&powered_by=true&from_name=JFK&limit=6&primary_color=1e3769&results_background_color=FFFFFF&form_background_color=FFFFFF&promo_id=4563&campaign_id=111";
+   script.src =
+     "https://tpwidg.com/content?currency=usd&trs=614678&shmarker=639991&locale=en&powered_by=true&limit=6&primary_color=%231E3769&results_background_color=FFFFFF&form_background_color=FFFFFF&promo_id=4563&campaign_id=111";
     script.async = true;
     script.charset = "utf-8";
 
@@ -37,7 +37,6 @@ export default function Destinations() {
         border: "1px solid #D3D3D3",
         boxShadow: "1px 2px 20px rgba(129, 129, 129, 0.2)",
         marginTop: "24px",
-        
       }}
     />
   );

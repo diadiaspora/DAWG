@@ -15,10 +15,7 @@ export default function HootCard({ hoot, user, setUser }) {
 
   const handleAddComment = async (commentFormData) => {
     try {
-      const newComment = await hootService.comment(
-        localHoot._id,
-        commentFormData
-      );
+      await hootService.comment(localHoot._id, commentFormData);
       const updated = await hootService.show(localHoot._id);
       setLocalHoot(updated);
     } catch (err) {
@@ -26,39 +23,37 @@ export default function HootCard({ hoot, user, setUser }) {
     }
   };
 
-const handleLikeClick = async (e) => {
-  e.stopPropagation();
+  const handleLikeClick = async (e) => {
+    e.stopPropagation();
 
-  try {
-    // Anonymous visitors can like, but cannot unlike
-    if (!user) {
-      const guestId = localStorage.getItem("dawgGuestId");
+    try {
+      // Anonymous visitors can like, but cannot unlike
+      if (!user) {
+        const guestId = localStorage.getItem("dawgGuestId");
 
-      if (guestId && localHoot.guestLikes?.includes(guestId)) {
+        if (guestId && localHoot.guestLikes?.includes(guestId)) {
+          return;
+        }
+
+        const updated = await hootService.likeHoot(localHoot._id);
+        setLocalHoot(updated);
         return;
       }
 
-      const updated = await hootService.likeHoot(localHoot._id);
-      console.log("Guest ID:", localStorage.getItem("dawgGuestId"));
-      console.log("Guest likes returned:", updated.guestLikes);
+      // Registered users can like and unlike
+      let updated;
+
+      if (localHoot.likes?.includes(user._id)) {
+        updated = await hootService.unlikeHoot(localHoot._id);
+      } else {
+        updated = await hootService.likeHoot(localHoot._id);
+      }
+
       setLocalHoot(updated);
-      return;
+    } catch (err) {
+      console.error("Like/unlike failed", err);
     }
-
-    // Registered users can like and unlike
-    let updated;
-
-    if (localHoot.likes.includes(user._id)) {
-      updated = await hootService.unlikeHoot(localHoot._id);
-    } else {
-      updated = await hootService.likeHoot(localHoot._id);
-    }
-
-    setLocalHoot(updated);
-  } catch (err) {
-    console.error("Like/unlike failed", err);
-  }
-};
+  };
 
   const handleCommentClick = (e) => {
     e.stopPropagation();
@@ -79,31 +74,63 @@ const handleLikeClick = async (e) => {
       className="hoot-card"
       onClick={() => navigate(`/hoots/${localHoot._id}`)}
     >
-      <div
-        style={{ display: "flex", alignItems: "center", marginBottom: "8px" }}
+      <header
+        style={{
+          marginBottom: "18px",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+        }}
       >
-        <img
-          src={localHoot.author?.avatar || "https://i.ibb.co/5x5Td7ks/av-1.png"}
-          alt="Avatar"
+        <div style={{ display: "flex", alignItems: "center" }}>
+          <img
+            src={
+              localHoot.author?.avatar || "https://i.ibb.co/5x5Td7ks/av-1.png"
+            }
+            alt="Avatar"
+            style={{
+              width: "32px",
+              height: "32px",
+              borderRadius: "50%",
+              objectFit: "cover",
+              border: "1px solid #d3d3d3",
+            }}
+          />
+
+          <p
+            style={{
+              fontWeight: "bold",
+              fontSize: "18px",
+              color: "#000000",
+              marginLeft: "6px",
+              marginTop: "0px",
+              marginBottom: "0px",
+              fontFamily: "Manrope, sans-serif",
+            }}
+          >
+            {localHoot.author?.username
+              ? localHoot.author.username.charAt(0).toUpperCase() +
+                localHoot.author.username.slice(1)
+              : "Anonymous"}
+          </p>
+        </div>
+
+        <p
           style={{
-            width: "32px",
-            height: "32px",
-            borderRadius: "50%",
-            objectFit: "cover",
+            fontWeight: "bold",
+            fontSize: "14px",
+            color: "#888888",
+            margin: "0",
+            fontFamily: "Manrope, sans-serif",
           }}
-        />
-        <p style={{ marginLeft: "10px", fontWeight: "bold" }}>
-          {localHoot.author?.username || "Anonymous"}
-        </p>
-        <div style={{ marginLeft: "auto", fontSize: "12px", color: "#999" }}>
+        >
           {new Date(localHoot.createdAt).toLocaleDateString("en-US", {
             month: "short",
             day: "numeric",
           })}
-        </div>
-      </div>
+        </p>
+      </header>
 
-      <h3 style={{ margin: "0 0 8px 0" }}>{localHoot.title}</h3>
       {localHoot.gifUrl && (
         <img
           src={localHoot.gifUrl}
@@ -112,27 +139,80 @@ const handleLikeClick = async (e) => {
             width: "100%",
             maxHeight: "100%",
             objectFit: "cover",
-            borderRadius: "6px",
-            marginBottom: "8px",
+            borderRadius: "25px",
+            marginBottom: "0px",
           }}
         />
       )}
-      <p style={{ margin: 0, color: "#555" }}>{previewText}</p>
 
       <div
         style={{
-          display: "flex",
-          justifyContent: "flex-end",
-          marginTop: "12px",
+          marginLeft: "0px",
+          border: "1px solid #d3d3d3",
+          padding: "12px",
+          borderRadius: "20px",
+          backgroundColor: "#F9F9F9",
+          marginTop: "24px",
+          marginBottom: "12px",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-          {(user && localHoot.likes.includes(user._id)) ||
-          (localHoot.guestLikes || []).includes(
-            localStorage.getItem("dawgGuestId"),
-          ) ? (
+        <h3
+          style={{
+            fontWeight: "bold",
+            fontSize: "16px",
+            color: "#000000",
+            fontFamily: "Manrope, sans-serif",
+          }}
+        >
+          {localHoot.title}
+        </h3>
+
+        <p
+          style={{
+            fontWeight: "500",
+            fontSize: "14px",
+            color: "#000000",
+            fontFamily: "Manrope, sans-serif",
+            margin: 0,
+            lineHeight: "1.5em",
+          }}
+        >
+          {localHoot.text}
+        </p>
+      </div>
+
+      {/* Likes and comments */}
+      <div
+        onClick={(e) => e.stopPropagation()}
+        style={{
+          display: "flex",
+          justifyContent: "flex-end",
+          alignItems: "center",
+          gap: "16px",
+          marginTop: "0px",
+          marginBottom: "12px",
+        }}
+      >
+        {/* Likes */}
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: "6px",
+            fontSize: "16px",
+            fontFamily: "Manrope, sans-serif",
+          }}
+        >
+          {(user && localHoot.likes?.includes(user._id)) ||
+          (!user &&
+            (localHoot.guestLikes || []).includes(
+              localStorage.getItem("dawgGuestId"),
+            )) ? (
             <FaHeart
-              style={{ color: "red", cursor: user ? "pointer" : "default" }}
+              style={{
+                color: "red",
+                cursor: user ? "pointer" : "default",
+              }}
               onClick={handleLikeClick}
             />
           ) : (
@@ -141,25 +221,33 @@ const handleLikeClick = async (e) => {
               onClick={handleLikeClick}
             />
           )}
+
           <span>
-            {localHoot.likes.length + (localHoot.guestLikes?.length || 0)}
+            {(localHoot.likes?.length || 0) +
+              (localHoot.guestLikes?.length || 0)}
           </span>
         </div>
+
+        {/* Comments - display only */}
         <div
-          style={{ marginLeft: "12px", display: "flex", alignItems: "center" }}
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: "6px",
+            fontSize: "16px",
+            fontFamily: "Manrope, sans-serif",
+          }}
         >
-          <FaRegComment
-            style={{ cursor: "pointer" }}
-            onClick={handleCommentClick}
-          />
-          <span style={{ marginLeft: "6px", fontSize: "12px" }}>
-            {localHoot.comments.length}
+          <FaRegComment />
+
+          <span style={{ fontSize: "16px" }}>
+            {localHoot.comments?.length || 0}
           </span>
         </div>
       </div>
-
-      <CommentForm handleAddComment={handleAddComment} parentId={null} />
-
+      <div style={{marginBottom: "12px"}}>
+        <CommentForm handleAddComment={handleAddComment} parentId={null} />
+      </div>
       <div>
         {!localHoot.comments?.length && (
           <p
@@ -167,15 +255,16 @@ const handleLikeClick = async (e) => {
               borderStyle: "solid",
               borderWidth: "1px",
               borderColor: "#E9E9E9",
-              borderRadius: "7px",
+              borderRadius: "25px",
               marginLeft: "42px",
-              padding: "8px",
+              padding: "12px",
               marginTop: "8px",
             }}
           >
             There are no comments.
           </p>
         )}
+
         {nestedComments.map((comment) => (
           <CommentThread
             key={comment._id}

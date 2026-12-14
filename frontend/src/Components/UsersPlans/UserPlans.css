@@ -3,16 +3,17 @@
   margin-top: 42px;
 }
 .blue-plans {
-  background-color: #1e3769;
-  width: 100%;
-  max-width: 1012px;
-  display: flex;
-  border-radius: 7px;
-  height: 70px;
-  align-items: baseline;
+  height: 60px;
+  background-color: #57B6CC;
+  border-radius: 50px;
   margin-bottom: 24px;
-  padding: 12px;
-  box-sizing: border-box;
+  color: #15284E;
+  font-family: "Manrope", sans-serif;
+  font-weight: 800;
+  font-size: 20px;
+  padding-left: 24px;
+  padding-top: 24px;
+  max-width: 1080px;
 }
 
 @media (max-width: 768px) {

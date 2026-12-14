@@ -118,7 +118,7 @@ export default function HootFeature(props) {
                   </strong>
                 </p>
 
-                <div style={{ marginLeft: "auto" }}>
+             
                   <p
                     style={{
                       fontWeight: "bold",
@@ -137,7 +137,7 @@ export default function HootFeature(props) {
                       },
                     )}
                   </p>
-                </div>
+                
               </header>
 
               <Link

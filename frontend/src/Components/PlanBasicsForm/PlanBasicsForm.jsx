@@ -2,14 +2,67 @@ import { useState, useEffect } from "react";
 import * as planService from "../../services/planService";
 import "./PlanBasicForm.css";
 import { useNavigate } from "react-router-dom";
-import Calendar from "../Calendar/Calendar.jsx";
+import CalendarFull from "../CalendarFull/CalendarFull.jsx";
+import LoginComponent from "../LoginComponent/LoginComponent.jsx";
 
-export default function PlanBasicsForm() {
+const countries = [
+  ["US", "United States"],
+  ["CA", "Canada"],
+  ["MX", "Mexico"],
+  ["PE", "Peru"],
+  ["CL", "Chile"],
+  ["AR", "Argentina"],
+  ["BR", "Brazil"],
+  ["CO", "Colombia"],
+  ["EC", "Ecuador"],
+  ["CR", "Costa Rica"],
+  ["PA", "Panama"],
+  ["GB", "United Kingdom"],
+  ["IE", "Ireland"],
+  ["FR", "France"],
+  ["ES", "Spain"],
+  ["PT", "Portugal"],
+  ["IT", "Italy"],
+  ["DE", "Germany"],
+  ["NL", "Netherlands"],
+  ["BE", "Belgium"],
+  ["CH", "Switzerland"],
+  ["AT", "Austria"],
+  ["GR", "Greece"],
+  ["TR", "Turkey"],
+  ["HR", "Croatia"],
+  ["JP", "Japan"],
+  ["CN", "China"],
+  ["KR", "South Korea"],
+  ["TH", "Thailand"],
+  ["VN", "Vietnam"],
+  ["PH", "Philippines"],
+  ["ID", "Indonesia"],
+  ["MY", "Malaysia"],
+  ["SG", "Singapore"],
+  ["IN", "India"],
+  ["AU", "Australia"],
+  ["NZ", "New Zealand"],
+  ["ZA", "South Africa"],
+  ["EG", "Egypt"],
+  ["MA", "Morocco"],
+  ["KE", "Kenya"],
+  ["AE", "United Arab Emirates"],
+];
+
+function getFlag(code) {
+  return String.fromCodePoint(
+    ...[...code].map((char) => 127397 + char.charCodeAt(0)),
+  );
+}
+
+export default function PlanBasicsForm({ user, setUser }) {
   const [formData, setFormData] = useState({
     month: "",
     day: "",
     year: "",
-    destination: "",
+    country: "",
+    city: "",
     notes: "",
   });
 
@@ -33,17 +86,19 @@ export default function PlanBasicsForm() {
 
   function handleDateChange(evt) {
     const date = evt.target.value;
+
     if (!date) {
       setFormData({
+        ...formData,
         month: "",
         day: "",
         year: "",
-        destination: formData.destination,
-        notes: formData.notes,
       });
       return;
     }
+
     const [year, month, day] = date.split("-");
+
     setFormData({
       ...formData,
       year,
@@ -56,8 +111,21 @@ export default function PlanBasicsForm() {
 
   async function handleSubmit(evt) {
     evt.preventDefault();
+
+    if (!user) return;
+
     try {
-      const plan = await planService.create(formData);
+      const planData = {
+        month: formData.month,
+        day: formData.day,
+        year: formData.year,
+        destination: `${getFlag(formData.country)} ${
+          countries.find(([code]) => code === formData.country)?.[1] || ""
+        }, ${formData.city}`,
+        notes: formData.notes,
+      };
+
+      const plan = await planService.create(planData);
       navigate(`/plans/${plan._id}`);
     } catch (err) {
       setErrorMsg("Saving Plan Failed");
@@ -67,16 +135,13 @@ export default function PlanBasicsForm() {
   return (
     <div
       className="plan-containter"
-      style={{ marginBottom: "0px", display: "flex" }}
+      style={{ marginTop: "24px", display: "flex" }}
     >
       <div>
         <div className="bluehead">
-          <h3
-            style={{ marginLeft: "42px", fontSize: "24px", color: "#ffffff" }}
-          >
-            Create a Plan
-          </h3>
+          <div className="seperator">Create a Plan</div>
         </div>
+
         <form
           className="formula"
           onSubmit={handleSubmit}
@@ -96,10 +161,10 @@ export default function PlanBasicsForm() {
                   type="date"
                   onChange={handleDateChange}
                   style={{
-                    borderRadius: "7px",
+                    borderRadius: "50px",
                     height: "44px",
                     backgroundColor: "#F2F4F7",
-                    border: "1px solid #BCC7D4",
+                    border: "1px solid #d3d3d3",
                     padding: "0 10px",
                     width: "300px",
                     marginLeft: "12px",
@@ -118,10 +183,10 @@ export default function PlanBasicsForm() {
                     onChange={handleChange}
                     style={{
                       width: "150px",
-                      borderRadius: "7px",
-                      height: "44px",
-                      backgroundColor: "#F2F4F7",
-                      border: "1px solid #BCC7D4",
+                      borderRadius: "50px",
+                      height: "54px",
+                      backgroundColor: "#f9f9f9",
+                      border: "1px solid #d3d3d3",
                     }}
                   >
                     <option value="">-- Select Month --</option>
@@ -160,15 +225,13 @@ export default function PlanBasicsForm() {
                     onChange={handleChange}
                     style={{
                       width: "70px",
-                      borderRadius: "7px",
-                      height: "44px",
-                      backgroundColor: "#F2F4F7",
-                      borderStyle: "solid",
-                      borderWidth: "1px",
-                      borderColor: "#BCC7D4",
+                      borderRadius: "50px",
+                      height: "54px",
+                      backgroundColor: "#f9f9f9",
+                      border: "1px solid #d3d3d3",
                     }}
                   >
-                    <option value=""> Day </option>
+                    <option value="">Day</option>
                     {[...Array(31).keys()].map((d) => (
                       <option key={d + 1} value={d + 1}>
                         {d + 1}
@@ -191,15 +254,13 @@ export default function PlanBasicsForm() {
                     onChange={handleChange}
                     style={{
                       width: "100px",
-                      borderRadius: "7px",
-                      height: "44px",
-                      backgroundColor: "#F2F4F7",
-                      borderStyle: "solid",
-                      borderWidth: "1px",
-                      borderColor: "#BCC7D4",
+                      borderRadius: "50px",
+                      height: "54px",
+                      backgroundColor: "#f9f9f9",
+                      border: "1px solid #d3d3d3",
                     }}
                   >
-                    <option value=""> Year </option>
+                    <option value="">Year</option>
                     {[2025, 2026, 2027, 2028].map((y) => (
                       <option key={y} value={y}>
                         {y}
@@ -214,24 +275,64 @@ export default function PlanBasicsForm() {
               style={{
                 display: "flex",
                 flexDirection: "column",
-                marginLeft: isMobile ? "10px" : "10px",
+                marginLeft: "10px",
                 flexGrow: 1,
               }}
             >
-              <label style={{ marginLeft: "0px" }}>Destination</label>
+              <label style={{ marginLeft: "0px" }}>Country</label>
+              <select
+                name="country"
+                value={formData.country}
+                onChange={handleChange}
+                required
+                style={{
+                  width: "100%",
+                  minWidth: "150px",
+                  height: "54px",
+                  borderRadius: "50px",
+                  backgroundColor: "#f9f9f9",
+                  border: "1px solid #d3d3d3",
+                  padding: "0 14px",
+                }}
+              >
+                <option value="">Select Country</option>
+                {countries.map(([code, name]) => (
+                  <option key={code} value={code}>
+                    {getFlag(code)} {name}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                marginLeft: "10px",
+                flexGrow: 1,
+              }}
+            >
+              <label style={{ marginLeft: "0px" }}>City</label>
               <input
                 type="text"
-                name="destination"
-                value={formData.destination}
+                name="city"
+                value={formData.city}
                 onChange={handleChange}
                 className="destiny"
+                placeholder="Enter city"
+                required
               />
             </div>
           </div>
 
-          {/* Only show Notes if NOT mobile */}
           {!isMobile && (
-            <div style={{ marginTop: "-22px" }}>
+            <div
+              style={{
+                marginTop: "-22px",
+                display: "flex",
+                flexDirection: "column",
+              }}
+            >
               <label style={{ marginLeft: "0px" }}>Notes</label>
               <textarea
                 name="notes"
@@ -239,20 +340,30 @@ export default function PlanBasicsForm() {
                 onChange={handleChange}
                 rows={4}
                 style={{
-                  width: "598px",
-                  borderRadius: "7px",
-                  backgroundColor: "#F2F4F7",
+                  width: "698px",
+                  borderRadius: "25px",
+                  backgroundColor: "#F9f9f9",
                   borderStyle: "solid",
                   borderWidth: "1px",
-                  borderColor: "#BCC7D4",
+                  borderColor: "#d3d3d3",
                 }}
               />
             </div>
           )}
 
           <div style={{ textAlign: "right", marginRight: "-43px" }}>
-            <button type="submit" className="create-plan">
-              Create Plan
+            <button
+              type="submit"
+              className="create-plan"
+              disabled={!user}
+              style={{
+                backgroundColor: user ? "#1E3769" : "#D3D3D3",
+                borderColor: user ? "#1E3769" : "#D3D3D3",
+                color: user ? "#FFFFFF" : "#666666",
+                cursor: user ? "pointer" : "not-allowed",
+              }}
+            >
+              {user ? "Create Plan" : "Sign in or sign up to create a plan"}
             </button>
           </div>
         </form>
@@ -262,9 +373,9 @@ export default function PlanBasicsForm() {
 
       <div
         className="calendar-wrapper"
-        style={{ height: "350px", marginRight: "0px", marginLeft: "42px" }}
+        style={{ height: "100%", marginRight: "0px", marginLeft: "24px" }}
       >
-        <Calendar />
+        {user ? <CalendarFull /> : <LoginComponent setUser={setUser} />}
       </div>
     </div>
   );

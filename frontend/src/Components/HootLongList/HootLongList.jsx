@@ -39,7 +39,7 @@ export default function HootLongList(props) {
                 borderColor: "#d3d3d3",
                 backgroundColor: "#ffffff",
                 borderWidth: "1px",
-                borderRadius: "50px",
+                borderRadius: "25px",
                 height: "500px",
                 minWidth: "320px",
                 maxWidth: "320px",

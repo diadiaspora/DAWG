@@ -1,140 +1,113 @@
 import "./Footer.css";
 import { Link } from "react-router-dom";
-import NewsLetter from "../../Components/NewsLetter/NewsLetter.jsx";
-import { useEffect, useRef, useState } from "react";
+
+const socialLinks = {
+  instagram: "",
+  facebook: "",
+  pinterest: "",
+  linkedin: "",
+};
 
 export default function Footer() {
-  const klookRef = useRef();
-  const [isMobile, setIsMobile] = useState(false);
-
-  useEffect(() => {
-    const handleResize = () => {
-      setIsMobile(window.innerWidth < 768); 
-    };
-
-    handleResize(); 
-    window.addEventListener("resize", handleResize);
-
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
-
-  useEffect(() => {
-    if (!isMobile && klookRef.current) {
-      klookRef.current.innerHTML = `
-        <ins class="klk-aff-widget"
-          data-wid="93395"
-          data-bgtype="Play"
-          data-adid="1085867"
-          data-lang="en"
-          data-prod="banner"
-          data-width="468"
-          data-height="60">
-          <a href="//www.klook.com/?aid=">Klook.com</a>
-        </ins>
-      `;
-
-      const script = document.createElement("script");
-      script.type = "text/javascript";
-      script.async = true;
-      script.src = "https://affiliate.klook.com/widget/fetch-iframe-init.js";
-      klookRef.current.appendChild(script);
-    }
-  }, [isMobile]);
-
   return (
-    <>
-      <div
-        className="footer-container"
-        style={{
-          backgroundColor: "#DFE2E7",
-          marginTop: "42px",
-          color: "#1E3769",
-          display: "flex",
-          flexWrap: "wrap",
-        }}
-      >
-        <div
-          style={{
-            width: "662px",
-            marginLeft: "42px",
-            marginRight: "42px",
-            marginTop: "22px"
-          }}
-        >
-          <div style={{ display: "flex" }}>
-            <div>
+    <footer className="footer-container">
+      <div className="footer-main">
+        <div className="footer-about">
+          <h2 className="footer-logo">DAWG</h2>
+          <p className="footer-tagline">Travel better. Travel together.</p>
 
-            </div>
-            <div>
-              <h3 style={{ fontSize: "15px" }}>
-                If you have traveled with your pet please share info
-              </h3>
-              <ul>
-                <li style={{ fontSize: "13px" }}>
-                  Have you had an experience with an Airline? Did you find the
-                  perfect veterinarian while abroad?
-                </li>
-                <li style={{ fontSize: "13px" }}>
-                  Do you find out important info about documentation needed to
-                  travel to a specific country?
-                </li>
-                <li style={{ fontSize: "13px" }}>
-                  Did you have a unique experience with an Airline?
-                </li>
-              </ul>
-            </div>
-          </div>
-          <strong style={{ fontSize: "15px" }}>
-            <p> We are a community.</p>
-            <p>
-              We want everyone to know everything about traveling safely and
-              easily with their pet.
-            </p>
-          </strong>
-
-          <p style={{ fontSize: "15px" }}>
-            <strong> Contact Us:</strong> dia.diaspora@gmail.com
+          <h3>We are a community.</h3>
+          <p>
+            We want everyone to know everything about traveling safely and
+            easily with their pet.
           </p>
-          {!isMobile && (
-            <>
-              <div style={{ fontSize: "15px" }}>
-                Subscribe for Updates about our mobile App!
-              </div>
-              <div style={{ marginTop: "32px" }}>
-                <div
-                  ref={klookRef}
-                  style={{
-                    borderRadius: "7px",
-                    overflow: "hidden",
-                    width: "468px",
-                    height: "60px",
-                  }}
-                />
-              </div>
-            </>
-          )}
+
+          <p>
+            Have you traveled with your pet? Share your experiences,
+            recommendations, and advice with the DAWG community.
+          </p>
+
+          <p className="footer-contact">
+            <strong>Contact Us:</strong>{" "}
+            <a href="mailto:dia.diaspora@gmail.com">dia.diaspora@gmail.com</a>
+          </p>
         </div>
 
-        {!isMobile && (
-          <div style={{ width: "310px", marginBottom: "42px" }}>
-            <NewsLetter />
+        <div className="footer-links">
+          <div className="footer-column">
+            <h3>Explore</h3>
+            <Link to="/airlines">Airline Information</Link>
+            <Link to="/documents">Travel Documents</Link>
+            <Link to="/services">Travel Services</Link>
+            <Link to="/plans">Travel Planner</Link>
+            <Link to="/destinations">Destinations</Link>
+            <Link to="/hotels">Hotels</Link>
           </div>
-        )}
+
+          <div className="footer-column">
+            <h3>Community</h3>
+            <Link to="/hoots">Hoots</Link>
+            <Link to="/pets">Pet Profiles</Link>
+            <Link to="/gallery">Gallery</Link>
+            <Link to="/blogs">Blog</Link>
+            <Link to="/marketplace">Marketplace</Link>
+          </div>
+
+          <div className="footer-column">
+            <h3>About</h3>
+            <Link to="/about">About DAWG</Link>
+            <Link to="/contact">Contact Us</Link>
+            <Link to="/faq">FAQ</Link>
+            <Link to="/privacy">Privacy Policy</Link>
+            <Link to="/terms">Terms of Service</Link>
+            <Link to="/affiliate-disclosure">Affiliate Disclosure</Link>
+          </div>
+        </div>
       </div>
-      <div
-        style={{
-          backgroundColor: "#1E3769",
-          height: "54px",
-          padding: "12px",
-          color: "#ffffff",
-        }}
-      >
-        <strong>
-          Also, Everyone has there own unique experience. Heres a link to share
-          yours
-          <Link style={{ color: "#4AA692" }}>BIPOC|LGBTQ</Link>
-        </strong>
+
+      <div className="footer-bottom">
+        <div className="footer-bottom-content">
+          <p>© {new Date().getFullYear()} DAWG. All rights reserved.</p>
+
+          <div className="footer-socials">
+            <a
+              href={socialLinks.instagram || undefined}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Instagram
+            </a>
+            <a
+              href={socialLinks.facebook || undefined}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Facebook
+            </a>
+            <a
+              href={socialLinks.pinterest || undefined}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Pinterest
+            </a>
+            <a
+              href={socialLinks.linkedin || undefined}
+              target="_blank"
+              rel="noreferrer"
+            >
+              LinkedIn
+            </a>
+            <a href="mailto:dia.diaspora@gmail.com">Gmail</a>
+          </div>
+        </div>
+
+        <div className="footer-community">
+          Everyone has their own unique experience.{" "}
+          <Link to="/hoots">Share yours with the DAWG community.</Link>{" "}
+          Celebrate diverse travelers through our BIPOC and LGBTQ+ community.
+        </div>
       </div>
-    </>
+    </footer>
   );
 }

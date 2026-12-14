@@ -163,7 +163,10 @@ export default function App() {
                   path="/services/:service/:location"
                   element={<ServicesInfoPage />}
                 />
-                <Route path="/plans" element={<PlanPage />} />
+                <Route
+                  path="/plans"
+                  element={<PlanPage user={user} setUser={setUser} />}
+                />
                 <Route path="/marketplace" element={<MarketplacePage />} />
                 <Route
                   path="/write"
@@ -266,7 +269,10 @@ export default function App() {
                     <PostListPage user={user} setUser={setUser} hoots={hoots} />
                   }
                 />
-                <Route path="/plans" element={<PlanPage />} />
+                <Route
+                  path="/plans"
+                  element={<PlanPage user={user} setUser={setUser} />}
+                />
 
                 <Route path="/posts/new" element={<NewPostPage />} />
                 <Route path="/flights" element={<FlightInfoPage />} />

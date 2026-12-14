@@ -5,11 +5,12 @@ import SearchComponent from "../../Components/SearchComponent/SearchComponent.js
 import Marketplace from "../../Components/Marketplace/Marketplace.jsx";
 import MarketplaceMobile from "../../Components/MarketplaceMobile/MarketplaceMobile.jsx"; // import mobile version
 import HotelComponent from "../../Components/HotelComponent/HotelComponent";
+import Destinations from "../../Components/Destinations/Destinations";
 import UsersPlans from "../../Components/UsersPlans/UsersPlans";
 
 import "./PlanPage.css";
 
-export default function PlanPage({ user }) {
+export default function PlanPage({ user, setUser }) {
   const [planId, setPlanId] = useState(null);
   const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
   const klookRef = useRef(null);
@@ -23,53 +24,39 @@ export default function PlanPage({ user }) {
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
-  useEffect(() => {
-    if (!klookRef.current) return;
-
-    klookRef.current.innerHTML = `
-      <ins class="klk-aff-widget" 
-           data-wid="93395" 
-           data-bgtype="Play" 
-           data-adid="1085930" 
-           data-lang="en" 
-           data-prod="banner" 
-           data-width="468" 
-           data-height="60">
-        <a href="//www.klook.com/?aid=">Klook.com</a>
-      </ins>
-    `;
-
-    const script = document.createElement("script");
-    script.type = "text/javascript";
-    script.async = true;
-    script.src = "https://affiliate.klook.com/widget/fetch-iframe-init.js";
-    klookRef.current.appendChild(script);
-
-    return () => {
-      if (klookRef.current) {
-        klookRef.current.innerHTML = "";
-      }
-    };
-  }, []);
-
   return (
     <>
       <section className="plan">
-    
         <div>
           <div>
-            <PlanBasicsForm planId={planId} setPlanId={setPlanId} />
+            <PlanBasicsForm
+              planId={planId}
+              setPlanId={setPlanId}
+              user={user}
+              setUser={setUser}
+            />
           </div>
-          <div className="klook-banner" ref={klookRef}></div>
-          <div style={{ marginTop: "75px" }}>
-            <HotelComponent />
+      
+          {user && (
+            <div style={{ marginTop: "100px" }}>
+              <UsersPlans user={user} />
+            </div>
+          )}
+          <div
+            style={{
+              maxWidth: "1080px",
+              width: "100%",
+              margin: "0 auto",
+            }}
+          >
+            <div className="seperator" style={{marginTop: "24px"}}>
+              If you dont know where your going, go with your dawg
+            </div>
+            <Destinations />
           </div>
-          <div style={{ marginTop: "100px" }}>
-            <UsersPlans user={user} />
-          </div>
-          <div style={{ marginTop: "-30px", marginLeft: "42px" }}>
+          {/* <div style={{ marginTop: "-30px", marginLeft: "42px" }}>
             {isMobile ? <MarketplaceMobile /> : <Marketplace />}
-          </div>
+          </div> */}
         </div>
         {/* <Articles />  */}
       </section>

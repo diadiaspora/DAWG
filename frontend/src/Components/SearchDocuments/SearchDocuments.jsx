@@ -68,40 +68,43 @@ const customStyles = {
   control: (base, state) => ({
     ...base,
     width: "100%",
-    height: 48,
-    marginLeft: 18,
-    backgroundColor: "#F2F4F7",
-    borderColor: state.isFocused ? "#4AA692" : "#E9E9E9",
-    borderRadius: 7,
-    boxShadow: state.isFocused ? "0 0 0 2px rgba(74, 166, 146, 0.697)" : "none",
-    fontFamily: "Roboto, Helvetica, sans-serif",
+    height: 54,
+    marginLeft: 0,
+    backgroundColor: "#f9f9f9",
+    borderColor: state.isFocused ? "#57B6CC" : "#d3d3d3",
+    borderRadius: 50,
+    boxShadow: state.isFocused ? "0 0 0 0px #57B6CC" : "none",
+    fontFamily: "Manrope, sans-serif",
     fontSize: "14px",
     cursor: "pointer",
     "&:hover": {
-      borderColor: "#4AA692",
-      borderWidth: "2px",
+      borderColor: "#57B6CC",
+      borderWidth: "1px",
     },
   }),
 
   option: (base, state) => ({
     ...base,
-    backgroundColor: state.isFocused ? "#4AA692" : "#ffffff",
+    backgroundColor: state.isFocused ? "#57B6CC" : "#ffffff",
     color: state.isFocused ? "#ffffff" : "#000000",
-    fontFamily: "Roboto, Helvetica, sans-serif",
+    fontFamily: "Manrope, sans-serif",
     fontSize: "14px",
     cursor: "pointer",
   }),
-  dropdownIndicator: (base, state) => ({
+
+  dropdownIndicator: (base) => ({
     ...base,
-    color: "#4AA692",
+    color: "#57B6CC",
     "&:hover": {
-      color: "#4AA692",
+      color: "#57B6CC",
     },
   }),
+
   indicatorSeparator: (base) => ({
     ...base,
     display: "none",
   }),
+
   menu: (base) => ({
     ...base,
     zIndex: 9999,

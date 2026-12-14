@@ -54,16 +54,14 @@ export default function UserPlans() {
       <div className="blue-plans">
         <h1
           style={{
-            fontSize: "18px",
-            color: "#ffffff",
-            marginTop: "10px",
-            marginLeft: "21px",
-            marginRight: "660px",
+           
+       
+        
           }}
         >
           Upcoming Trips
         </h1>
-        <button>Plan a New Trip</button>
+  
       </div>
 
       {plans.length ? (

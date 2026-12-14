@@ -98,8 +98,22 @@ export default function HootInfinatePage({ user, setUser }) {
     return createdHoot;
   };
 
+  useEffect(() => {
+    const script = document.createElement("script");
+
+    script.type = "text/javascript";
+    script.async = true;
+    script.src = "https://affiliate.klook.com/widget/fetch-iframe-init.js";
+
+    document.body.appendChild(script);
+
+    return () => {
+      script.remove();
+    };
+  }, []);
+
   return (
-    <section className="home">
+    <section style={{ marginTop: "24px" }}>
       <div className="wide">
         <main className="mainly">
           {hoots.map((hoot, index) => {
@@ -121,10 +135,25 @@ export default function HootInfinatePage({ user, setUser }) {
 
           {!hasMore && <p className="end-message">No more hoots.</p>}
         </main>
-
-        <aside className="formerly">
-          <HootForm handleAddHoot={handleAddHoot} />
-        </aside>
+        <div>
+          <aside className="formerly">
+            <HootForm handleAddHoot={handleAddHoot} />
+          </aside>
+          <div className="widget">
+            <ins
+              className="klk-aff-widget"
+              data-wid="93395"
+              data-bgtype="Play"
+              data-adid="1646148"
+              data-lang="en-BS"
+              data-prod="banner"
+              data-width="300"
+              data-height="250"
+            >
+              <a href="//www.klook.com/?aid=">Klook.com</a>
+            </ins>
+          </div>
+        </div>
       </div>
     </section>
   );
