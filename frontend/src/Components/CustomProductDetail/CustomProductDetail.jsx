@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useStoreCart } from "../../context/StoreCartContext";
-import products from "../../data/products";
+import products from "../../Data/products";
 import "./CustomProductDetail.css";
 
 export default function CustomProductDetail() {
