@@ -1,5 +1,7 @@
 
-/* Destination Photo Gallery */
+.plan-container {
+ background-color: #ffffff;
+}
 
 .destination-photo-section {
   width: 100%;
@@ -282,4 +284,15 @@
   .destination-selected-preview-image {
     max-height: 240px;
   }
+}
+
+/* INPUT AND DROPDOWN FOCUS BORDER */
+.plan-date-field select:focus,
+.plan-date-input:focus,
+.plan-destination-field input:focus,
+.plan-destination-field select:focus,
+.plan-notes textarea:focus {
+  outline: none;
+  border: 1px solid #57b6cc;
+
 }

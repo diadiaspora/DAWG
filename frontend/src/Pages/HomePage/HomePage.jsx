@@ -162,11 +162,15 @@ export default function HomePage({ user, setUser, hoots, setHoots }) {
               <div style={{ marginLeft: "-18px", marginRight: "-12px" }}>,</div>
               <a href="/share-picture">Share a Picture</a>
             </div>
-            {/* <Destinations /> */}
+
             <div className="seperator">
               If you dont know what to buy, buy something for your dawg.
             </div>
             <CustomMarketplace />
+            <div className="signup-links">
+              <a href="/signup">Shop All</a>
+      
+            </div>
 
             <div className="seperator">
               If you dont know what to say, talk about your dawg

@@ -265,8 +265,16 @@ export default function PlanBasicsForm({ user, setUser }) {
         justifyContent: "center",
       }}
     >
-      <div>
-        <div className="bluehead">
+      <div
+        style={{
+          backgroundColor: "#ffffff",
+          width: "100%",
+          borderRadius: "50px",
+          padding: "24px",
+          border: "1px solid #d3d3d3",
+        }}
+      >
+        <div>
           <div className="seperator">Create a Plan</div>
         </div>
 
@@ -504,6 +512,9 @@ export default function PlanBasicsForm({ user, setUser }) {
                 borderColor: user ? "#1E3769" : "#D3D3D3",
                 color: user ? "#FFFFFF" : "#666666",
                 cursor: user ? "pointer" : "not-allowed",
+                height: "54px",
+                width: "100%",
+                borderRadius: "50px",
               }}
             >
               {user ? "Create Plan" : "Sign in or sign up to create a plan"}
@@ -524,8 +535,11 @@ export default function PlanBasicsForm({ user, setUser }) {
       >
         {user ? <CalendarFull /> : <LoginComponent setUser={setUser} />}
 
-        <div className="destination-weather-card">
-          <h3>Destination Weather</h3>
+        <div
+          className="destination-weather-card"
+          style={{ border: "1px solid #d3d3d3", borderRadius: "50px", padding: "24px", marginTop: "48px" }}
+        >
+          <h3 style={{fontSize: "20px", fontWeight: "700"}} >Destination Weather</h3>
 
           {weatherLoading && <p>Checking the weather...</p>}
 
@@ -595,7 +609,7 @@ export default function PlanBasicsForm({ user, setUser }) {
             !weatherError &&
             !destinationWeather &&
             formData.city.trim().length < 2 && (
-              <p>Enter a destination to see its weather.</p>
+            <p style={{marginTop: "12px", fontSize: "18px"}}>Enter a destination to see its weather.</p>
             )}
         </div>
       </div>

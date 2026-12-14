@@ -7,12 +7,12 @@ export default function CustomMarketplace() {
 
   return (
     <section className="custom-marketplace">
-      <div className="custom-marketplace-header">
+      {/* <div className="custom-marketplace-header">
         <div>
           <h2>Shop for Your Dawg</h2>
           <p>Travel essentials for you and your best friend.</p>
         </div>
-      </div>
+      </div> */}
 
       <div className="custom-marketplace-grid">
         {featuredProducts.map((product) => (

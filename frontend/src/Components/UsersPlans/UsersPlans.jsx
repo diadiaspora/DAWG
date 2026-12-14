@@ -52,16 +52,7 @@ export default function UserPlans() {
   return (
     <div className="user-plans">
       <div className="blue-plans">
-        <h1
-          style={{
-           
-       
-        
-          }}
-        >
-          Upcoming Trips
-        </h1>
-  
+        <h1 style={{}}>Upcoming Trips</h1>
       </div>
 
       {plans.length ? (
@@ -97,25 +88,38 @@ export default function UserPlans() {
                   to={`${plan._id}`}
                   style={{
                     display: "block",
+                    position: "relative",
+                    overflow: "hidden",
                     border:
                       hoveredPlanId === plan._id
-                        ? "2px solid #4AA692"
+                        ? "2px solid #57B6CC"
                         : "1px solid #BCC7D4",
-                    borderRadius: "7px",
+                    borderRadius: "25px",
                     padding: "16px",
                     scrollSnapAlign: "start",
-                    backgroundColor:
-                      hoveredPlanId === plan._id ? "#F2F4F7" : "#fff",
+                    backgroundImage: plan.destinationImage?.url
+                      ? `linear-gradient(rgba(15, 30, 55, 0.55), rgba(15, 30, 55, 0.75)), url("${plan.destinationImage.url}")`
+                      : "linear-gradient(135deg, #1e3769, #57b6cc)",
+                    backgroundSize: "cover",
+                    backgroundPosition: "center",
+                    backgroundRepeat: "no-repeat",
                     textDecoration: "none",
-                    color: "inherit",
+                    color: "#ffffff",
                     height: "180px",
-                    transition: "background-color 0.3s ease",
+                    transition: "border-color 0.3s ease, transform 0.3s ease",
                     boxShadow: "0 4px 8px rgba(0, 0, 0, 0.2)",
                   }}
                 >
                   <div style={{ display: "flex", alignItems: "center" }}>
-                    <BiWorld color="#4AA692" />
-                    <h3 style={{ marginLeft: "6px", marginTop: "-5px" }}>
+                    <BiWorld color="#ffffff" />
+                    <h3
+                      style={{
+                        fontSize: "14px",
+                        marginLeft: "8px",
+                        marginTop: "0",
+                        color: "#ffffff",
+                      }}
+                    >
                       {plan.destination}
                     </h3>
                   </div>
@@ -168,8 +172,8 @@ export default function UserPlans() {
                   rel="noopener noreferrer"
                   style={{
                     display: "block",
-                    border: "1px solid #BCC7D4",
-                    borderRadius: "7px",
+                    border: "1px solid #d3d3d3",
+                    borderRadius: "25px",
                     padding: "16px",
                     scrollSnapAlign: "start",
                     backgroundColor: "#fff",
