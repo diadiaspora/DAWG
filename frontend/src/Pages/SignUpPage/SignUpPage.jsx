@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { signUp } from "../../services/authService";
-
+import GoogleSignInButton from "../../Components/GoogleSignInButton/GoogleSignInButton";
 import "./SignUpPage.css";
 
 export default function SignUpPage({ setUser }) {
@@ -24,6 +24,7 @@ export default function SignUpPage({ setUser }) {
   async function handleSubmit(evt) {
     evt.preventDefault();
     setLoading(true);
+
     try {
       const user = await signUp(formData);
       setUser(user);
@@ -31,6 +32,8 @@ export default function SignUpPage({ setUser }) {
     } catch (err) {
       console.log("Signup failed:", err);
       setErrorMsg("Sign Up Failed - Try Again");
+    } finally {
+      setLoading(false);
     }
   }
 
@@ -125,6 +128,12 @@ export default function SignUpPage({ setUser }) {
         </form>
 
         <p className="error-message">&nbsp;{errorMsg}</p>
+
+        <hr style={{ marginTop: "16px" }} />
+
+        <div style={{ display: "flex", justifyContent: "center" }}>
+          <GoogleSignInButton setUser={setUser} />
+        </div>
       </div>
     </div>
   );

@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
 import * as authService from "../../services/authService";
+import GoogleSignInButton from "../GoogleSignInButton/GoogleSignInButton";
 import "./LoginComponent.css";
 
 export default function LoginComponent({ setUser }) {
@@ -51,7 +52,6 @@ export default function LoginComponent({ setUser }) {
         textAlign: "center",
       }}
     >
-      {/* Login Card */}
       <div
         style={{
           borderStyle: "solid",
@@ -88,7 +88,9 @@ export default function LoginComponent({ setUser }) {
             textAlign: "left",
           }}
         >
-          <label style={{marginTop: "24px", marginBottom: "6px"}}>Email</label>
+          <label style={{ marginTop: "24px", marginBottom: "6px" }}>
+            Email
+          </label>
 
           <input
             type="email"
@@ -134,9 +136,15 @@ export default function LoginComponent({ setUser }) {
           >
             LOG IN
           </button>
-
-          <hr style={{ marginTop: "16px", width: "100%" }} />
         </form>
+
+        <div style={{ margin: "16px 0" }}>
+          <span>OR</span>
+        </div>
+
+        <div style={{ display: "flex", justifyContent: "center" }}>
+          <GoogleSignInButton setUser={setUser} />
+        </div>
       </div>
 
       <h2 className="sign">Don't have an account? Sign Up</h2>

@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import * as authService from "../../services/authService";
+import GoogleSignInButton from "../../Components/GoogleSignInButton/GoogleSignInButton";
 import "./LoginPage.css";
 
 export default function LogInPage({ setUser }) {
@@ -16,7 +17,6 @@ export default function LogInPage({ setUser }) {
     }
   }, [searchParams]);
 
-  // --- Handle form submit ---
   async function handleSubmit(evt) {
     evt.preventDefault();
     try {
@@ -41,7 +41,6 @@ export default function LogInPage({ setUser }) {
 
   return (
     <div className="screen">
-      {/* Logo Section */}
       <img
         src="./dawgmoney.png"
         className="dogmoney"
@@ -50,7 +49,6 @@ export default function LogInPage({ setUser }) {
       />
       <img src="./dawg.png" className="doglogo" alt="dawg logo letters" />
 
-      {/* Login Card */}
       <div
         style={{
           borderStyle: "solid",
@@ -60,6 +58,7 @@ export default function LogInPage({ setUser }) {
           padding: "42px",
           maxWidth: "400px",
           width: "100%",
+          height: "100%",
         }}
       >
         <h2>Log In!</h2>
@@ -110,23 +109,14 @@ export default function LogInPage({ setUser }) {
           >
             LOG IN
           </button>
-          <hr style={{ marginTop: "16px" }} />
         </form>
+
+        <hr style={{ marginTop: "16px" }} />
+
+        <div style={{ display: "flex", justifyContent: "center" }}>
+          <GoogleSignInButton setUser={setUser} />
+        </div>
       </div>
     </div>
   );
 }
-
-const socialButtonStyle = {
-  marginTop: "16px",
-  borderRadius: "7px",
-  borderColor: "#1E3769",
-  borderWidth: "2px",
-  backgroundColor: "#ffffff",
-  color: "#1E3769",
-  height: "44px",
-  display: "flex",
-  alignItems: "center",
-  justifyContent: "center",
-  gap: "8px",
-};
