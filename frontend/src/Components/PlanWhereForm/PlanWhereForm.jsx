@@ -3,6 +3,7 @@ import * as planService from "../../services/planService";
 import { useNavigate, Link } from "react-router-dom";
 import Motel from "../../Components/Motel/Motel";
 import "./PlanWhereForm.css";
+
 export default function PlanWhereForm({ plan, setPlan }) {
   const [showForm, setShowForm] = useState(
     !(plan?.checkIn || plan?.checkOut || plan?.address)
@@ -26,28 +27,34 @@ export default function PlanWhereForm({ plan, setPlan }) {
 
   async function handleSubmit(evt) {
     evt.preventDefault();
-    console.log(plan);
+
     try {
       const planData = new FormData();
 
-      console.log(fileInputRef.current.files);
+      planData.append("checkIn", formData.checkIn);
+      planData.append("checkOut", formData.checkOut);
+      planData.append("address", formData.address);
 
-      for (const key in formData) {
-        planData.append(key, formData[key]);
-      }
+      const receipt = fileInputRef.current?.files?.[0];
 
-      if (fileInputRef.current.files.length > 0) {
-        planData.append("receipt", fileInputRef.current.files[0]);
-      }
-
-      for (const pair of planData.entries()) {
-        console.log(`${pair[0]}: ${pair[1]}`);
+      if (receipt) {
+        planData.append("receipt", receipt);
       }
 
       const updatedPlan = await planService.update(plan._id, planData);
+
       setErrorMsg("");
-      setPlan({ ...updatedPlan });
+      setPlan(updatedPlan);
+      setFormData({
+        checkIn: updatedPlan.checkIn || "",
+        checkOut: updatedPlan.checkOut || "",
+        address: updatedPlan.address || "",
+      });
       setShowForm(false);
+
+      if (fileInputRef.current) {
+        fileInputRef.current.value = "";
+      }
     } catch (err) {
       console.error("Failed to save location details:", err);
       setErrorMsg("Failed to save location details. Please try again.");
@@ -213,7 +220,7 @@ export default function PlanWhereForm({ plan, setPlan }) {
           </form>
 
           <div>
-            <Motel />
+            <Motel plan={plan} />
           </div>
         </div>
       ) : (
@@ -381,7 +388,7 @@ export default function PlanWhereForm({ plan, setPlan }) {
           </div>
           <div>
             <div>
-              <Motel />
+              <Motel plan={plan} />
             </div>
           </div>
         </div>

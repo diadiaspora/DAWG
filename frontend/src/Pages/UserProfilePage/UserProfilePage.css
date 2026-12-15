@@ -12,8 +12,9 @@
 }
 
 .profilecards {
-  width: 1012px;
+  width: 1080px;
   display: flex;
+  margin: 0 auto;
 }
 
 @media (max-width: 480px) {

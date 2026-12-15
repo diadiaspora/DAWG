@@ -132,22 +132,30 @@ export default function UsersCarousel({ user, profile }) {
       {/* Header Bar */}
       <div
         style={{
-          backgroundColor: "#1E3769",
-          width: "1012px",
+          backgroundColor: "#57B6CC",
+          width: "1080px",
           display: "flex",
-          borderRadius: "7px",
-          height: "70px",
+          borderRadius: "50px",
+          height: "60px",
           alignItems: "center",
-          marginBottom: "60px",
+          marginBottom: "24px",
           padding: "12px",
           gap: "20px",
+          color: "#15284E",
+          fontFamily: "Manrope, sans-serif",
+          fontWeight: "800",
+          fontSize: "20px",
+          paddingLeft: "24px",
+          paddingTop: "24px",
         }}
       >
         <h1
           style={{
-            fontSize: "18px",
-            color: "#ffffff",
-            marginLeft: "21px",
+            color: "#15284E",
+            fontFamily: "Manrope, sans-serif",
+            fontWeight: "800",
+            fontSize: "20px",
+         
             flex: "1",
           }}
         >
@@ -166,7 +174,7 @@ export default function UsersCarousel({ user, profile }) {
             fontFamily: "Roboto",
             borderColor: hover ? "#4AA692" : "#1E3769",
             color: hover ? "#347567" : "#1E3769",
-            borderRadius: "7px",
+            borderRadius: "50px",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
@@ -194,7 +202,7 @@ export default function UsersCarousel({ user, profile }) {
             fontSize: "16px",
             border: "2px solid",
             borderColor: deleteMode ? "#a30000" : "#1E3769",
-            borderRadius: "7px",
+            borderRadius: "50px",
             cursor: "pointer",
           }}
         >

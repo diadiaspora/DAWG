@@ -1,14 +1,13 @@
 import { useState, useEffect } from "react";
+import { IoIosHeart } from "react-icons/io";
 import ProfileForm from "../../Components/ProfileForm/ProfileForm.jsx";
 import UserCarousel from "../../Components/UserCarousel/UserCarousel.jsx";
 import Articles from "../../Components/Articles/Articles.jsx";
 import * as profileService from "../../services/profileService";
 import SearchComponent from "../../Components/SearchComponent/SearchComponent.jsx";
 import Header from "../../Components/Header/Header.jsx";
-
 import { useParams } from "react-router-dom";
 import UsersBlogs from "../../Components/UsersBlogs/UsersBlogs";
-
 import UsersPlansShort from "../../Components/UsersPlansShort/UsersPlansShort";
 import UsersPets from "../../Components/UsersPets/UsersPets";
 import Destinations from "../../Components/Destinations/Destinations.jsx";
@@ -46,12 +45,15 @@ export default function UserProfilePage({ user }) {
 
   return (
     <>
-      <section style={{ paddingTop: "100px" }}>
-        <div className="seperator">
-          If you dont know where your going, go with your dawg
-        </div>
-
-        <div className="profilecards">
+      <section style={{ paddingTop: "42px" }}>
+        <div
+          className="profilecards"
+          style={{
+            display: "flex",
+            flexDirection: "row",
+            alignItems: "center",
+          }}
+        >
           <div className="userprofile">
             <ProfileForm
               profile={profile}
@@ -60,19 +62,37 @@ export default function UserProfilePage({ user }) {
             />
           </div>
 
+          {/* HEART AND APOSTROPHE S */}
+
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              marginLeft: "6px",
+              marginRight: "6px",
+              flexShrink: 0,
+            }}
+          >
+            <IoIosHeart size={18} color="red" />
+            <div
+              style={{
+                fontWeight: "bold",
+                fontSize: "18px",
+                fontFamily: "Manrope, sans-serif",
+              }}
+            >
+              's
+            </div>
+          </div>
+
           <div className="userpets">
             <UsersPets user={user} pets={pets} setPets={setPets} />
           </div>
-       
         </div>
 
-        <div style={{ width: "1012px", marginLeft: "42px" }}>
+        <div style={{ width: "1080px", marginLeft: "42px" }}>
           <UserCarousel user={user} profile={profile} />
         </div>
-
-
-
-    
       </section>
     </>
   );

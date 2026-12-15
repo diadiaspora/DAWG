@@ -47,38 +47,81 @@ async function show(req, res) {
   }
 }
 
+
 async function update(req, res) {
   try {
-    if (req.files) {
-      if (req.files.receipt && req.files.receipt.length > 0) {
-        req.body.receipt = await uploadFileToS3(
-          req.files.receipt[0],
-          "receipts",
-        );
-      }
-      if (req.files.ticket && req.files.ticket.length > 0) {
-        req.body.ticket = await uploadFileToS3(req.files.ticket[0], "tickets");
-      }
-    }
-
     console.log("Request Body before update:", req.body);
     console.log("Request Files before update:", req.files);
 
-    const plan = await Plan.findByIdAndUpdate(req.params.id, req.body, {
+    // First, save the plan details independently of file uploads.
+    let plan = await Plan.findByIdAndUpdate(req.params.id, req.body, {
       new: true,
       runValidators: true,
     });
 
     if (!plan) {
-      return res.status(404).json({ message: "Plan not found for update" });
+      return res.status(404).json({
+        message: "Plan not found for update",
+      });
     }
 
-    res.json(plan);
+    const uploadWarnings = [];
+
+    // Upload receipt separately so a failure cannot undo the plan update.
+    if (req.files?.receipt?.length > 0) {
+      try {
+        const receiptUrl = await uploadFileToS3(
+          req.files.receipt[0],
+          "receipts",
+        );
+
+        plan = await Plan.findByIdAndUpdate(
+          req.params.id,
+          { receipt: receiptUrl },
+          { new: true, runValidators: true },
+        );
+      } catch (err) {
+        console.error("Receipt upload failed:", err);
+        uploadWarnings.push(
+          "Your plan details were saved, but the receipt could not be uploaded.",
+        );
+      }
+    }
+
+    // Upload ticket separately as well.
+    if (req.files?.ticket?.length > 0) {
+      try {
+        const ticketUrl = await uploadFileToS3(req.files.ticket[0], "tickets");
+
+        plan = await Plan.findByIdAndUpdate(
+          req.params.id,
+          { ticket: ticketUrl },
+          { new: true, runValidators: true },
+        );
+      } catch (err) {
+        console.error("Ticket upload failed:", err);
+        uploadWarnings.push(
+          "Your plan details were saved, but the ticket could not be uploaded.",
+        );
+      }
+    }
+
+    const response = plan.toObject();
+
+    if (uploadWarnings.length > 0) {
+      response.uploadWarning = uploadWarnings.join(" ");
+    }
+
+    return res.json(response);
   } catch (err) {
     console.error("Failed to update plan:", err);
-    res.status(500).json({ message: "Failed to update plan." });
+
+    return res.status(500).json({
+      message: "Failed to update plan.",
+    });
   }
 }
+
 
 async function deletePlan(req, res) {
   try {

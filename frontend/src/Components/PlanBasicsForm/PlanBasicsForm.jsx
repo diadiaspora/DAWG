@@ -535,44 +535,49 @@ export default function PlanBasicsForm({ user, setUser }) {
       >
         {user ? <CalendarFull /> : <LoginComponent setUser={setUser} />}
 
-        <div
-          className="destination-weather-card"
-          style={{ border: "1px solid #d3d3d3", borderRadius: "50px", padding: "24px", marginTop: "48px" }}
-        >
-          <h3 style={{fontSize: "20px", fontWeight: "700"}} >Destination Weather</h3>
+        <div className="destination-weather-card">
+          <h3>Destination Weather</h3>
 
-          {weatherLoading && <p>Checking the weather...</p>}
+          {weatherLoading && <p>Loading weather...</p>}
 
           {weatherError && <p className="weather-error">{weatherError}</p>}
 
-          {!weatherLoading && !weatherError && destinationWeather && (
+          {destinationWeather && (
             <>
-              <div className="weather-location">
-                {destinationWeather.location.city},{" "}
-                {destinationWeather.location.country}
-              </div>
-
               <div className="weather-current">
-                <img
-                  src={`https:${destinationWeather.current.icon}`}
-                  alt={destinationWeather.current.condition}
-                />
-
                 <div>
-                  <div className="weather-temperature">
-                    {Math.round(destinationWeather.current.temperature)}°C
-                  </div>
-                  <div>{destinationWeather.current.condition}</div>
+                  <h4>
+                    {destinationWeather.location.city},{" "}
+                    {destinationWeather.location.country}
+                  </h4>
+                  <p>{destinationWeather.current.condition}</p>
+                </div>
+
+                <div className="weather-temperature">
+                  <img
+                    src={`https:${destinationWeather.current.icon}`}
+                    alt={destinationWeather.current.condition}
+                  />
+                  <span>
+                    {Math.round(destinationWeather.current.temperature)}°
+                  </span>
                 </div>
               </div>
 
               <div className="weather-details">
-                <div>
-                  Feels like: {Math.round(destinationWeather.current.feelsLike)}
-                  °C
-                </div>
-                <div>Humidity: {destinationWeather.current.humidity}%</div>
-                <div>Wind: {destinationWeather.current.wind} km/h</div>
+                <p>
+                  Feels like:{" "}
+                  <strong>
+                    {Math.round(destinationWeather.current.feelsLike)}°
+                  </strong>
+                </p>
+                <p>
+                  Humidity:{" "}
+                  <strong>{destinationWeather.current.humidity}%</strong>
+                </p>
+                <p>
+                  Wind: <strong>{destinationWeather.current.wind}</strong>
+                </p>
               </div>
 
               <div className="weather-forecast">
@@ -580,7 +585,12 @@ export default function PlanBasicsForm({ user, setUser }) {
 
                 {destinationWeather.forecast.map((day) => (
                   <div className="weather-forecast-day" key={day.date}>
-                    <span>{day.date}</span>
+                    <span>
+                      {new Date(`${day.date}T12:00:00`).toLocaleDateString(
+                        "en-US",
+                        { weekday: "short" },
+                      )}
+                    </span>
 
                     <img src={`https:${day.icon}`} alt={day.condition} />
 
@@ -609,7 +619,7 @@ export default function PlanBasicsForm({ user, setUser }) {
             !weatherError &&
             !destinationWeather &&
             formData.city.trim().length < 2 && (
-            <p style={{marginTop: "12px", fontSize: "18px"}}>Enter a destination to see its weather.</p>
+              <p>Enter a destination to see its weather.</p>
             )}
         </div>
       </div>

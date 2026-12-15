@@ -1,0 +1,101 @@
+.motel-weather {
+  width: 300px;
+  box-sizing: border-box;
+  padding: 18px;
+  background-color: #ffffff;
+  border: 1px solid #d3d3d3;
+  border-radius: 7px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12);
+  color: #1e3769;
+}
+
+.motel-weather h3 {
+  margin: 0 0 18px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #57b6cc;
+  font-size: 18px;
+}
+
+.weather-current {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.weather-current h4 {
+  margin: 0 0 5px;
+  font-size: 16px;
+}
+
+.weather-current p {
+  margin: 0;
+  font-size: 13px;
+  color: #666;
+}
+
+.weather-temperature {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.weather-temperature img {
+  width: 48px;
+  height: 48px;
+}
+
+.weather-temperature span {
+  font-size: 27px;
+  font-weight: bold;
+}
+
+.weather-details {
+  margin-top: 14px;
+  padding: 10px;
+  background: #f2f4f7;
+  border-radius: 7px;
+}
+
+.weather-details p {
+  margin: 5px 0;
+  font-size: 13px;
+}
+
+.weather-forecast {
+  margin-top: 16px;
+}
+
+.weather-forecast h4 {
+  margin: 0 0 10px;
+  font-size: 15px;
+}
+
+.weather-forecast-day {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 0;
+  border-bottom: 1px solid #e9e9e9;
+  font-size: 12px;
+}
+
+.weather-forecast-day img {
+  width: 32px;
+  height: 32px;
+}
+
+.weather-attribution {
+  margin-top: 12px;
+  text-align: center;
+  font-size: 10px;
+  color: #777;
+}
+
+.weather-attribution a {
+  color: #1e3769;
+}
+
+.weather-error {
+  color: #b42318;
+  font-size: 13px;
+}

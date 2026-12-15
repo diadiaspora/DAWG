@@ -1,11 +1,11 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { BiWorld } from "react-icons/bi";
 import { IoMdCalendar } from "react-icons/io";
 import * as planService from "../../services/planService";
 import "./PlanBasicUpdate.css";
 
 export default function PlanBasicUpdate({ plan, setPlan }) {
-  const [showForm, setShowForm] = useState(plan ? false : true);
+  const [showForm, setShowForm] = useState(false);
 
   const [formData, setFormData] = useState({
     month: plan?.month || "",
@@ -22,11 +22,12 @@ export default function PlanBasicUpdate({ plan, setPlan }) {
     setFormData((prev) => ({ ...prev, [name]: value }));
   }
 
-  useEffect(() => {}, [plan]);
   async function handleSubmit(evt) {
     evt.preventDefault();
+
     try {
       const updatedPlan = await planService.update(plan?._id, formData);
+
       setErrorMsg("");
       setShowForm(false);
       setPlan({ ...updatedPlan });
@@ -36,57 +37,38 @@ export default function PlanBasicUpdate({ plan, setPlan }) {
     }
   }
 
-  const handleDeletePlan = async (planId) => {
+  const handleDeletePlan = async () => {
     try {
-      const deletedPlan = await planService.deletePlan(planId);
+      const deletedPlan = await planService.deletePlan(plan._id);
       if (deletedPlan.err) throw new Error(deletedPlan.err);
 
       setPlan(null);
     } catch (err) {
-      console.log(err);
+      console.error(err);
     }
   };
 
+  const heroStyle = {
+    backgroundImage: plan.destinationImage?.url
+      ? `linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.55)), url("${plan.destinationImage.url}")`
+      : "linear-gradient(135deg, #1e3769, #4AA692)",
+  };
+
   return (
-    <div
-      style={{
-        backgroundColor: "white",
-        width: "300px",
-        borderStyle: "solid",
-        borderWidth: "1px",
-        borderRadius: "7px",
-        borderColor: "#d9d9d9",
-      }}
-    >
+    <div className="plan-basic-card" style={heroStyle}>
       {showForm ? (
-        <form
-          onSubmit={handleSubmit}
-          style={{
-            width: "300px",
-            backgroundColor: "white",
-            display: "flex",
-            flexDirection: "column",
-            gap: "12px",
-            padding: "20px",
-            height: "300px",
-            border: "1px solid #e9e9e9",
-            borderRadius: "7px",
-          }}
-        >
-          <div style={{ display: "flex" }}>
-            <div style={{ display: "flex", flexDirection: "column" }}>
-              <label style={{ fontSize: "14px", marginLeft: "0px" }}>
-                Month
-              </label>
+        <form className="plan-basic-form" onSubmit={handleSubmit}>
+          <h2>Edit Travel Plan</h2>
+
+          <div className="plan-date-inputs">
+            <div>
+              <label>Month</label>
               <select
                 name="month"
                 value={formData.month}
                 onChange={handleChange}
-                style={{ width: "100px", borderRadius: "7px", height: "38px" }}
               >
-                <option value="" stylle={{}}>
-                  Month
-                </option>
+                <option value="">Month</option>
                 {[
                   "January",
                   "February",
@@ -107,164 +89,95 @@ export default function PlanBasicUpdate({ plan, setPlan }) {
                 ))}
               </select>
             </div>
-            <select
-              name="day"
-              value={formData.day}
-              onChange={handleChange}
-              style={{
-                width: "60px",
-                borderRadius: "7px",
-                height: "38px",
-                marginTop: "22px",
-                marginLeft: "12px",
-              }}
-            >
-              <option value="">Day</option>
-              {[...Array(31).keys()].map((d) => (
-                <option key={d + 1} value={d + 1}>
-                  {d + 1}
-                </option>
-              ))}
-            </select>
 
-            <select
-              name="year"
-              value={formData.year}
-              onChange={handleChange}
-              style={{
-                width: "60px",
-                borderRadius: "7px",
-                height: "38px",
-                marginTop: "22px",
-                marginLeft: "12px",
-              }}
-            >
-              <option value="">Year</option>
-              {[2025, 2026, 2027, 2028].map((y) => (
-                <option key={y} value={y}>
-                  {y}
-                </option>
-              ))}
-            </select>
+            <div>
+              <label>Day</label>
+              <select name="day" value={formData.day} onChange={handleChange}>
+                <option value="">Day</option>
+                {[...Array(31).keys()].map((d) => (
+                  <option key={d + 1} value={d + 1}>
+                    {d + 1}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <label>Year</label>
+              <select name="year" value={formData.year} onChange={handleChange}>
+                <option value="">Year</option>
+                {[2025, 2026, 2027, 2028].map((y) => (
+                  <option key={y} value={y}>
+                    {y}
+                  </option>
+                ))}
+              </select>
+            </div>
           </div>
-          <label
-            style={{
-              fontSize: "14px",
-              marginBottom: "-10px",
-              marginLeft: "0px",
-            }}
-          >
-            Destination
-          </label>
+
+          <label>Destination</label>
           <input
             type="text"
             name="destination"
             value={formData.destination}
             onChange={handleChange}
-            style={{ height: "38px", borderRadius: "7px", width: "250px" }}
           />
 
-          <label
-            style={{
-              fontSize: "14px",
-              marginBottom: "-12px",
-              marginLeft: "0px",
-            }}
-          >
-            Notes
-          </label>
+          <label>Notes</label>
           <textarea
             name="notes"
             value={formData.notes}
             onChange={handleChange}
-            rows={2}
-            style={{ borderRadius: "7px", width: "250px" }}
+            rows={3}
           />
-          <div style={{ marginBottom: "-6px" }}>
+
+          {errorMsg && <p className="plan-error">{errorMsg}</p>}
+
+          <div className="plan-form-actions">
             <button
-              onClick={() => handleDeletePlan(plan._id)}
-              style={{
-                backgroundColor: "#ffffff",
-                borderRadius: "7px",
-                width: "100px",
-                borderWidth: "0px",
-                marginLeft: "12px",
-                color: "#1E3769",
-                textDecoration: "underline",
-              }}
+              type="button"
+              className="plan-delete-button"
+              onClick={handleDeletePlan}
             >
               Delete Plan
             </button>
-            <button
-              type="submit"
-              style={{
-                backgroundColor: "#ffffff",
-                borderRadius: "7px",
-                width: "100px",
-                borderWidth: "0px",
-                marginLeft: "12px",
-                color: "#1E3769",
-                textDecoration: "underline",
-              }}
-            >
-              Update Plan
+
+            <button type="button" onClick={() => setShowForm(false)}>
+              Cancel
             </button>
+
+            <button type="submit">Update Plan</button>
           </div>
         </form>
       ) : (
-        <div
-          style={{
-            backgroundColor: "#DFE2E7",
-            borderRadius: "7px",
-            padding: "10px",
-            height: "300px",
-          }}
-        >
-          <div style={{ marginTop: "12px", display: "flex" }}>
-            <BiWorld color="#4AA692" />
-            <h3
-              style={{
-                fontSize: "24px",
-                marginLeft: "8px",
-                marginTop: "-10px",
-              }}
-            >
-              {plan.destination}
-            </h3>
-          </div>
+        <div className="plan-basic-overlay">
+          <div className="plan-basic-info">
+            <div className="plan-destination">
+              <BiWorld />
+              <h1>{plan.destination}</h1>
+            </div>
 
-          <div style={{ display: "flex", marginTop: "-12px" }}>
-            <IoMdCalendar color="#4AA692" />
-            <p
-              style={{ marginTop: "-4px", marginLeft: "8px", fontSize: "16px" }}
-            >
-              {plan.month} {plan.day} {plan.year}
-            </p>
-          </div>
-          <div
-            style={{
-              width: "260px",
-              borderRadius: "7px",
+            <div className="plan-trip-date">
+              <IoMdCalendar />
+              <span>
+                {plan.month} {plan.day}, {plan.year}
+              </span>
+            </div>
 
-              backgroundColor: "#ffffff",
-              border: "1px solid #1E3769",
-              height: "150px",
-            }}
-          >
-            <p style={{ marginLeft: "6px" }}> {plan.notes} </p>
+            {plan.notes && <div className="plan-trip-notes">{plan.notes}</div>}
           </div>
 
           <button
-            onClick={() => setShowForm(true)}
-            style={{
-              backgroundColor: "#ffffff",
-              borderRadius: "7px",
-              width: "100px",
-              borderWidth: "0px",
-              marginLeft: "182px",
-              marginTop: "8px",
-              color: "#1E3769",
-              textDecoration: "underline",
+            className="plan-edit-button"
+            onClick={() => {
+              setFormData({
+                month: plan.month || "",
+                day: plan.day || "",
+                year: plan.year || "",
+                destination: plan.destination || "",
+                notes: plan.notes || "",
+              });
+              setShowForm(true);
             }}
           >
             Edit Plan

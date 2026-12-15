@@ -8,3 +8,76 @@
   padding-bottom: 12px;
   border-radius: 20px;
 }
+
+
+.show-plan-page {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/* Full-width destination image */
+.show-plan-hero {
+  position: relative;
+  width: 100%;
+  height: 350px;
+  overflow: hidden;
+  background-color: #e9e9e9;
+}
+
+.show-plan-hero-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Unsplash photo credit */
+.show-plan-photo-credit {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  padding: 8px 14px;
+  background: rgba(0, 0, 0, 0.55);
+  color: white;
+  font-size: 11px;
+}
+
+.show-plan-photo-credit a {
+  color: white;
+  text-decoration: underline;
+}
+
+/* Content below image */
+.show-plan-content {
+  width: 1080px;
+  max-width: calc(100% - 40px);
+  margin: 25px auto;
+}
+
+/* Basic plan information */
+.show-plan-basic {
+  width: 100%;
+  margin-bottom: 25px;
+}
+
+/* Forms below */
+.show-plan-forms {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .show-plan-hero {
+    height: 240px;
+  }
+
+  .show-plan-content {
+    max-width: calc(100% - 24px);
+  }
+}

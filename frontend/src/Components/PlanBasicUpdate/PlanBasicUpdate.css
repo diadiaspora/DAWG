@@ -1,12 +1,195 @@
-.shadowMedium {
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+
+.plan-basic-card {
+  width: 100%;
+  max-width: 1080px;
+  min-height: 350px;
+  margin: 0 auto 25px;
+  border-radius: 50px;
+  overflow: hidden;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  border: 1px solid #d3d3d3;
+  box-sizing: border-box;
+}
+
+.plan-basic-overlay {
+  min-height: 350px;
+  padding: 35px;
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  margin-right: 20px;
-  width: 270px;
-  padding-top: 10px;
-  padding-left: 18px;
-  padding-bottom: 12px;
+  justify-content: space-between;
+  color: white;
+}
+
+.plan-basic-info {
+  max-width: 650px;
+}
+
+.plan-destination {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.plan-destination svg {
+  font-size: 30px;
+  color: #57B6CC;
+}
+
+.plan-destination h1 {
+  font-size: 42px;
+  margin: 0;
+  color: white;
+  font-weight: 700;
+}
+
+.plan-trip-date {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 15px;
+  font-size: 19px;
+}
+
+.plan-trip-date svg {
+  font-size: 23px;
+  color: #57B6CC;
+}
+
+.plan-trip-notes {
+  margin-top: 25px;
+  padding: 15px;
+  max-width: 500px;
+  min-height: 45px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #1e3769;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.plan-edit-button {
+  align-self: flex-end;
+  background: white;
+  color: #1e3769;
+  border: none;
   border-radius: 7px;
-  height: 90px;
+  padding: 10px 22px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.plan-edit-button:hover {
+  background: #57B6CC;
+  color: white;
+}
+
+/* Edit form */
+
+.plan-basic-form {
+  background: white;
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 350px;
+  box-sizing: border-box;
+  border-radius: 15px;
+}
+
+.plan-basic-form h2 {
+  color: #1e3769;
+  margin: 0 0 8px;
+}
+
+.plan-basic-form label {
+  font-size: 14px;
+  color: #1e3769;
+}
+
+.plan-basic-form input,
+.plan-basic-form select,
+.plan-basic-form textarea {
+  padding: 10px;
+  border: 1px solid #d3d3d3;
+  border-radius: 7px;
+  font-family: inherit;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+.plan-basic-form input {
+  width: 100%;
+}
+
+.plan-basic-form textarea {
+  width: 100%;
+  resize: vertical;
+}
+
+.plan-date-inputs {
+  display: flex;
+  gap: 12px;
+}
+
+.plan-date-inputs div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.plan-date-inputs select {
+  min-width: 90px;
+}
+
+.plan-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.plan-form-actions button {
+  background: white;
+  color: #1e3769;
+  border: 1px solid #1e3769;
+  border-radius: 7px;
+  padding: 9px 15px;
+  cursor: pointer;
+}
+
+.plan-form-actions button[type="submit"] {
+  background: #1e3769;
+  color: white;
+}
+
+.plan-form-actions .plan-delete-button {
+  margin-right: auto;
+  border: none;
+  text-decoration: underline;
+}
+
+.plan-error {
+  color: #c0392b;
+  font-size: 13px;
+}
+
+@media (max-width: 600px) {
+  .plan-basic-overlay {
+    padding: 20px;
+  }
+
+  .plan-destination h1 {
+    font-size: 30px;
+  }
+
+  .plan-date-inputs {
+    flex-wrap: wrap;
+  }
+
+  .plan-form-actions {
+    flex-wrap: wrap;
+  }
 }
