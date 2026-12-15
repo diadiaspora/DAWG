@@ -11,6 +11,7 @@ import UsersBlogs from "../../Components/UsersBlogs/UsersBlogs";
 import UsersPlansShort from "../../Components/UsersPlansShort/UsersPlansShort";
 import UsersPets from "../../Components/UsersPets/UsersPets";
 import Destinations from "../../Components/Destinations/Destinations.jsx";
+import GoogleDrive from "../../Components/GoogleDrive/GoogleDrive.jsx";
 
 import "./UserProfilePage.css";
 
@@ -93,6 +94,7 @@ export default function UserProfilePage({ user }) {
         <div style={{ width: "1080px", marginLeft: "42px" }}>
           <UserCarousel user={user} profile={profile} />
         </div>
+        <GoogleDrive />
       </section>
     </>
   );
