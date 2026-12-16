@@ -249,3 +249,17 @@
   max-width: 1080px;
   margin: -32px auto 0;
 }
+
+.NavBar .logo-link .dogmoney {
+  margin-left: 0;
+  padding-left: 0;
+}
+
+
+.avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
