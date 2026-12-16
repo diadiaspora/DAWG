@@ -13,6 +13,7 @@ const HootForm = (props) => {
   });
 
   const [gifResetKey, setGifResetKey] = useState(0);
+  
   const [successMessage, setSuccessMessage] = useState("");
   const hasLink = /(https?:\/\/[^\s]+|www\.[^\s]+)/i.test(formData.text);
 
@@ -58,7 +59,7 @@ const HootForm = (props) => {
           display: "flex",
           flexDirection: "column",
           width: "100%",
-          backgroundColor: "#ffffff",
+          backgroundColor: "#57B6CC",
           borderRadius: "50px",
           paddingTop: "24px",
           paddingLeft: "12px",
@@ -178,15 +179,25 @@ const HootForm = (props) => {
 
         <button
           type="submit"
+          onMouseEnter={(e) => {
+            e.currentTarget.style.backgroundColor = "#FFFFFF";
+            e.currentTarget.style.color = "#1E3769";
+          }}
+          onMouseLeave={(e) => {
+            e.currentTarget.style.backgroundColor = "#1E3769";
+            e.currentTarget.style.color = "#FFFFFF";
+          }}
           style={{
             backgroundColor: "#1E3769",
             height: "44px",
-            borderWidth: "0px",
+            border: "2px solid #1e3769",
             color: "#fff",
             borderRadius: "50px",
             marginTop: "0px",
-            fonFamily: "Manrope, sans-serif",
+            fontFamily: "Manrope, sans-serif",
             fontSize: "16px",
+            cursor: "pointer",
+            fontWeight: "700",
           }}
         >
           Submit

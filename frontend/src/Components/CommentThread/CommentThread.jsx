@@ -46,7 +46,7 @@ setLocalGuestLikes(updatedComment.guestLikes || []);
         padding: "24px",
         backgroundColor: "#fff",
         marginLeft: "0px",
-        marginTop: "0px",
+        marginTop: "12px",
       }}
     >
       <header>

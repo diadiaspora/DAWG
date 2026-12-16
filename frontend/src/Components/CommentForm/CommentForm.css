@@ -22,7 +22,7 @@
   font-family: "Manrope", sans-serif;
   background-color: #1E3769;
    border: 2px solid #1E3769;
-  height: 44px;
+  height: 54px;
   padding: 0px;
   color: #ffffff;
   border-radius: 50px;
@@ -33,10 +33,10 @@
 }
 
 .comment-btn:hover {
-  background-color: #ffffff;
-   border: 2px solid #15284d;
+  background-color: #57B6CC;
+   border: 2px solid #57B6CC;
   color: #15284d;
-  font-weight: 600;
+  font-weight: 700;
   border-radius: 50px;
 }
 
@@ -49,4 +49,8 @@
  border: 1px solid #57B6CC !important;
   outline: none !important;
   box-shadow: none !important;
+}
+
+.commdiv {
+  margin-bottom: -12px;
 }

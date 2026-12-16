@@ -118,26 +118,24 @@ export default function HootFeature(props) {
                   </strong>
                 </p>
 
-             
-                  <p
-                    style={{
-                      fontWeight: "bold",
-                      fontSize: "18px",
-                      color: "#000000",
-                      marginLeft: "6px",
-                      marginTop: "0px",
-                      fontFamily: "Manrope, sans-serif",
-                    }}
-                  >
-                    {new Date(featuredHoot.createdAt).toLocaleDateString(
-                      "en-US",
-                      {
-                        month: "short",
-                        day: "numeric",
-                      },
-                    )}
-                  </p>
-                
+                <p
+                  style={{
+                    fontWeight: "bold",
+                    fontSize: "18px",
+                    color: "#000000",
+                    marginLeft: "6px",
+                    marginTop: "0px",
+                    fontFamily: "Manrope, sans-serif",
+                  }}
+                >
+                  {new Date(featuredHoot.createdAt).toLocaleDateString(
+                    "en-US",
+                    {
+                      month: "short",
+                      day: "numeric",
+                    },
+                  )}
+                </p>
               </header>
 
               <Link
@@ -343,6 +341,13 @@ export default function HootFeature(props) {
           >
             <div
               className="widget"
+              style={{
+                width: "300px",
+                display: "flex",
+                justifyContent: "center",
+                alignItems: "center",
+                margin: "0 auto",
+              }}
               ref={(element) => {
                 if (element && !element.dataset.initialized) {
                   element.dataset.initialized = "true";

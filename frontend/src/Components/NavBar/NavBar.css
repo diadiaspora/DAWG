@@ -220,9 +220,13 @@
   transition: filter 0.2s ease;
 }
 
-.NavBar .navbar-links a:hover .avatar,
 .NavBar .navbar-links span:hover img {
   filter: brightness(0);
+}
+
+.NavBar .navbar-links a:has(.avatar):hover .avatar {
+  filter: none;
+  opacity: 0.8;
 }
 
 .navbar-container,
