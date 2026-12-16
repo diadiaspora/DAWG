@@ -10,7 +10,13 @@ export default function NavBar({ user, setUser, profile }) {
     setUser(null);
   }
 
-  const avatarSrc = profile?.avatar || "https://i.ibb.co/bgQM3cM2/Vector.png";
+const defaultAvatar =
+  "/account_circle_24dp_1E3769_FILL0_wght400_GRAD0_opsz24.svg";
+
+const avatarSrc =
+  !profile?.avatar || profile.avatar === "https://i.ibb.co/bgQM3cM2/Vector.png"
+    ? defaultAvatar
+    : profile.avatar;
 
   return (
     <>
@@ -23,17 +29,11 @@ export default function NavBar({ user, setUser, profile }) {
           <div className="navbar-links">
             {user ? (
               <>
-             
                 <Link to="/" onClick={handleLogOut}>
                   Sign Out
                 </Link>
                 <NavLink to="/profiles/">
-                  <img
-                    src={avatarSrc}
-                    className="avatar"
-                    alt="User Avatar"
-                    style={{ marginRight: "42px" }}
-                  />
+                  <img src={avatarSrc} className="avatar" alt="User Avatar" />
                 </NavLink>
               </>
             ) : (
@@ -42,7 +42,7 @@ export default function NavBar({ user, setUser, profile }) {
                 <NavLink to="/signup">Sign Up</NavLink>
                 <span>
                   <img
-                    src="https://i.ibb.co/bgQM3cM2/Vector.png"
+                    src="/account_circle_24dp_1E3769_FILL0_wght400_GRAD0_opsz24.svg"
                     alt="Guest Icon"
                   />
                 </span>
@@ -66,7 +66,6 @@ export default function NavBar({ user, setUser, profile }) {
                 <NavLink to="/plans">Plan</NavLink>
                 <NavLink to="/allposts">Posts</NavLink>
                 <NavLink to="/marketplace">Shop</NavLink>
-         
               </>
             ) : (
               <>
