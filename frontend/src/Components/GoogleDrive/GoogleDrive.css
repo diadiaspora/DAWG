@@ -1,0 +1,197 @@
+
+.google-drive {
+  width: 1080px;
+  max-width: calc(100% - 40px);
+  margin: 30px 0 40px 42px;
+  padding: 24px;
+  box-sizing: border-box;
+  border: 1px solid #D3D3D3;
+  border-radius: 12px;
+  background: #fff;
+  font-family: "Manrope", sans-serif;
+}
+
+.google-drive-header h2 {
+  margin: 0 0 8px;
+  color: #1e3769;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.google-drive-header p {
+  margin: 0;
+  color: #555;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.google-drive-connect,
+.google-drive-upload {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 20px;
+  padding: 12px 22px;
+  border: none;
+  border-radius: 25px;
+  background: #1e3769;
+  color: #fff;
+  font-family: "Manrope", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.google-drive-connect:hover,
+.google-drive-upload:hover {
+  background: #57B6CC;
+}
+
+.google-drive-upload {
+  margin-top: 0;
+}
+
+.google-drive-upload input {
+  display: none;
+}
+
+.google-drive-connected {
+  margin-top: 20px;
+  color: #4AA692;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.google-drive-connected p {
+  margin: 4px 0;
+}
+
+.google-drive-file-manager {
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid #D3D3D3;
+}
+
+.google-drive-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.google-drive-toolbar h3 {
+  margin: 0 0 5px;
+  color: #1e3769;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.google-drive-toolbar p {
+  margin: 0;
+  color: #666;
+  font-size: 13px;
+}
+
+.google-drive-empty {
+  padding: 28px 16px;
+  border: 1px dashed #D3D3D3;
+  border-radius: 10px;
+  color: #777;
+  font-size: 14px;
+  text-align: center;
+}
+
+.google-drive-file-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.google-drive-file {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 15px 16px;
+  border: 1px solid #e4e7eb;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.google-drive-file-info {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.google-drive-file-name {
+  overflow-wrap: anywhere;
+  color: #1e3769;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.google-drive-file-meta {
+  color: #777;
+  font-size: 12px;
+}
+
+.google-drive-file-actions {
+  display: flex;
+  flex-shrink: 0;
+  gap: 8px;
+}
+
+.google-drive-file-actions button {
+  padding: 8px 14px;
+  border: 1px solid #1e3769;
+  border-radius: 20px;
+  background: #fff;
+  color: #1e3769;
+  font-family: "Manrope", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.google-drive-file-actions button:hover {
+  background: #1e3769;
+  color: #fff;
+}
+
+.google-drive-error,
+.google-drive-success {
+  margin-top: 12px;
+  font-size: 13px;
+}
+
+.google-drive-error {
+  color: #c0392b;
+}
+
+.google-drive-success {
+  color: #4AA692;
+}
+
+@media (max-width: 768px) {
+  .google-drive {
+    width: auto;
+    max-width: calc(100% - 30px);
+    margin: 20px 15px 30px;
+    padding: 18px;
+  }
+
+  .google-drive-toolbar,
+  .google-drive-file {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .google-drive-file-actions {
+    width: 100%;
+  }
+}

@@ -4,6 +4,7 @@ const logger = require("morgan");
 const app = express();
 
 require("dotenv").config();
+console.log("FRONTEND_URL:", process.env.FRONTEND_URL);
 console.log("SECRET loaded:", Boolean(process.env.SECRET));
 
 require("./db");
@@ -28,6 +29,7 @@ app.use("/api/hoots", require("./routes/hoots"));
 app.use("/api/pets", require("./routes/pets"));
 app.use("/api/gallerys", require("./routes/gallerys"));
 app.use("/api/orders", require("./routes/orders"));
+app.use("/api/google-drive", require("./routes/googleDrive"));
 
 app.get("/*splat", function (req, res) {
   res.sendFile(path.join(__dirname, "../frontend/dist/index.html"));
