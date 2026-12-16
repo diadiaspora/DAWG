@@ -40,39 +40,41 @@ export default function SignUpPage({ setUser }) {
   const disable = formData.password !== formData.confirm || loading;
 
   return (
-    <div className="signupp">
-      <div style={{ display: "flex" }}>
-        <img
-          src="./dawgmoney.png"
-          className="dogmoney"
-          alt="dog logo with money eyes"
-          style={{ height: "50px" }}
-        />
-        <img
-          src="./dawg.png"
-          className="doglogo"
-          alt="dawg logo letters"
-          style={{ height: "50px" }}
-        />
-      </div>
+    <div className="">
+      <div style={{ display: "flex" }}></div>
 
       <div
         style={{
           borderStyle: "solid",
           borderWidth: "1px",
-          borderColor: "#d9d9d9",
-          borderRadius: "7px",
-          padding: "42px",
+          borderColor: "#d3d3d3",
+          borderRadius: "50px",
+          padding: "24px",
+          maxWidth: "400px",
+          width: "100%",
+          height: "100%",
         }}
+        className="signup"
       >
-        <h2>Sign Up!</h2>
+        <h2
+          style={{
+            marginBottom: "12px",
+            marginTop: "0px",
+            fontFamily: "Manrope, sans-serif",
+            fontWeight: "800",
+            fontSize: "18px",
+            textAlign: "center",
+          }}
+        >
+          Sign Up!
+        </h2>
 
         <form
           autoComplete="off"
           onSubmit={handleSubmit}
           style={{ display: "flex", flexDirection: "column" }}
         >
-          <label>Name</label>
+          <label className="label">Name</label>
           <input
             type="text"
             name="name"
@@ -82,7 +84,7 @@ export default function SignUpPage({ setUser }) {
             className="input-field"
           />
 
-          <label>Email</label>
+          <label className="label">Email</label>
           <input
             type="email"
             name="email"
@@ -92,7 +94,7 @@ export default function SignUpPage({ setUser }) {
             className="input-field"
           />
 
-          <label>Password</label>
+          <label className="label">Password</label>
           <input
             type="password"
             name="password"
@@ -102,7 +104,7 @@ export default function SignUpPage({ setUser }) {
             className="input-field"
           />
 
-          <label>Confirm</label>
+          <label className="label">Confirm</label>
           <input
             type="password"
             name="confirm"
@@ -117,8 +119,8 @@ export default function SignUpPage({ setUser }) {
             disabled={disable}
             style={{
               height: "44px",
-              borderRadius: "7px",
-              marginTop: "42px",
+              borderRadius: "50px",
+              marginTop: "24px",
               backgroundColor: "#1E3769",
               borderWidth: "0px",
             }}
@@ -131,7 +133,7 @@ export default function SignUpPage({ setUser }) {
 
         <hr style={{ marginTop: "16px" }} />
 
-        <div style={{ display: "flex", justifyContent: "center" }}>
+        <div style={{ display: "flex", justifyContent: "center" , width: "100%", paddinLeft: "24px"}}>
           <GoogleSignInButton setUser={setUser} />
         </div>
       </div>

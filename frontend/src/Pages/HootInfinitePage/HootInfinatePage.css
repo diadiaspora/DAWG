@@ -31,8 +31,9 @@
   top: 20px;
   align-self: flex-start;
   margin-left: 24px;
-  border: 1px solid #d3d3d3;
+  border: 0px solid #d3d3d3;
   border-radius: 50px;
+   box-shadow: 1px 2px 20px rgba(129, 129, 129, 0.2);
 }
 
 .mobile-form {

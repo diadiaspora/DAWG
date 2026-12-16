@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useSearchParams, Link } from "react-router-dom";
 import * as authService from "../../services/authService";
 import GoogleSignInButton from "../GoogleSignInButton/GoogleSignInButton";
 import "./LoginComponent.css";
@@ -50,6 +50,7 @@ export default function LoginComponent({ setUser }) {
         flexDirection: "column",
         alignItems: "center",
         textAlign: "center",
+        marginTop: "0px",
       }}
     >
       <div
@@ -106,7 +107,7 @@ export default function LoginComponent({ setUser }) {
             }}
           />
 
-          <label style={{ marginTop: "16px" }}>Password</label>
+          <label style={{ marginTop: "24px", marginBottom: "6px" }}>Password</label>
 
           <input
             type="password"
@@ -128,7 +129,7 @@ export default function LoginComponent({ setUser }) {
               height: "54px",
               width: "100%",
               borderRadius: "50px",
-              marginTop: "42px",
+              marginTop: "24px",
               backgroundColor: "#1E3769",
               borderWidth: "0px",
               color: "#fff",
@@ -147,7 +148,12 @@ export default function LoginComponent({ setUser }) {
         </div>
       </div>
 
-      <h2 className="sign">Don't have an account? Sign Up</h2>
+      <h2 className="sign">
+        Don't have an account?{" "}
+        <Link to="/signup" className="signup-link">
+          Sign Up
+        </Link>
+      </h2>
     </div>
   );
 }

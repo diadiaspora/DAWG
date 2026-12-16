@@ -32,3 +32,24 @@
     display: none;
   }
 }
+
+.signup {
+  margin-top: 24px;
+  box-sizing: border-box;
+  box-shadow: 1px 2px 20px rgba(129, 129, 129, 0.2);
+}
+
+.signup,
+.signup form,
+.signup input,
+.signup button {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
+.label {
+font-size: 14px !important;
+font-family: "Manrope", sans-serif;
+margin-top: 18px;
+margin-bottom: 6px;
+}

@@ -536,7 +536,11 @@ export default function PlanBasicsForm({ user, setUser }) {
         {user ? <CalendarFull /> : <LoginComponent setUser={setUser} />}
 
         <div className="destination-weather-card">
-          <h3>Destination Weather</h3>
+          <h3
+            style={{ fontWeight: "800", fontSize: "18px", textAlign: "center" }}
+          >
+            Destination Weather
+          </h3>
 
           {weatherLoading && <p>Loading weather...</p>}
 
@@ -546,7 +550,7 @@ export default function PlanBasicsForm({ user, setUser }) {
             <>
               <div className="weather-current">
                 <div>
-                  <h4>
+                  <h4 style={{fontSize:"18px", fontWeight: "700", marginTop: "8px"}}>
                     {destinationWeather.location.city},{" "}
                     {destinationWeather.location.country}
                   </h4>
@@ -565,7 +569,7 @@ export default function PlanBasicsForm({ user, setUser }) {
               </div>
 
               <div className="weather-details">
-                <p>
+                <p style={{color: "#000000"}}>
                   Feels like:{" "}
                   <strong>
                     {Math.round(destinationWeather.current.feelsLike)}°
@@ -619,7 +623,17 @@ export default function PlanBasicsForm({ user, setUser }) {
             !weatherError &&
             !destinationWeather &&
             formData.city.trim().length < 2 && (
-              <p>Enter a destination to see its weather.</p>
+              <p
+                style={{
+                  fontWeight: "500",
+                fontSize: "14px",
+                textAlign: "center",
+                  marginTop: "6px"
+                  
+                }}
+              >
+                Enter a destination to see its weather.
+              </p>
             )}
         </div>
       </div>

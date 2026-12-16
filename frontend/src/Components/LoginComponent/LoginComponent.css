@@ -63,3 +63,13 @@
   -webkit-box-shadow: 0 0 0 1000px #F9F9F9 inset !important;
   -webkit-text-fill-color: #000000 !important;
 }
+
+.signup-link {
+  color: inherit;
+  text-decoration: underline;
+  transition: color 0.2s ease;
+}
+
+.signup-link:hover {
+  color: #197F97;
+}

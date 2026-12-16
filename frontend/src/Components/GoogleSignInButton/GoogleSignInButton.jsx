@@ -54,7 +54,7 @@ export default function GoogleSignInButton({ setUser, onSuccess }) {
         size: "large",
         shape: "pill",
         text: "continue_with",
-        width: 260,
+        width: buttonRef.current.parentElement.clientWidth,
       });
     }
 
@@ -98,13 +98,14 @@ export default function GoogleSignInButton({ setUser, onSuccess }) {
   }, [setUser, navigate, onSuccess]);
 
   return (
-    <div style={{ marginTop: "12px", textAlign: "center" }}>
+    <div style={{ marginTop: "12px", width: "100%" }}>
       <div
         ref={buttonRef}
         style={{
           display: "flex",
           justifyContent: "center",
-          minHeight: "40px",
+          width: "100%",
+          height: "44px",
         }}
       />
 

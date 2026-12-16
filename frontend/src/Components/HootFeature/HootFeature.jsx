@@ -83,48 +83,59 @@ export default function HootFeature(props) {
                   marginBottom: "18px",
                   display: "flex",
                   alignItems: "center",
+                  justifyContent: "space-between",
+                  width: "100%",
                 }}
               >
-                <img
-                  src={
-                    featuredHoot.author?.avatar ||
-                    "https://i.ibb.co/5x5Td7ks/av-1.png"
-                  }
-                  alt="Author avatar"
+                {/* Author: avatar and name on the left */}
+                <div
                   style={{
-                    width: "32px",
-                    height: "32px",
-                    borderRadius: "50%",
-                    objectFit: "cover",
-                    border: "1px solid #d3d3d3",
-                  }}
-                />
-
-                <p
-                  style={{
-                    fontWeight: "bold",
-                    fontSize: "18px",
-                    color: "#000000",
-                    marginLeft: "6px",
-                    marginTop: "0px",
-                    fontFamily: "Manrope, sans-serif",
+                    display: "flex",
+                    alignItems: "center",
                   }}
                 >
-                  <strong>
-                    {featuredHoot.author?.username
-                      ? featuredHoot.author.username.charAt(0).toUpperCase() +
-                        featuredHoot.author.username.slice(1)
-                      : "Anonymous"}
-                  </strong>
-                </p>
+                  <img
+                    src={
+                      featuredHoot.author?.avatar ||
+                      "https://i.ibb.co/5x5Td7ks/av-1.png"
+                    }
+                    alt="Author avatar"
+                    style={{
+                      width: "32px",
+                      height: "32px",
+                      borderRadius: "50%",
+                      objectFit: "cover",
+                      border: "1px solid #d3d3d3",
+                    }}
+                  />
 
+                  <p
+                    style={{
+                      fontWeight: "bold",
+                      fontSize: "18px",
+                      color: "#000000",
+                      marginLeft: "6px",
+                      marginTop: "0px",
+                      marginBottom: "0px",
+                      fontFamily: "Manrope, sans-serif",
+                    }}
+                  >
+                    <strong>
+                      {featuredHoot.author?.username
+                        ? featuredHoot.author.username.charAt(0).toUpperCase() +
+                          featuredHoot.author.username.slice(1)
+                        : "Anonymous"}
+                    </strong>
+                  </p>
+                </div>
+
+                {/* Date: aligned to the right */}
                 <p
                   style={{
                     fontWeight: "bold",
                     fontSize: "18px",
                     color: "#000000",
-                    marginLeft: "6px",
-                    marginTop: "0px",
+                    margin: 0,
                     fontFamily: "Manrope, sans-serif",
                   }}
                 >
