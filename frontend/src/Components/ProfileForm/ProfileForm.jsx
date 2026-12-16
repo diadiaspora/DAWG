@@ -95,6 +95,7 @@ export default function ProfileForm({ profile, setProfile, user }) {
           height: "50px",
           flexShrink: 0,
           cursor: "pointer",
+          overflow: "hidden",
         }}
         onClick={() => avatarImageRef.current.click()}
       >
@@ -103,11 +104,14 @@ export default function ProfileForm({ profile, setProfile, user }) {
             src={profile.avatar}
             alt="Profile"
             style={{
-              width: "50px",
-              height: "50px",
+              width: "100%",
+              height: "100%",
               borderRadius: "50%",
               objectFit: "cover",
               display: "block",
+              position: "absolute",
+              top: 0,
+              left: 0,
             }}
           />
         ) : (
