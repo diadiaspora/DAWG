@@ -231,3 +231,21 @@
 .NavBar .navbar-links span:hover img {
   filter: brightness(0);
 }
+
+.navbar-container,
+.navbar-container-two {
+  width: calc(100% - 48px);
+  max-width: 1032px;
+  margin-left: auto;
+  margin-right: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.NavBarTwo {
+  width: calc(100% - 48px);
+  max-width: 1080px;
+  margin: -32px auto 0;
+}
