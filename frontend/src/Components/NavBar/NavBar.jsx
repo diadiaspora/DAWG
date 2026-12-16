@@ -13,10 +13,10 @@ export default function NavBar({ user, setUser, profile }) {
 const defaultAvatar =
   "/account_circle_24dp_1E3769_FILL0_wght400_GRAD0_opsz24.svg";
 
-const avatarSrc =
-  !profile?.avatar || profile.avatar === "https://i.ibb.co/bgQM3cM2/Vector.png"
-    ? defaultAvatar
-    : profile.avatar;
+const hasUploadedAvatar =
+  profile?.avatar && profile.avatar !== "https://i.ibb.co/bgQM3cM2/Vector.png";
+
+const avatarSrc = hasUploadedAvatar ? profile.avatar : defaultAvatar;
 
   return (
     <>
@@ -33,7 +33,11 @@ const avatarSrc =
                   Sign Out
                 </Link>
                 <NavLink to="/profiles/">
-                  <img src={avatarSrc} className="avatar" alt="User Avatar" />
+                  <img
+                    src={avatarSrc}
+                    className={`avatar ${hasUploadedAvatar ? "uploaded-avatar" : "default-avatar"}`}
+                    alt="User Avatar"
+                  />
                 </NavLink>
               </>
             ) : (

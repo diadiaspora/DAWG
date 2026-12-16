@@ -103,7 +103,7 @@
   overflow-y: auto;
 overflow-x: hidden;
   border: 1px solid #57B6CC;
-  box-shadow: 1px 2px 20px rgba(129, 129, 129, 0.2);
+box-shadow: 1px 2px 20px rgba(129, 129, 129, 0.2);
   box-sizing: border-box;
   background-color: #57B6CC;
 }
@@ -248,10 +248,11 @@ overflow-x: hidden;
   font-size: 16px;
   cursor: pointer;
   transition: all 0.2s ease;
+  box-shadow: 1px 2px 20px rgba(129, 129, 129, 0.2);
 }
 
 .view-all-posts:hover {
-  background-color: #57B6CC;
-  border: 2px solid #57B6CC;
-  color: #1E3769;
+  background-color: #ffffff;
+   border: 2px solid #15284d;
+  color: #15284d;
 }

@@ -220,13 +220,21 @@
   transition: filter 0.2s ease;
 }
 
+/* Guest icon turns black */
 .NavBar .navbar-links span:hover img {
   filter: brightness(0);
 }
 
-.NavBar .navbar-links a:has(.avatar):hover .avatar {
-  filter: none;
-  opacity: 0.8;
+/* Signed-in user with default account icon turns black */
+.NavBar .navbar-links a:has(.default-avatar):hover .default-avatar {
+  filter: brightness(0);
+  opacity: 1;
+}
+
+/* Uploaded profile picture gets lighter */
+.NavBar .navbar-links a:has(.uploaded-avatar):hover .uploaded-avatar {
+  filter: brightness(1.2);
+  opacity: 1;
 }
 
 .navbar-container,
@@ -252,4 +260,3 @@
   display: block;
   flex-shrink: 0;
 }
-v

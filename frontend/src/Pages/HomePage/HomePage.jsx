@@ -279,7 +279,7 @@ export default function HomePage({ user, setUser, hoots, setHoots }) {
               className="seperators"
               style={{ marginTop: "24px", marginBottom: "0px" }}
             >
-              If you dont know what to do, do it ffor your dawg
+              If you dont know what to do, do it for your dawg
             </div>
             <BlogsComponent />
           </main>

@@ -50,9 +50,11 @@ export default function HootLongList(props) {
                 flexDirection: "column",
                 justifyContent: "space-between",
                 marginRight: "7px",
-                boxShadow: "0 4px 8px rgba(0, 0, 0, 0.2)",
+                boxShadow: "1px 2px 20px rgba(129, 129, 129, 0.2)",
+             
                 paddingTop: "24px",
                 paddingBottom: "24px",
+                marginBottom: "-12px"
               }}
             >
               <header style={{ marginBottom: "8px", width: "100%" }}>
