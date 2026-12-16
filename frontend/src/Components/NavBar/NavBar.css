@@ -14,7 +14,7 @@
 
 .NavBar {
   a {
-   font-family: "Manrope", sans-serif;
+    font-family: "Manrope", sans-serif;
     font-size: 16px;
     font-weight: bold;
     border-radius: 0.8vmin;
@@ -24,14 +24,12 @@
   }
 
   a:hover {
-   font-family: "Manrope", sans-serif;
+    font-family: "Manrope", sans-serif;
     font-size: 16px;
     font-weight: bold;
-   
-
-       color: #000000;
-  background-color: transparent;
-  border: none;
+    color: #000000;
+    background-color: transparent;
+    border: none;
   }
 
   a.active {
@@ -53,6 +51,7 @@
     width: 150px;
     border-radius: 7px;
   }
+
   .doglogo {
     width: 100px;
     border-radius: 7px;
@@ -109,7 +108,7 @@
   display: flex;
   justify-content: space-around;
   align-items: center;
-  width: 100%;
+  width: calc(100% - 48px);
   max-width: 1080px;
   font-size: 2vmin;
   background-color: #ffffff;
@@ -119,7 +118,8 @@
   margin: -32px auto 0;
   height: 70px;
   overflow: visible;
-
+  position: relative;
+  z-index: 10;
 }
 
 .NavBarTwo {
@@ -141,7 +141,7 @@
   }
 
   a.active {
-   font-family: "Manrope", sans-serif;
+    font-family: "Manrope", sans-serif;
     font-size: 16px;
     font-weight: bold;
     border-radius: 7px;
@@ -157,11 +157,12 @@
 
   .dogmoney {
     width: 150px;
-    border-radius: 0px;
+    border-radius: 0;
   }
+
   .doglogo {
     width: 100px;
-    border-radius: 0px;
+    border-radius: 0;
     background-color: transparent;
   }
 }
@@ -175,12 +176,6 @@
   align-items: center;
   box-sizing: border-box;
   overflow: visible;
-  
-}
-
-.NavBarTwo {
-  position: relative;
-  z-index: 10;
 }
 
 .NavBarTwo .logo-link:hover {
@@ -188,13 +183,11 @@
   border: none;
 }
 
-/* Navigation hover: black text */
 .NavBarTwo a:hover {
   color: #000000;
   background-color: transparent;
 }
 
-/* Logo hover: black image */
 .NavBarTwo .logo-link:hover img {
   filter: brightness(0);
   background-color: transparent;
@@ -244,22 +237,15 @@
   box-sizing: border-box;
 }
 
-.NavBarTwo {
-  width: calc(100% - 48px);
-  max-width: 1080px;
-  margin: -32px auto 0;
-}
-
-.NavBar .logo-link .dogmoney {
-  margin-left: 0;
-  padding-left: 0;
-}
-
-
-.avatar {
+/* Profile avatar: fixed circular dimensions and cropped to fill */
+.NavBar .navbar-links img.avatar {
   width: 32px;
   height: 32px;
+  min-width: 32px;
+  min-height: 32px;
   border-radius: 50%;
   object-fit: cover;
   display: block;
+  flex-shrink: 0;
 }
+v
