@@ -63,23 +63,47 @@ export default function Footer() {
           </p> */}
           {/* <button className="button"> Contact Us</button> */}
         </div>
-        <div className="footer-about">
-          <button className="button"> Contact Us</button>
-          <div style={{ display: "flex", gap: "24px", marginTop: "12px" }}>
-            <div>
-              <img src="/Frame 835.png" alt="DAWG" className="footer-logo" />
-            </div>
-            <div>
-              <img src="/Frame 836.png" alt="DAWG" className="footer-logo" />
-            </div>
-            <div>
-              <img src="/Frame 837.png" alt="DAWG" className="footer-logo" />
-            </div>
-            <div>
-              <img src="/Frame 838.png" alt="DAWG" className="footer-logo" />
-            </div>
+        <div
+          className="footer-about"
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            textAlign: "center",
+          }}
+        >
+          {/* <button className="button">Message Us</button> */}
+          <button
+            data-tally-open="o9AxMN"
+            data-tally-layout="modal"
+            data-tally-emoji-text="👋"
+            data-tally-emoji-animation="wave"
+            className="button"
+          >
+            Message Us 
+          </button>
+          <div style={{ marginTop: "12px", fontWeight: "700" }} v>
+            hello@dawgtravel.app
           </div>
-          <div style={{marginTop: "12px", fontWeight: "700"}}> Download the App</div>
+
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "center",
+              alignItems: "center",
+              gap: "24px",
+              marginTop: "12px",
+            }}
+          >
+            <img src="/Frame 835.png" alt="DAWG" className="footer-logo" />
+            <img src="/Frame 836.png" alt="DAWG" className="footer-logo" />
+            <img src="/Frame 837.png" alt="DAWG" className="footer-logo" />
+            <img src="/Frame 838.png" alt="DAWG" className="footer-logo" />
+          </div>
+
+          <div style={{ marginTop: "12px", fontWeight: "700" }}>
+            Download the App
+          </div>
         </div>
       </div>
 

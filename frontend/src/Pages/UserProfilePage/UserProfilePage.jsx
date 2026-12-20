@@ -46,7 +46,7 @@ export default function UserProfilePage({ user }) {
 
   return (
     <>
-      <section style={{ paddingTop: "42px" }}>
+      <section style={{ paddingTop: "0px" }}>
         <div
           className="profilecards"
           style={{
