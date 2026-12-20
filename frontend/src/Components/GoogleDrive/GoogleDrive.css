@@ -1,8 +1,8 @@
 
 .google-drive {
   width: 1080px;
-  max-width: calc(100% - 40px);
-  margin: 0 auto;
+  max-width: 1080px;
+  margin: 24px auto 0;
   padding: 24px;
   box-sizing: border-box;
   border: 1px solid #D3D3D3;
