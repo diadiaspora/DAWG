@@ -108,7 +108,7 @@ export default function UsersPets({ user }) {
                 backgroundColor: "transparent",
                 border: "none",
                 borderRadius: "4px",
-                padding: "0px",
+               
                 boxSizing: "border-box",
               }}
             />
@@ -127,6 +127,7 @@ export default function UsersPets({ user }) {
                 textDecoration: pet?.petName ? "none" : "underline",
                 whiteSpace: "nowrap",
                 overflow: "visible",
+                marginTop: "15px"
               }}
             >
               {pet?.petName || "Your Dog"}

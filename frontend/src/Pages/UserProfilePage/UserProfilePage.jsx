@@ -74,11 +74,11 @@ export default function UserProfilePage({ user }) {
               flexShrink: 0,
             }}
           >
-            <IoIosHeart size={18} color="red" />
+            <IoIosHeart size={36} color="red" />
             <div
               style={{
                 fontWeight: "bold",
-                fontSize: "18px",
+                fontSize: "24px",
                 fontFamily: "Manrope, sans-serif",
               }}
             >
@@ -91,8 +91,14 @@ export default function UserProfilePage({ user }) {
           </div>
         </div>
 
-        <div style={{ width: "1080px", marginLeft: "42px" }}>
+        <div style={{ width: "1080px", marginLeft: "0px" }}>
           <UserCarousel user={user} profile={profile} />
+        </div>
+        <div
+          className="seperator"
+          style={{ width: "1080px", margin: "0 auto", marginBottom: "24px" }}
+        >
+          Important Travel Documents
         </div>
         <GoogleDrive />
       </section>
