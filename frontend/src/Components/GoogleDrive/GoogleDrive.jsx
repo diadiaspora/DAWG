@@ -157,8 +157,8 @@ export default function GoogleDrive() {
         <div>
           <h2>My DAWG Files</h2>
           <p>
-            Store and manage your private files through your Google Drive
-            account.
+            Store, manage, and conveniently access your private travel documents
+            directly through your Google Drive account.
           </p>
         </div>
       </div>

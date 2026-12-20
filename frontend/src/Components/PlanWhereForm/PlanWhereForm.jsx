@@ -74,7 +74,7 @@ export default function PlanWhereForm({ plan, setPlan }) {
             gridTemplateColumns: "746px 310px",
             gap: "24px",
             alignItems: "start",
-            marginBottom: "20px",
+            marginBottom: "0px",
             marginTop: "24px",
           }}
         >
@@ -84,8 +84,9 @@ export default function PlanWhereForm({ plan, setPlan }) {
               padding: "4vmin",
               border: "1px solid #d3d3d3",
               borderRadius: "50px",
-              backgroundColor: "#ffffff",
+              backgroundColor: "#f4f5f5",
               boxShadow: "0 4px 8px rgba(0, 0, 0, 0.2)",
+              height: "377px"
             }}
           >
             <div>
@@ -191,6 +192,7 @@ export default function PlanWhereForm({ plan, setPlan }) {
                   border: "1px solid #d3d3d3",
                   resize: "vertical",
                   marginTop: "6px",
+                 
                 }}
               />
             </div>
@@ -236,7 +238,7 @@ export default function PlanWhereForm({ plan, setPlan }) {
             className="planWhereCard"
             style={{
               backgroundColor: "#ffffff",
-              minHeight: "350px",
+              minHeight: "377px",
               borderRadius: "50px",
               width: "742px",
               paddingLeft: "21px",
@@ -263,7 +265,7 @@ export default function PlanWhereForm({ plan, setPlan }) {
             <div style={{ display: "flex", marginTop: "-10px" }}>
               <div>
                 <div>
-                  <strong style={{ fontSize: "14px" }}>Check-In:</strong>
+                  <strong style={{ fontSize: "18px", fontWeight: "800" }}>Check-In:</strong>
                 </div>
                 <div
                   style={{
@@ -271,9 +273,9 @@ export default function PlanWhereForm({ plan, setPlan }) {
                     borderRadius: "7px",
                     height: "44px",
                     backgroundColor: "#ffffff",
-                    border: "2px solid #1E3769",
+                    border: "0px solid #1E3769",
                     marginLeft: "0px",
-                    paddingLeft: "8px",
+                    paddingLeft: "0px",
                     paddingTop: "8px",
                   }}
                 >
@@ -288,7 +290,7 @@ export default function PlanWhereForm({ plan, setPlan }) {
               </div>
               <div>
                 <div>
-                  <strong style={{ fontSize: "14px", marginLeft: "16px" }}>
+                  <strong style={{ fontSize: "18px", marginLeft: "16px", fontWeight: "800" }}>
                     Check-Out:
                   </strong>
                 </div>
@@ -298,9 +300,9 @@ export default function PlanWhereForm({ plan, setPlan }) {
                     borderRadius: "7px",
                     height: "44px",
                     backgroundColor: "#fffffff",
-                    border: "2px solid #1E3769",
+                    border: "0px solid #1E3769",
                     marginLeft: "16px",
-                    paddingLeft: "8px",
+                    paddingLeft: "0px",
                     paddingTop: "8px",
                   }}
                 >
@@ -338,7 +340,7 @@ export default function PlanWhereForm({ plan, setPlan }) {
                 ) : (
                   <p
                     style={{
-                      paddingTop: "20px",
+                      paddingTop: "26px",
                       color: "#666",
                       marginLeft: "16px",
                     }}
@@ -350,13 +352,13 @@ export default function PlanWhereForm({ plan, setPlan }) {
             </div>
             <div style={{ display: "flex", marginTop: "-10px" }}>
               <div>
-                <strong style={{ fontSize: "14px" }}>Address:</strong>{" "}
+                <strong style={{ fontSize: "18px", fontWeight: "800" }}>Address:</strong>{" "}
                 <div
                   style={{
                     width: "590px",
                     borderRadius: "7px",
                     height: "90px",
-                    border: "2px solid #1E3769",
+                    border: "0px solid #1E3769",
                     marginLeft: "0px",
                     paddingLeft: "8px",
                     paddingTop: "8px",
@@ -374,9 +376,10 @@ export default function PlanWhereForm({ plan, setPlan }) {
               onClick={() => setShowForm(true)}
               style={{
                 height: "44px",
-                borderRadius: "7px",
+                borderRadius: "50px",
                 borderWidth: "2px",
                 backgroundColor: "#1E3769",
+                fontSize: "18px"
               }}
             >
               Edit

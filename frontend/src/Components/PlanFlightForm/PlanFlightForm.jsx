@@ -67,37 +67,23 @@ export default function PlanFlightForm({ plan, setPlan }) {
 
   return (
     <div style={{ marginTop: "24px" }}>
-      <aside
-        style={{
-          marginRight: "42px",
-          backgroundColor: "#1E3769",
-          width: "1012px",
-          borderRadius: "7px",
-          paddingTop: "1px",
-          paddingLeft: "42px",
-          color: "#ffffff",
-          marginLeft: "42px",
-          height: "60px",
-        }}
-      >
-        <h3>Flight Info</h3>
-      </aside>
+      <div className="seperator">Flight Info </div>
 
       {showForm ? (
         <form
           onSubmit={handleSubmit}
           style={{
             height: "auto",
-            marginLeft: "42px",
-            marginRight: "42px",
-            width: "1012px",
+            marginLeft: "0px",
+            marginRight: "0px",
+            width: "1080px",
             display: "grid",
             gap: "1.2vmin",
             padding: "4vmin",
             border: "1px solid #d9d9d9",
-            borderRadius: "7px",
-            marginTop: "42px",
-            backgroundColor: "#ffffff",
+            borderRadius: "50px",
+            marginTop: "0px",
+            backgroundColor: "#f4f5f5",
             boxShadow: "0 4px 8px rgba(0, 0, 0, 0.2)",
           }}
         >
@@ -132,8 +118,9 @@ export default function PlanFlightForm({ plan, setPlan }) {
                     onChange={handleChange}
                     style={{
                       height: "44px",
-                      borderRadius: "7px",
+                      borderRadius: "50px",
                       width: "150px",
+                      border: "1px solid #d3d3d3",
                     }}
                   />
                 </div>
@@ -153,8 +140,9 @@ export default function PlanFlightForm({ plan, setPlan }) {
                     onChange={handleChange}
                     style={{
                       height: "44px",
-                      borderRadius: "7px",
+                      borderRadius: "50px",
                       width: "150px",
+                      border: "1px solid #d3d3d3",
                     }}
                   />
                 </div>
@@ -168,7 +156,11 @@ export default function PlanFlightForm({ plan, setPlan }) {
                     name="outboundDate"
                     value={formData.outboundDate}
                     onChange={handleChange}
-                    style={{ height: "44px", borderRadius: "7px" }}
+                    style={{
+                      height: "44px",
+                      borderRadius: "50px",
+                      border: "1px solid #d3d3d3",
+                    }}
                   />
                 </div>
               </div>
@@ -191,8 +183,9 @@ export default function PlanFlightForm({ plan, setPlan }) {
                     onChange={handleChange}
                     style={{
                       height: "44px",
-                      borderRadius: "7px",
+                      borderRadius: "50px",
                       width: "150px",
+                      border: "1px solid #d3d3d3",
                     }}
                   />
                 </div>
@@ -211,8 +204,9 @@ export default function PlanFlightForm({ plan, setPlan }) {
                     onChange={handleChange}
                     style={{
                       height: "44px",
-                      borderRadius: "7px",
+                      borderRadius: "50px",
                       width: "150px",
+                      border: "1px solid #d3d3d3",
                     }}
                   />
                 </div>
@@ -236,8 +230,9 @@ export default function PlanFlightForm({ plan, setPlan }) {
                     onChange={handleChange}
                     style={{
                       height: "44px",
-                      borderRadius: "7px",
+                      borderRadius: "50px",
                       width: "150px",
+                      border: "1px solid #d3d3d3",
                     }}
                   />
                 </div>
@@ -256,8 +251,9 @@ export default function PlanFlightForm({ plan, setPlan }) {
                     onChange={handleChange}
                     style={{
                       height: "44px",
-                      borderRadius: "7px",
+                      borderRadius: "50px",
                       width: "150px",
+                      border: "1px solid #d3d3d3",
                     }}
                   />
                 </div>
@@ -273,8 +269,9 @@ export default function PlanFlightForm({ plan, setPlan }) {
                     onChange={handleChange}
                     style={{
                       height: "44px",
-                      borderRadius: "7px",
+                      borderRadius: "50px",
                       width: "150px",
+                      border: "1px solid #d3d3d3",
                     }}
                   />
                 </div>
@@ -298,8 +295,9 @@ export default function PlanFlightForm({ plan, setPlan }) {
                     onChange={handleChange}
                     style={{
                       height: "44px",
-                      borderRadius: "7px",
+                      borderRadius: "50px",
                       width: "150px",
+                      border: "1px solid #d3d3d3",
                     }}
                   />
                 </div>
@@ -318,8 +316,9 @@ export default function PlanFlightForm({ plan, setPlan }) {
                     onChange={handleChange}
                     style={{
                       height: "44px",
-                      borderRadius: "7px",
+                      borderRadius: "50px",
                       width: "150px",
+                      border: "1px solid #d3d3d3",
                     }}
                   />
                 </div>
@@ -330,13 +329,13 @@ export default function PlanFlightForm({ plan, setPlan }) {
             type="submit"
             style={{
               padding: "10px 20px",
-              borderRadius: "7px",
+              borderRadius: "50px",
               border: "none",
               backgroundColor: "#1E3769",
               color: "white",
               cursor: "pointer",
               height: "44px",
-
+fontSize: "18px",
               marginRight: "30px",
             }}
           >
@@ -348,16 +347,16 @@ export default function PlanFlightForm({ plan, setPlan }) {
         <div
           className="planFlightCard"
           style={{
-            marginLeft: "42px",
-            marginRight: "42px",
-            backgroundColor: "#DFE2E7",
-            width: "1012px",
-            borderRadius: "7px",
+            marginLeft: "0px",
+            marginRight: "0px",
+            backgroundColor: "#ffffff",
+            width: "1080px",
+            borderRadius: "50px",
             padding: "4vmin",
             display: "flex",
             flexDirection: "column",
             gap: "1.5vmin",
-            marginTop: "42px",
+            marginTop: "24px",
             borderStyle: "solid",
             borderWidth: "1px",
             borderColor: "#d9d9d9",
@@ -366,23 +365,36 @@ export default function PlanFlightForm({ plan, setPlan }) {
         >
           <div style={{ display: "flex" }}>
             <div style={{ width: "500px" }}>
-              <h4>Outbound:</h4>
+              <h4
+                style={{
+                  fontSize: "18px",
+                  fontWeight: "800",
+                  color: "#1E3769",
+                }}
+              >
+                Outbound:
+              </h4>
               <div>
-                <div style={{ display: "flex" }}>
+                <div style={{ display: "flex", marginTop: "8px" }}>
                   <div style={{ display: "flex", flexDirection: "column" }}>
                     <div>
-                      <strong style={{ fontSize: "14px" }}> Airline:</strong>
+                      <strong style={{ fontSize: "16px", fontWeight: "600" }}>
+                        {" "}
+                        Airline:
+                      </strong>
                     </div>
                     <div
                       style={{
                         width: "150px",
-                        borderRadius: "7px",
+                        borderRadius: "50px",
                         height: "44px",
                         backgroundColor: "#ffffff",
-                        border: "2px solid #1E3769",
+                        border: "1px solid #57B6CC",
                         marginLeft: "0px",
                         paddingLeft: "8px",
                         paddingTop: "8px",
+                        marginRight: "12px",
+                        marginTop: "6px",
                       }}
                     >
                       {plan.airline || "N/A"}
@@ -390,20 +402,22 @@ export default function PlanFlightForm({ plan, setPlan }) {
                   </div>
                   <div>
                     <div style={{ display: "flex", flexDirection: "column" }}>
-                      <strong style={{ fontSize: "14px" }}>
+                      <strong style={{ fontSize: "16px", fontWeight: "600" }}>
                         Flight Number:
                       </strong>
                     </div>
                     <div
                       style={{
                         width: "150px",
-                        borderRadius: "7px",
+                        borderRadius: "50px",
                         height: "44px",
                         backgroundColor: "#ffffff",
-                        border: "2px solid #1E3769",
+                        border: "1px solid #57B6CC",
                         marginLeft: "0px",
+                        marginTop: "6px",
                         paddingLeft: "8px",
                         paddingTop: "8px",
+                        marginRight: "12px",
                       }}
                     >
                       {plan.outboundFlightNumber || "N/A"}
@@ -411,17 +425,20 @@ export default function PlanFlightForm({ plan, setPlan }) {
                   </div>
                   <div>
                     <div>
-                      <strong style={{ fontSize: "14px" }}>Date:</strong>
+                      <strong style={{ fontSize: "16px", fontWeight: "600" }}>
+                        Date:
+                      </strong>
                     </div>
                     <div
                       style={{
                         width: "150px",
-                        borderRadius: "7px",
+                        borderRadius: "50px",
                         height: "44px",
                         backgroundColor: "#ffffff",
-                        border: "2px solid #1E3769",
+                        border: "1px solid #57B6CC",
                         marginLeft: "0px",
                         paddingLeft: "8px",
+                        marginTop: "6px",
                         paddingTop: "8px",
                       }}
                     >
@@ -432,46 +449,64 @@ export default function PlanFlightForm({ plan, setPlan }) {
                               year: "numeric",
                               month: "long",
                               day: "numeric",
-                            }
+                            },
                           )
                         : "N/A"}
                     </div>
                   </div>
                 </div>
-                <div style={{ display: "flex" }}>
+                <div style={{ display: "flex", marginTop: "12px" }}>
                   <div style={{ display: "flex", flexDirection: "column" }}>
                     <div>
-                      <strong style={{ fontSize: "14px" }}>
+                      <strong
+                        style={{
+                          fontSize: "16px",
+                          fontWeight: "600",
+                          color: "#000000",
+                        }}
+                      >
                         Departure Time:
                       </strong>
                     </div>
                     <div
                       style={{
                         width: "150px",
-                        borderRadius: "7px",
+                        borderRadius: "50px",
                         height: "44px",
                         backgroundColor: "#ffffff",
-                        border: "2px solid #1E3769",
+                        border: "1px solid #57B6CC",
                         marginLeft: "0px",
                         paddingLeft: "8px",
                         paddingTop: "8px",
+                        marginTop: "6px",
+                        marginRight: "12px",
                       }}
                     >
                       {plan.outboundDepartureTime || "N/A"}
                     </div>
                   </div>
                   <div>
-                    <strong style={{ fontSize: "14px" }}>Arrival Time:</strong>
+                    <strong
+                      style={{
+                        fontSize: "16px",
+                        fontWeight: "600",
+                        color: "#000000",
+                      }}
+                    >
+                      Arrival Time:
+                    </strong>
                     <div
                       style={{
                         width: "150px",
-                        borderRadius: "7px",
+                        borderRadius: "50px",
                         height: "44px",
                         backgroundColor: "#ffffff",
-                        border: "2px solid #1E3769",
+                        border: "1px solid #57B6CC",
                         marginLeft: "0px",
                         paddingLeft: "8px",
                         paddingTop: "8px",
+                        marginTop: "6px",
+                        marginRight: "12px",
                       }}
                     >
                       {plan.outboundArrivalTime || "N/A"}
@@ -483,10 +518,10 @@ export default function PlanFlightForm({ plan, setPlan }) {
                       style={{
                         backgroundColor: "#d9d9d9",
                         width: "150px",
-                        marginTop: "10px",
+                        marginTop: "22px",
                         color: "black",
                         height: "44px",
-                        borderRadius: "7px",
+                        borderRadius: "50px",
                         borderWidth: "2px",
                         borderColor: "#d9d9d9",
                         display: "flex",
@@ -577,7 +612,7 @@ export default function PlanFlightForm({ plan, setPlan }) {
                                   year: "numeric",
                                   month: "long",
                                   day: "numeric",
-                                }
+                                },
                               )
                             : "N/A"}
                         </div>
@@ -629,10 +664,10 @@ export default function PlanFlightForm({ plan, setPlan }) {
                       style={{
                         backgroundColor: "#d9d9d9",
                         width: "150px",
-                        marginTop: "10px",
+                        marginTop: "18px",
                         color: "black",
                         height: "44px",
-                        borderRadius: "7px",
+                        borderRadius: "50px",
                         borderWidth: "2px",
                         borderColor: "#d9d9d9",
                         display: "flex",
@@ -659,7 +694,8 @@ export default function PlanFlightForm({ plan, setPlan }) {
               backgroundColor: "#1E3769",
               borderWidth: "2px",
               borderColor: "#1E3769",
-              borderRadius: "7px",
+              borderRadius: "50px",
+              fontSize: "18px",
             }}
           >
             Edit

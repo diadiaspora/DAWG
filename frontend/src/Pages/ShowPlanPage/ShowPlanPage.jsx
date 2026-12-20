@@ -4,6 +4,7 @@ import * as planService from "../../services/planService";
 import PlanWhereForm from "../../Components/PlanWhereForm/PlanWhereForm.jsx";
 import PlanFlightForm from "../../Components/PlanFlightForm/PlanFlightForm.jsx";
 import PlanBasicUpdate from "../../Components/PlanBasicUpdate/PlanBasicUpdate.jsx";
+import GoogleDrive from "../../Components/GoogleDrive/GoogleDrive.jsx";
 import "./ShowPlanPage.css";
 
 export default function ShowPlanPage({ user, profile }) {
@@ -39,6 +40,10 @@ return (
         <PlanFlightForm plan={plan} setPlan={setPlan} />
       </div>
     </section>
+    <div className="seperator" style={{width: "1080px", margin: "0 auto", marginBottom: "24px"}}>
+     Important Travel Documents
+    </div>
+    <GoogleDrive />
   </main>
 );
 
