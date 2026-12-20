@@ -63,47 +63,39 @@ export default function PlanWhereForm({ plan, setPlan }) {
 
   return (
     <div style={{ marginTop: "42px" }}>
-      <aside
-        style={{
-          marginRight: "42px",
-          backgroundColor: "#1E3769",
-          width: "1012px",
-          borderRadius: "7px",
-          paddingTop: "1px",
-          paddingLeft: "42px",
-          color: "#ffffff",
-          marginLeft: "42px",
-          height: "60px",
-        }}
-      >
-        <h3>Where Are You Staying?</h3>
-      </aside>
+      <div className="seperator">Where are you staying?</div>
 
       {showForm ? (
         <div
           className="planWhereFormContainer"
           style={{
-            marginLeft: "42px",
+            marginLeft: "0px",
             display: "grid",
-            gridTemplateColumns: "662px 350px",
-            gap: "20px",
+            gridTemplateColumns: "746px 310px",
+            gap: "24px",
             alignItems: "start",
             marginBottom: "20px",
-            marginTop: "42px",
+            marginTop: "24px",
           }}
         >
           <form
             onSubmit={handleSubmit}
             style={{
               padding: "4vmin",
-              border: "1px solid #e9e9e9",
-              borderRadius: "7px",
+              border: "1px solid #d3d3d3",
+              borderRadius: "50px",
               backgroundColor: "#ffffff",
               boxShadow: "0 4px 8px rgba(0, 0, 0, 0.2)",
             }}
           >
             <div>
-              <p style={{ fontWeight: "bold", marginTop: "-6px" }}>
+              <p
+                style={{
+                  fontWeight: "bold",
+                  marginTop: "0px",
+                  marginBottom: "12px",
+                }}
+              >
                 Stay Details
               </p>
             </div>
@@ -125,10 +117,11 @@ export default function PlanWhereForm({ plan, setPlan }) {
                   onChange={handleChange}
                   style={{
                     width: "180px",
-                    borderRadius: "7px",
-                    height: "44px",
-                    backgroundColor: "#F2F4F7",
-                    border: "1px solid #BCC7D4",
+                    borderRadius: "50px",
+                    height: "54px",
+                    backgroundColor: "#ffffff",
+                    border: "1px solid #d3d3d3",
+                    marginTop: "6px",
                   }}
                 />
               </div>
@@ -150,10 +143,11 @@ export default function PlanWhereForm({ plan, setPlan }) {
                   onChange={handleChange}
                   style={{
                     width: "180px",
-                    borderRadius: "7px",
-                    height: "44px",
-                    backgroundColor: "#F2F4F7",
-                    border: "1px solid #BCC7D4",
+                    borderRadius: "50px",
+                    height: "54px",
+                    backgroundColor: "#ffffff",
+                    border: "1px solid #d3d3d3",
+                    marginTop: "6px",
                   }}
                 />
               </div>
@@ -167,10 +161,11 @@ export default function PlanWhereForm({ plan, setPlan }) {
                 <label style={{ margin: "0px" }}>Upload Receipt</label>
                 <input
                   style={{
-                    borderRadius: "7px",
+                    borderRadius: "50px",
                     padding: "10px",
-                    height: "44px",
+                    height: "54px",
                     width: "150px",
+                    marginTop: "6px",
                   }}
                   name="receipt"
                   type="file"
@@ -190,11 +185,12 @@ export default function PlanWhereForm({ plan, setPlan }) {
                 onChange={handleChange}
                 rows={4}
                 style={{
-                  width: "calc(100% - 16px)",
+                  width: "100%",
                   padding: "8px",
-                  borderRadius: "7px",
-                  border: "1px solid #ccc",
+                  borderRadius: "25px",
+                  border: "1px solid #d3d3d3",
                   resize: "vertical",
+                  marginTop: "6px",
                 }}
               />
             </div>
@@ -203,14 +199,14 @@ export default function PlanWhereForm({ plan, setPlan }) {
                 type="submit"
                 style={{
                   padding: "10px 20px",
-                  borderRadius: "7px",
+                  borderRadius: "50px",
                   border: "none",
                   backgroundColor: "#1E3769",
                   color: "white",
                   cursor: "pointer",
                   height: "44px",
-                  width: "588px",
-                  marginRight: "30px",
+                  width: "100%",
+                  marginRight: "0px",
                 }}
               >
                 Update
@@ -227,9 +223,9 @@ export default function PlanWhereForm({ plan, setPlan }) {
         <div
           className="planWhereFormContainer"
           style={{
-            marginLeft: "42px",
+            marginLeft: "0px",
             display: "grid",
-            gridTemplateColumns: "662px 350px",
+            gridTemplateColumns: "746px 310px",
             gap: "20px",
             alignItems: "start",
             marginBottom: "20px",
@@ -239,10 +235,10 @@ export default function PlanWhereForm({ plan, setPlan }) {
           <div
             className="planWhereCard"
             style={{
-              backgroundColor: "#DFE2E7",
+              backgroundColor: "#ffffff",
               minHeight: "350px",
-              borderRadius: "7px",
-              width: "662px",
+              borderRadius: "50px",
+              width: "742px",
               paddingLeft: "21px",
               paddingRight: "21px",
               paddingTop: "0px",

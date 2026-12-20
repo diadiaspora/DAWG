@@ -48,11 +48,11 @@ export default function PlanBasicUpdate({ plan, setPlan }) {
     }
   };
 
-  const heroStyle = {
-    backgroundImage: plan.destinationImage?.url
-      ? `linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.55)), url("${plan.destinationImage.url}")`
-      : "linear-gradient(135deg, #1e3769, #4AA692)",
-  };
+const heroStyle = {
+  backgroundImage: plan.destinationImage?.url
+    ? `url("${plan.destinationImage.url}")`
+    : "linear-gradient(135deg, #1e3769, #4AA692)",
+};
 
   return (
     <div className="plan-basic-card" style={heroStyle}>
@@ -153,12 +153,12 @@ export default function PlanBasicUpdate({ plan, setPlan }) {
         <div className="plan-basic-overlay">
           <div className="plan-basic-info">
             <div className="plan-destination">
-              <BiWorld />
+           
               <h1>{plan.destination}</h1>
             </div>
 
             <div className="plan-trip-date">
-              <IoMdCalendar />
+              {/* <IoMdCalendar /> */}
               <span>
                 {plan.month} {plan.day}, {plan.year}
               </span>

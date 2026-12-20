@@ -15,6 +15,11 @@ export default function CalendarFull() {
     <div className="calendar-full">
       <FullCalendar
         plugins={[dayGridPlugin, interactionPlugin]}
+        dayCellClassNames={(arg) =>
+          selectedDate === arg.date.toLocaleDateString("en-CA")
+            ? ["selected-date"]
+            : []
+        }
         initialView="dayGridMonth"
         firstDay={1}
         headerToolbar={{
@@ -32,8 +37,6 @@ export default function CalendarFull() {
       {selectedDate && (
         <p className="calendar-selected-date">Selected date: {selectedDate}</p>
       )}
-
-    
     </div>
   );
 }

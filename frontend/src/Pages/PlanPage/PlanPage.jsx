@@ -38,7 +38,7 @@ export default function PlanPage({ user, setUser }) {
           </div>
       
           {user && (
-            <div style={{ marginTop: "100px" }}>
+            <div style={{ marginTop: "24px" }}>
               <UsersPlans user={user} />
             </div>
           )}

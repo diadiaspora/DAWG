@@ -64,7 +64,7 @@ export default function Motel({ plan }) {
 
   return (
     <div className="motel-weather">
-      <h3>Destination Weather</h3>
+    
 
       {loading && <p>Loading weather...</p>}
 

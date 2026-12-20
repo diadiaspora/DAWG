@@ -12,48 +12,25 @@ export default function Footer() {
   return (
     <footer className="footer-container">
       <div className="footer-main">
-        <div className="footer-about">
-          <h2 className="footer-logo">DAWG</h2>
-          <p className="footer-tagline">Travel better. Travel together.</p>
-
-          <h3>We are a community.</h3>
-          <p>
-            We want everyone to know everything about traveling safely and
-            easily with their pet.
-          </p>
-
-          <p>
-            Have you traveled with your pet? Share your experiences,
-            recommendations, and advice with the DAWG community.
-          </p>
-
-          <p className="footer-contact">
-            <strong>Contact Us:</strong>{" "}
-            <a href="mailto:dia.diaspora@gmail.com">dia.diaspora@gmail.com</a>
-          </p>
-        </div>
-
         <div className="footer-links">
           <div className="footer-column">
             <h3>Explore</h3>
-            <Link to="/airlines">Airline Information</Link>
-            <Link to="/documents">Travel Documents</Link>
-            <Link to="/services">Travel Services</Link>
-            <Link to="/plans">Travel Planner</Link>
-            <Link to="/destinations">Destinations</Link>
-            <Link to="/hotels">Hotels</Link>
+            <Link to="/airlines">About</Link>
+            <Link to="/documents">Plan</Link>
+            <Link to="/services">Post</Link>
+            <Link to="/plans">LQBTQ BIPOC</Link>
           </div>
 
-          <div className="footer-column">
+          {/* <div className="footer-column">
             <h3>Community</h3>
             <Link to="/hoots">Hoots</Link>
             <Link to="/pets">Pet Profiles</Link>
             <Link to="/gallery">Gallery</Link>
             <Link to="/blogs">Blog</Link>
             <Link to="/marketplace">Marketplace</Link>
-          </div>
+          </div> */}
 
-          <div className="footer-column">
+          {/* <div className="footer-column">
             <h3>About</h3>
             <Link to="/about">About DAWG</Link>
             <Link to="/contact">Contact Us</Link>
@@ -61,15 +38,59 @@ export default function Footer() {
             <Link to="/privacy">Privacy Policy</Link>
             <Link to="/terms">Terms of Service</Link>
             <Link to="/affiliate-disclosure">Affiliate Disclosure</Link>
+          </div> */}
+        </div>
+        <div className="footer-about">
+          {/* <img src="/DawgLogo.png" alt="DAWG" className="footer-logo" /> */}
+          {/* <p className="footer-tagline">Travel better. Travel together.</p> */}
+
+          <h3>We are a community.</h3>
+          <p>
+            We want everyone to know everything about traveling safely with
+            their pet.
+          </p>
+
+          <h3 style={{ marginTop: "12px" }}>
+            Have you traveled with your pet?
+          </h3>
+          <p>
+            Share your experiences, recommendations, and advice with the
+            community.
+          </p>
+          {/* <p className="footer-contact">
+            <strong>Contact Us:</strong>{" "}
+            <a href="mailto:dia.diaspora@gmail.com">dia.diaspora@gmail.com</a>
+          </p> */}
+          {/* <button className="button"> Contact Us</button> */}
+        </div>
+        <div className="footer-about">
+          <button className="button"> Contact Us</button>
+          <div style={{ display: "flex", gap: "24px", marginTop: "12px" }}>
+            <div>
+              <img src="/Frame 835.png" alt="DAWG" className="footer-logo" />
+            </div>
+            <div>
+              <img src="/Frame 836.png" alt="DAWG" className="footer-logo" />
+            </div>
+            <div>
+              <img src="/Frame 837.png" alt="DAWG" className="footer-logo" />
+            </div>
+            <div>
+              <img src="/Frame 838.png" alt="DAWG" className="footer-logo" />
+            </div>
           </div>
+          <div style={{marginTop: "12px", fontWeight: "700"}}> Download the App</div>
         </div>
       </div>
 
       <div className="footer-bottom">
         <div className="footer-bottom-content">
           <p>© {new Date().getFullYear()} DAWG. All rights reserved.</p>
+          <p>Terms of Service</p>
+          <p>Privacy Policy</p>
+          <p>Affiliate Disclosure</p>
 
-          <div className="footer-socials">
+          {/* <div className="footer-socials">
             <a
               href={socialLinks.instagram || undefined}
               target="_blank"
@@ -99,14 +120,14 @@ export default function Footer() {
               LinkedIn
             </a>
             <a href="mailto:dia.diaspora@gmail.com">Gmail</a>
-          </div>
+          </div> */}
         </div>
 
-        <div className="footer-community">
+        {/* <div className="footer-community">
           Everyone has their own unique experience.{" "}
           <Link to="/hoots">Share yours with the DAWG community.</Link>{" "}
           Celebrate diverse travelers through our BIPOC and LGBTQ+ community.
-        </div>
+        </div> */}
       </div>
     </footer>
   );

@@ -60,7 +60,7 @@ export default function UserPlans() {
           style={{
             overflowX: "auto",
             paddingBottom: "16px",
-            width: "1012px",
+            width: "1080px",
             WebkitOverflowScrolling: "touch",
           }}
         >

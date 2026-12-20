@@ -1,16 +1,23 @@
 
 .calendar-full {
   width: 310px;
-  padding: 12px;
-  margin-top: -36px;
+  padding-top: 24px;
+  padding-bottom: 24px;
+  padding-left: 12px;
+  padding-right: 12px;
+  margin-top: 0;
   box-sizing: border-box;
   font-family: "Manrope", sans-serif;
+  border: 1px solid #d3d3d3;
+  border-radius: 50px;
 }
 
 /* Calendar heading */
 .calendar-full .fc-toolbar-title {
   font-size: 16px !important;
   color: #1e3769;
+  font-family: "Manrope", sans-serif;
+  font-weight: 700;
 }
 
 /* Navigation buttons */
@@ -18,44 +25,92 @@
   background-color: #1e3769 !important;
   border-color: #1e3769 !important;
   box-shadow: none !important;
-  padding: 4px 8px !important;
-  font-size: 12px !important;
+  padding: 4px 5px !important;
+  font-size: 14px !important;
+  border-radius: 50px;
 }
 
 /* Weekday headings */
 .calendar-full .fc-col-header-cell-cushion {
-  font-size: 11px;
-  color: #1e3769;
-  text-decoration: none;
-}
-
-/* Date numbers */
-.calendar-full .fc-daygrid-day-number {
   font-size: 12px;
   color: #1e3769;
   text-decoration: none;
-  padding: 5px;
+  padding: 6px 0;
 }
 
 /* Calendar cells */
 .calendar-full .fc-daygrid-day-frame {
-  min-height: 32px;
+  min-height: 0 !important;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+    border-radius: 50px;
 }
 
+/* Center date numbers horizontally and vertically */
+.calendar-full .fc-daygrid-day-top {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+}
+
+.calendar-full .fc-daygrid-day-number {
+  float: none;
+  padding: 0;
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #1e3769;
+  text-decoration: none;
+  line-height: 1;
+}
+
+/* Date cell interaction */
 .calendar-full .fc-daygrid-day {
   cursor: pointer;
+  height: 42px;
 }
 
+/* Today's date */
 .calendar-full .fc-day-today {
-  background-color: #e4f5f7 !important;
+  background-color: #57B6CC !important;
+  border-radius: 50px;
 }
 
+/* Calendar borders */
+.calendar-full .fc-theme-standard .fc-scrollgrid {
+  border: none;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.calendar-full .fc-theme-standard td,
+.calendar-full .fc-theme-standard th {
+  border: none;
+    border-radius: 50px;
+}
+
+.calendar-full .fc-scrollgrid-section > * {
+  border-width: 0;
+    border-radius: 50px;
+}
+
+.calendar-full .fc-daygrid-body {
+  border: none;
+    border-radius: 50px;
+}
+
+/* Selected date */
 .calendar-selected-date {
   font-size: 12px;
   color: #1e3769;
   margin-top: 8px;
 }
 
+/* Calendar button */
 .calendar-full .calendar-btn {
   background-color: #1e3769;
   border-radius: 7px;
@@ -72,4 +127,45 @@
   background-color: #4aa692;
   color: #15284d;
   font-weight: 600;
+}
+
+/* Selected date */
+.calendar-full .fc-daygrid-day.selected-date {
+  background-color: #57B6CC !important;
+  border-radius: 50px;
+}
+
+.calendar-full .fc-daygrid-day.selected-date .fc-daygrid-day-number {
+  color: #1e3769 !important;
+  font-weight: 800;
+}
+
+/* Remove FullCalendar's default selection highlight */
+.calendar-full .fc-highlight {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Remove focus outlines and shadows */
+.calendar-full .fc-daygrid-day:focus,
+.calendar-full .fc-daygrid-day:focus-within,
+.calendar-full .fc-daygrid-day-number:focus {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* Remove default cell background effects */
+.calendar-full .fc-daygrid-day-frame {
+  box-shadow: none !important;
+}
+
+/* Selected date */
+.calendar-full .fc-daygrid-day.selected-date {
+   background: #57b7cc6b !important;
+  border-radius: 50px !important;
+}
+
+.calendar-full .fc-daygrid-day.selected-date .fc-daygrid-day-frame {
+  background: #57b7cc6b !important;
+  border-radius: 50px !important;
 }

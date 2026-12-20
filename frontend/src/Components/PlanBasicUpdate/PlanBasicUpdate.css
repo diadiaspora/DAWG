@@ -15,12 +15,16 @@
 
 .plan-basic-overlay {
   min-height: 350px;
-  padding: 35px;
+  padding: 24px;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  color: white;
+  color: #000000;
+  background-color: #ffffffb2;
+
+ margin: 24px;
+ border-radius: 50px;
 }
 
 .plan-basic-info {
@@ -31,6 +35,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
+
 }
 
 .plan-destination svg {
@@ -41,7 +46,7 @@
 .plan-destination h1 {
   font-size: 42px;
   margin: 0;
-  color: white;
+    color: #000000;
   font-weight: 700;
 }
 
@@ -64,26 +69,28 @@
   max-width: 500px;
   min-height: 45px;
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.9);
-  color: #1e3769;
+  background: transparent;
+  color: #000000;
   font-size: 14px;
   line-height: 1.6;
 }
 
 .plan-edit-button {
   align-self: flex-end;
-  background: white;
-  color: #1e3769;
+  background: #1e3769;
+  color: #ffffff;
   border: none;
-  border-radius: 7px;
+  border-radius: 50px;
   padding: 10px 22px;
   cursor: pointer;
   font-size: 14px;
+  border: 2px solid #1e3769;
+  width: 264px;
 }
 
 .plan-edit-button:hover {
-  background: #57B6CC;
-  color: white;
+  background: #ffffff;
+  color: #1e3769;
 }
 
 /* Edit form */
