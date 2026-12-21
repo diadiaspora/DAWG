@@ -101,14 +101,15 @@ export default function AllUsersCarousel() {
                   fontFamily: "Manrope, sans-serif",
                 }}
               >
-                {img.username?.charAt(0).toUpperCase() + img.username?.slice(1)}
+                {img.username
+                  ? img.username.charAt(0).toUpperCase() + img.username.slice(1)
+                  : "Someone"}
               </div>
               <div
                 style={{
                   marginTop: "0px",
                   fontWeight: "bold",
                   marginLeft: "6px",
-                
                 }}
               >
                 <div style={{ display: "flex" }}>
@@ -136,7 +137,9 @@ export default function AllUsersCarousel() {
                   marginTop: "0px",
                 }}
               >
-                {img.petName?.charAt(0).toUpperCase() + img.petName?.slice(1)}
+                {img.petName
+                  ? img.petName.charAt(0).toUpperCase() + img.petName.slice(1)
+                  : "their Dawg"}
               </div>
             </div>
 

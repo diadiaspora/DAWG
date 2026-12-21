@@ -1,37 +1,13 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import { RiFolderUploadFill } from "react-icons/ri";
 
 export default function UsersCarousel({ user, profile }) {
-  const scrollRef = useRef(null);
   const [galleryImages, setGalleryImages] = useState([]);
   const [uploading, setUploading] = useState(false);
   const [hover, setHover] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [deleteMode, setDeleteMode] = useState(false);
   const [deleteHover, setDeleteHover] = useState(false);
-
-  useEffect(() => {
-    const scrollContainer = scrollRef.current;
-    if (!scrollContainer) return;
-    if (scrollContainer.scrollWidth <= scrollContainer.clientWidth) return;
-
-    const scrollSpeed = 1;
-    const scrollInterval = 30;
-
-    const intervalId = setInterval(() => {
-      const atEnd =
-        scrollContainer.scrollLeft + scrollContainer.clientWidth >=
-        scrollContainer.scrollWidth - 5;
-
-      if (atEnd) {
-        scrollContainer.scrollTo({ left: 0, behavior: "smooth" });
-      } else {
-        scrollContainer.scrollLeft += scrollSpeed;
-      }
-    }, scrollInterval);
-
-    return () => clearInterval(intervalId);
-  }, [galleryImages]);
 
   useEffect(() => {
     if (!profile || !profile._id) return;
@@ -68,6 +44,7 @@ export default function UsersCarousel({ user, profile }) {
       });
 
       const contentType = res.headers.get("content-type") || "";
+
       if (!res.ok) {
         if (contentType.includes("application/json")) {
           const errorData = await res.json();
@@ -129,7 +106,7 @@ export default function UsersCarousel({ user, profile }) {
   }
 
   return (
-    <div style={{marginBottom: "24px"}}>
+    <div style={{ marginBottom: "24px" }}>
       {/* Header Bar */}
       <div
         style={{
@@ -157,7 +134,6 @@ export default function UsersCarousel({ user, profile }) {
             fontFamily: "Manrope, sans-serif",
             fontWeight: "800",
             fontSize: "20px",
-
             flex: "1",
           }}
         >
@@ -236,13 +212,13 @@ export default function UsersCarousel({ user, profile }) {
         />
       </div>
 
-      {/* Carousel */}
+      {/* Carousel - Manual Horizontal Scrolling */}
       <div
-        ref={scrollRef}
         style={{
           display: "flex",
           gap: "16px",
           overflowX: "scroll",
+          overflowY: "hidden",
           scrollBehavior: "smooth",
           maxWidth: "100%",
           paddingBottom: "10px",
@@ -288,6 +264,7 @@ export default function UsersCarousel({ user, profile }) {
                 }}
                 draggable={false}
               />
+
               {deleteMode && (
                 <button
                   onClick={() => handleDeleteImage(url)}
