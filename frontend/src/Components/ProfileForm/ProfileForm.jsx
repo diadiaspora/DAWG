@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import * as profileService from "../../services/profileService";
-import { LiaUserEditSolid } from "react-icons/lia";
+
 
 import "./ProfileForm.css";
 
@@ -13,11 +13,12 @@ export default function ProfileForm({ profile, setProfile, user }) {
 
   const avatarImageRef = useRef();
 
-  useEffect(() => {
-    if (profile) {
-      setName(profile.username || "");
-    }
-  }, [profile]);
+useEffect(() => {
+  if (profile) {
+    console.log("Profile avatar value:", profile.avatar);
+    setName(profile.username || "");
+  }
+}, [profile]);
 
   async function saveName() {
     if (name === (profile.username || "")) {
@@ -99,7 +100,8 @@ export default function ProfileForm({ profile, setProfile, user }) {
         }}
         onClick={() => avatarImageRef.current.click()}
       >
-        {profile.avatar ? (
+        {profile.avatar &&
+        profile.avatar !== "https://i.ibb.co/bgQM3cM2/Vector.png" ? (
           <img
             src={profile.avatar}
             alt="Profile"
@@ -116,6 +118,7 @@ export default function ProfileForm({ profile, setProfile, user }) {
           />
         ) : (
           <div
+            className="avatar-placeholder"
             style={{
               width: "50px",
               height: "50px",
@@ -124,38 +127,22 @@ export default function ProfileForm({ profile, setProfile, user }) {
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              border: "1px solid #BCC7D4",
+              border: "3px solid #1E3769",
               boxSizing: "border-box",
             }}
           >
-            <LiaUserEditSolid size={40} color="#1E3769" />
+            <img
+              src="/add_a_photo_24dp_6C6B6B_FILL0_wght400_GRAD0_opsz24.svg"
+              alt="Add profile photo"
+              style={{
+                width: "30px",
+                height: "30px",
+                objectFit: "contain",
+                display: "block",
+              }}
+            />
           </div>
         )}
-
-        {/* EDIT BADGE */}
-
-        <div
-          style={{
-            position: "absolute",
-            bottom: "-3px",
-            right: "-3px",
-            width: "22px",
-            height: "22px",
-            borderRadius: "50%",
-            backgroundColor: "#1E3769",
-            border: "2px solid white",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            color: "white",
-            fontSize: "18px",
-            fontWeight: "bold",
-            lineHeight: 1,
-            boxSizing: "border-box",
-          }}
-        >
-          +
-        </div>
 
         <input
           id="avatar-upload"
@@ -193,6 +180,7 @@ export default function ProfileForm({ profile, setProfile, user }) {
                 evt.currentTarget.blur();
               }
             }}
+            placeholder="Enter Your name"
             style={{
               width: "100%",
               height: "40px",
@@ -200,10 +188,13 @@ export default function ProfileForm({ profile, setProfile, user }) {
               border: "1px solid #BCC7D4",
               borderRadius: "4px",
               boxSizing: "border-box",
+              fontSize: "16px",
+              color: "#000000"
             }}
           />
         ) : (
           <div
+            className="profile-name"
             onClick={() => {
               setName(profile.username || "");
               setEditingName(true);
@@ -215,6 +206,7 @@ export default function ProfileForm({ profile, setProfile, user }) {
               cursor: "pointer",
               textDecoration: profile.username ? "none" : "underline",
               overflowWrap: "anywhere",
+              color: "#1E3769",
             }}
           >
             {profile.username || "Your Name"}

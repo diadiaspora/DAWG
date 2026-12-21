@@ -53,3 +53,29 @@
   border-radius: 20px;
   height: 200px;
 }
+
+.avatar-placeholder {
+  transition: border-color 0.2s ease;
+}
+
+.avatar-placeholder img {
+  transition: filter 0.2s ease;
+}
+
+.avatar-placeholder:hover {
+  border-color: #197F97 !important;
+}
+
+.avatar-placeholder:hover img {
+  filter: brightness(0) saturate(100%)
+    invert(34%) sepia(27%) saturate(1370%)
+    hue-rotate(148deg) brightness(91%) contrast(95%);
+}
+
+.profile-name {
+  transition: color 0.2s ease;
+}
+
+.profile-name:hover {
+  color: #197F97 !important;
+}

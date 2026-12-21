@@ -80,6 +80,7 @@ export default function UserProfilePage({ user }) {
                 fontWeight: "bold",
                 fontSize: "24px",
                 fontFamily: "Manrope, sans-serif",
+                color: "#1E3769",
               }}
             >
               's

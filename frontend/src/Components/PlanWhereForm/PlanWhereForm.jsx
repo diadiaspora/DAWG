@@ -165,8 +165,9 @@ export default function PlanWhereForm({ plan, setPlan }) {
                     borderRadius: "50px",
                     padding: "10px",
                     height: "54px",
-                    width: "150px",
+                    width: "250px",
                     marginTop: "6px",
+                    border: "1px solid #d3d3d3"
                   }}
                   name="receipt"
                   type="file"

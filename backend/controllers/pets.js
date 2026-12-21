@@ -3,7 +3,6 @@ const { S3Client, PutObjectCommand } = require("@aws-sdk/client-s3");
 const { S3_REGION, S3_BUCKET, S3_BASE_URL } = process.env;
 
 const Pet = require("../models/pet");
-const Profile = require("../models/profile");
 
 module.exports = {
   index,
@@ -34,41 +33,36 @@ async function create(req, res) {
       if (req.files.petPhoto && req.files.petPhoto.length > 0) {
         req.body.petPhoto = await uploadFileToS3(
           req.files.petPhoto[0],
-          "pet-photos"
+          "pet-photos",
         );
       }
+
       if (req.files.vaccine && req.files.vaccine.length > 0) {
         req.body.vaccine = await uploadFileToS3(
           req.files.vaccine[0],
-          "vaccine-records"
+          "vaccine-records",
         );
       }
+
       if (req.files.microchip && req.files.microchip.length > 0) {
         req.body.microchip = await uploadFileToS3(
           req.files.microchip[0],
-          "microchip-info"
+          "microchip-info",
         );
       }
+
       if (
         req.files.healthCertificate &&
         req.files.healthCertificate.length > 0
       ) {
         req.body.healthCertificate = await uploadFileToS3(
           req.files.healthCertificate[0],
-          "health-certificates"
+          "health-certificates",
         );
       }
     }
 
     const pet = await Pet.create(req.body);
-
-    const profile = await Profile.findOne({ author: req.user._id });
-    if (!profile) {
-      return res.status(404).json({ message: "Profile not found." });
-    }
-
-    profile.pets.push(pet._id);
-    await profile.save();
 
     res.status(201).json(pet);
   } catch (err) {
@@ -96,28 +90,31 @@ async function update(req, res) {
       if (req.files.petPhoto && req.files.petPhoto.length > 0) {
         req.body.petPhoto = await uploadFileToS3(
           req.files.petPhoto[0],
-          "pet-photos"
+          "pet-photos",
         );
       }
+
       if (req.files.vaccine && req.files.vaccine.length > 0) {
         req.body.vaccine = await uploadFileToS3(
           req.files.vaccine[0],
-          "vaccine-records"
+          "vaccine-records",
         );
       }
+
       if (req.files.microchip && req.files.microchip.length > 0) {
         req.body.microchip = await uploadFileToS3(
           req.files.microchip[0],
-          "microchip-info"
+          "microchip-info",
         );
       }
+
       if (
         req.files.healthCertificate &&
         req.files.healthCertificate.length > 0
       ) {
         req.body.healthCertificate = await uploadFileToS3(
           req.files.healthCertificate[0],
-          "health-certificates"
+          "health-certificates",
         );
       }
     }
@@ -126,6 +123,7 @@ async function update(req, res) {
       new: true,
       runValidators: true,
     });
+
     console.log({ pet });
 
     if (!pet) {
@@ -144,9 +142,11 @@ async function update(req, res) {
 async function deletePet(req, res) {
   try {
     const pet = await Pet.findByIdAndDelete(req.params.id);
+
     if (!pet) {
       return res.status(404).json({ message: "Pet not found for deletion." });
     }
+
     res.json({ message: "Pet deleted successfully.", pet });
   } catch (err) {
     console.error("Failed to delete pet:", err);
@@ -168,11 +168,12 @@ async function uploadFileToS3(file, folderName) {
 
   try {
     await s3Client.send(new PutObjectCommand(s3Params));
+
     return `https://${S3_BUCKET}.s3.${S3_REGION}.amazonaws.com/${s3Params.Key}`;
   } catch (uploadErr) {
     console.error(
       `Error uploading file to S3 in folder ${folderName}:`,
-      uploadErr
+      uploadErr,
     );
     throw new Error(`Failed to upload file to S3 in folder ${folderName}.`);
   }

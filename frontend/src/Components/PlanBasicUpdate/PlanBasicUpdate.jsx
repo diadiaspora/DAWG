@@ -67,6 +67,12 @@ const heroStyle = {
                 name="month"
                 value={formData.month}
                 onChange={handleChange}
+                style={{
+                  height: "54px",
+                  padding: "6px",
+                  borderRadius: "50px",
+                  width: "200px",
+                }}
               >
                 <option value="">Month</option>
                 {[
@@ -92,7 +98,17 @@ const heroStyle = {
 
             <div>
               <label>Day</label>
-              <select name="day" value={formData.day} onChange={handleChange}>
+              <select
+                name="day"
+                value={formData.day}
+                onChange={handleChange}
+                style={{
+                  height: "54px",
+                  padding: "6px",
+                  borderRadius: "50px",
+                  width: "100px",
+                }}
+              >
                 <option value="">Day</option>
                 {[...Array(31).keys()].map((d) => (
                   <option key={d + 1} value={d + 1}>
@@ -104,7 +120,23 @@ const heroStyle = {
 
             <div>
               <label>Year</label>
-              <select name="year" value={formData.year} onChange={handleChange}>
+              <select
+                name="year"
+                value={formData.year}
+                onChange={handleChange}
+                style={{
+                  height: "54px",
+                  padding: "6px",
+                  borderRadius: "50px",
+                  width: "200px",
+                }}
+                style={{
+                  height: "54px",
+                  padding: "6px",
+                  borderRadius: "50px",
+                  width: "200px",
+                }}
+              >
                 <option value="">Year</option>
                 {[2025, 2026, 2027, 2028].map((y) => (
                   <option key={y} value={y}>
@@ -121,6 +153,11 @@ const heroStyle = {
             name="destination"
             value={formData.destination}
             onChange={handleChange}
+            style={{
+              height: "54px",
+              padding: "6px",
+              borderRadius: "50px",
+            }}
           />
 
           <label>Notes</label>
@@ -129,6 +166,11 @@ const heroStyle = {
             value={formData.notes}
             onChange={handleChange}
             rows={3}
+            style={{
+              height: "200px",
+              padding: "6px",
+              borderRadius: "25px",
+            }}
           />
 
           {errorMsg && <p className="plan-error">{errorMsg}</p>}
@@ -153,7 +195,6 @@ const heroStyle = {
         <div className="plan-basic-overlay">
           <div className="plan-basic-info">
             <div className="plan-destination">
-           
               <h1>{plan.destination}</h1>
             </div>
 

@@ -2,10 +2,10 @@ const mongoose = require("mongoose");
 const Schema = mongoose.Schema;
 
 const profileSchema = new mongoose.Schema({
-avatar: {
-  type: String,
-  default: "/account_circle_24dp_1E3769_FILL0_wght400_GRAD0_opsz24.svg",
-},
+  avatar: {
+    type: String,
+    default: "",
+  },
   username: {
     type: String,
   },

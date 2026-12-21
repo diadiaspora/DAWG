@@ -45,7 +45,7 @@ export default function Footer() {
           {/* <p className="footer-tagline">Travel better. Travel together.</p> */}
 
           <h3>We are a community.</h3>
-          <p>
+          <p style={{ marginTop: "-8px" }}>
             We want everyone to know everything about traveling safely with
             their pet.
           </p>
@@ -53,10 +53,16 @@ export default function Footer() {
           <h3 style={{ marginTop: "12px" }}>
             Have you traveled with your pet?
           </h3>
-          <p>
+          <p style={{ marginTop: "-8px" }}>
             Share your experiences, recommendations, and advice with the
             community.
           </p>
+          <button
+            className="button"
+            style={{ width: "100%", marginTop: "24px" }}
+          >
+            Make a Post
+          </button>
           {/* <p className="footer-contact">
             <strong>Contact Us:</strong>{" "}
             <a href="mailto:dia.diaspora@gmail.com">dia.diaspora@gmail.com</a>
@@ -80,7 +86,7 @@ export default function Footer() {
             data-tally-emoji-animation="wave"
             className="button"
           >
-            Message Us 
+            Message Us
           </button>
           <div style={{ marginTop: "12px", fontWeight: "700" }} v>
             hello@dawgtravel.app
