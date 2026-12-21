@@ -8,6 +8,7 @@ export default function UsersCarousel({ user, profile }) {
   const [hover, setHover] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [deleteMode, setDeleteMode] = useState(false);
+  const [deleteHover, setDeleteHover] = useState(false);
 
   useEffect(() => {
     const scrollContainer = scrollRef.current;
@@ -128,7 +129,7 @@ export default function UsersCarousel({ user, profile }) {
   }
 
   return (
-    <div>
+    <div style={{marginBottom: "24px"}}>
       {/* Header Bar */}
       <div
         style={{
@@ -139,14 +140,15 @@ export default function UsersCarousel({ user, profile }) {
           height: "60px",
           alignItems: "center",
           marginBottom: "24px",
-          padding: "12px",
+          padding: "0px",
           gap: "20px",
           color: "#15284E",
           fontFamily: "Manrope, sans-serif",
           fontWeight: "800",
           fontSize: "20px",
           paddingLeft: "24px",
-          paddingTop: "24px",
+          paddingTop: "0px",
+          paddingRight: "24px",
         }}
       >
         <h1
@@ -155,25 +157,26 @@ export default function UsersCarousel({ user, profile }) {
             fontFamily: "Manrope, sans-serif",
             fontWeight: "800",
             fontSize: "20px",
-         
+
             flex: "1",
           }}
         >
-          Gallery
+          Share your dawg with the world
         </h1>
 
         <label
           htmlFor="file-upload"
           style={{
-            backgroundColor: "#ffffff",
+            backgroundColor: hover ? "#1E3769" : "#ffffff",
             width: "240px",
             height: "44px",
             fontWeight: "bold",
             cursor: "pointer",
             fontSize: "16px",
             fontFamily: "Roboto",
-            borderColor: hover ? "#4AA692" : "#1E3769",
-            color: hover ? "#347567" : "#1E3769",
+            border: "2px solid #1e3769",
+            borderColor: hover ? "#1E3769" : "#1E3769",
+            color: hover ? "#ffffff" : "#1E3769",
             borderRadius: "50px",
             display: "flex",
             alignItems: "center",
@@ -193,17 +196,31 @@ export default function UsersCarousel({ user, profile }) {
 
         <button
           onClick={() => setDeleteMode(!deleteMode)}
+          onMouseEnter={() => setDeleteHover(true)}
+          onMouseLeave={() => setDeleteHover(false)}
           style={{
-            backgroundColor: deleteMode ? "#ffcccc" : "#ffffff",
-            color: deleteMode ? "#a30000" : "#1E3769",
+            backgroundColor: deleteMode
+              ? deleteHover
+                ? "#1E3769"
+                : "#ffcccc"
+              : deleteHover
+                ? "#1E3769"
+                : "#ffffff",
+            color: deleteMode
+              ? deleteHover
+                ? "#ffffff"
+                : "#a30000"
+              : deleteHover
+                ? "#ffffff"
+                : "#1E3769",
             width: "240px",
             height: "44px",
             fontWeight: "bold",
             fontSize: "16px",
-            border: "2px solid",
-            borderColor: deleteMode ? "#a30000" : "#1E3769",
+            border: `2px solid ${deleteMode ? "#a30000" : "#1E3769"}`,
             borderRadius: "50px",
             cursor: "pointer",
+            transition: "background-color 0.2s ease, color 0.2s ease",
           }}
         >
           {deleteMode ? "Done Deleting" : "Delete Images"}
