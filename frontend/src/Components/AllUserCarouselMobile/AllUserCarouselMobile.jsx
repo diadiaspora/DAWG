@@ -43,7 +43,11 @@ export default function AllUsersCarouselMobile() {
         <div key={idx} className="gallery-item">
           <div className="user-info">
             <img
-              src={user.avatar || "/dawgmoney.png"}
+              src={img.avatarUrl || "/dawgmoney.png"}
+              onError={(e) => {
+                e.currentTarget.onerror = null;
+                e.currentTarget.src = "/dawgmoney.png";
+              }}
               alt={`${img.username} avatar`}
               className="avatar"
             />
