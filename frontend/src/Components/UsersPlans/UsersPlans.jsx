@@ -98,8 +98,8 @@ export default function UserPlans() {
                     padding: "16px",
                     scrollSnapAlign: "start",
                     backgroundImage: plan.destinationImage?.url
-                      ? `linear-gradient(rgba(15, 30, 55, 0.55), rgba(15, 30, 55, 0.75)), url("${plan.destinationImage.url}")`
-                      : "linear-gradient(135deg, #1e3769, #57b6cc)",
+                      ? `linear-gradient(rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0.45)), url("${plan.destinationImage.url}")`
+                      : "linear-gradient(rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0.45)), linear-gradient(135deg, #1e3769, #57b6cc)",
                     backgroundSize: "cover",
                     backgroundPosition: "center",
                     backgroundRepeat: "no-repeat",
@@ -111,13 +111,14 @@ export default function UserPlans() {
                   }}
                 >
                   <div style={{ display: "flex", alignItems: "center" }}>
-                    <BiWorld color="#ffffff" />
+                    {/* <BiWorld color="#ffffff" /> */}
                     <h3
                       style={{
-                        fontSize: "14px",
+                        fontSize: "18px",
+                        fontWeight: "800",
                         marginLeft: "8px",
                         marginTop: "0",
-                        color: "#ffffff",
+                        color: "#000000",
                       }}
                     >
                       {plan.destination}
@@ -127,22 +128,24 @@ export default function UserPlans() {
                   <div
                     style={{
                       display: "flex",
-                      marginTop: "-12px",
+                      marginTop: "12px",
                       alignItems: "center",
                     }}
                   >
-                    <IoMdCalendar color="#4AA692" />
+                    {/* <IoMdCalendar color="#4AA692" /> */}
                     <p
                       style={{
-                        fontSize: "14px",
+                        fontSize: "16px",
                         marginLeft: "8px",
                         marginTop: "0",
+                        color: "#000000",
+                        fontWeight: "700",
                       }}
                     >
                       {plan.month} {plan.day}, {plan.year}
                     </p>
                   </div>
-
+                  {/* 
                   {plan.notes && (
                     <p
                       style={{
@@ -153,7 +156,11 @@ export default function UserPlans() {
                     >
                       {plan.notes}
                     </p>
-                  )}
+                  )} */}
+                  <button style={{ marginLeft: "180px", color: "#1E3769", fontSize: "16px", padding: "0px", backgroundColor: "transparent", border: "0px", marginTop: "80px" }}>
+                    {" "}
+                    View Plan
+                  </button>
                 </Link>
               </li>
             ))}

@@ -1,0 +1,200 @@
+
+.about-page {
+  width: 100%;
+  background: #ffffff;
+  color: #333333;
+  font-family: "Manrope", sans-serif;
+}
+
+.about-container {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding-left: 30px;
+  padding-right: 30px;
+}
+
+.about-hero {
+  background: #1e3769;
+  color: #ffffff;
+  padding: 105px 0 100px;
+}
+
+.about-eyebrow,
+.about-label {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+}
+
+.about-eyebrow {
+  color: #57b6cc;
+}
+
+.about-hero h1 {
+  font-size: clamp(36px, 5vw, 58px);
+  line-height: 1.2;
+  font-weight: 800;
+  margin: 0 0 25px;
+  max-width: 850px;
+}
+
+.about-hero-description {
+  color: #e0e8f3;
+  font-size: 17px;
+  line-height: 1.9;
+  max-width: 650px;
+}
+
+.about-content {
+  padding: 65px 0 90px;
+}
+
+.about-section {
+  max-width: 850px;
+  margin-bottom: 75px;
+}
+
+.about-label {
+  color: #57b6cc;
+}
+
+.about-section h2 {
+  color: #1e3769;
+  font-size: 29px;
+  font-weight: 800;
+  line-height: 1.35;
+  margin-bottom: 24px;
+}
+
+.about-section p,
+.about-section li {
+  color: #555555;
+  font-size: 15px;
+  line-height: 2;
+}
+
+.about-section p {
+  margin-bottom: 17px;
+}
+
+.about-section ul {
+  padding-left: 25px;
+  margin-top: 15px;
+}
+
+.about-section li {
+  padding-left: 6px;
+  margin-bottom: 12px;
+}
+
+.about-highlight {
+  background: #f3f7fa;
+  border-left: 5px solid #57b6cc;
+  padding: 45px 45px;
+  margin: 0 0 75px;
+  border-radius: 0 12px 12px 0;
+}
+
+.about-highlight-label {
+  color: #4aa692;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 18px;
+}
+
+.about-highlight h2 {
+  color: #1e3769;
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.4;
+  margin-bottom: 20px;
+  max-width: 750px;
+}
+
+.about-highlight p {
+  color: #555555;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.about-final {
+  background: #1e3769;
+  padding: 55px;
+  border-radius: 16px;
+  color: #ffffff;
+  margin-top: 20px;
+}
+
+.about-final .about-label {
+  color: #57b6cc;
+}
+
+.about-final h2 {
+  font-size: 35px;
+  line-height: 1.4;
+  font-weight: 800;
+  margin-bottom: 25px;
+  max-width: 700px;
+}
+
+.about-final p {
+  color: #e2e9f3;
+  font-size: 15px;
+  line-height: 2;
+  max-width: 800px;
+  margin-bottom: 15px;
+}
+
+.about-final .about-signoff {
+  color: #57b6cc;
+  font-weight: 800;
+  font-size: 18px;
+  margin-top: 30px;
+}
+
+@media (max-width: 768px) {
+  .about-container {
+    padding-left: 22px;
+    padding-right: 22px;
+  }
+
+  .about-hero {
+    padding: 75px 0 70px;
+  }
+
+  .about-hero h1 {
+    font-size: 36px;
+  }
+
+  .about-hero-description {
+    font-size: 15px;
+  }
+
+  .about-section h2 {
+    font-size: 24px;
+  }
+
+  .about-section p,
+  .about-section li {
+    font-size: 14px;
+  }
+
+  .about-highlight {
+    padding: 30px 25px;
+  }
+
+  .about-highlight h2 {
+    font-size: 24px;
+  }
+
+  .about-final {
+    padding: 35px 25px;
+  }
+
+  .about-final h2 {
+    font-size: 27px;
+  }
+}

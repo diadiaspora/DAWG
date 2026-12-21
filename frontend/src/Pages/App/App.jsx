@@ -44,6 +44,10 @@ import CustomCheckout from "../../Components/CustomCheckout/CustomCheckout";
 import OrderConfirmation from "../../Components/OrderConfirmation/OrderConfirmation";
 import OrderDashboard from "../../Components/OrderDashboard/OrderDashboard";
 import "react-toastify/dist/ReactToastify.css";
+import TermsPage from "../TermsPage/TermsPage";
+import PrivacyPage from "../PrivacyPage/PrivacyPage";
+import AffiliateDisclosurePage from "../AffiliateDisclosurePage/AffiliateDisclosurePage";
+import AboutPage from "../AboutPage/AboutPage";
 import "./App.css";
 
 export default function App() {
@@ -130,6 +134,13 @@ export default function App() {
             <section id="main-section">
               {user ? (
                 <Routes>
+                  <Route path="/terms" element={<TermsPage />} />
+                  <Route path="/privacy" element={<PrivacyPage />} />
+                  <Route
+                    path="/affiliate-disclosure"
+                    element={<AffiliateDisclosurePage />}
+                  />
+                  <Route path="/about" element={<AboutPage />} />
                   <Route path="/admin/orders" element={<OrderDashboard />} />
                   <Route
                     path="/profiles"
@@ -263,6 +274,13 @@ export default function App() {
                 </Routes>
               ) : (
                 <Routes>
+                  <Route path="/terms" element={<TermsPage />} />
+                  <Route path="/privacy" element={<PrivacyPage />} />
+                  <Route
+                    path="/affiliate-disclosure"
+                    element={<AffiliateDisclosurePage />}
+                  />
+                  <Route path="/about" element={<AboutPage />} />
                   <Route
                     path="/"
                     element={

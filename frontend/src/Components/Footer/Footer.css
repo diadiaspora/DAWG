@@ -93,7 +93,7 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
-  min-width: 0;
+  width: 220px;
 }
 
 .footer-column h3 {
@@ -232,3 +232,26 @@
    color: #1E3769 ;
    border: 2px solid #1E3769;
 }
+
+.footer-column a {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.footer-column a:hover {
+  color: #57B6CC;
+  text-decoration: underline;
+}
+
+.footer-bottom-content a {
+  color: #ffffff;
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.footer-bottom-content a:hover {
+  color: #57B6CC;
+  text-decoration: underline;
+}
+

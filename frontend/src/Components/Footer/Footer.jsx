@@ -15,10 +15,10 @@ export default function Footer() {
         <div className="footer-links">
           <div className="footer-column">
             <h3>Explore</h3>
-            <Link to="/airlines">About</Link>
+            <Link to="/about">About</Link>
             <Link to="/documents">Plan</Link>
             <Link to="/services">Post</Link>
-            <Link to="/plans">LQBTQ BIPOC</Link>
+            <Link to="/plans">LGBTQ BIPOC</Link>
           </div>
 
           {/* <div className="footer-column">
@@ -40,7 +40,7 @@ export default function Footer() {
             <Link to="/affiliate-disclosure">Affiliate Disclosure</Link>
           </div> */}
         </div>
-        <div className="footer-about">
+        <div className="footer-about" >
           {/* <img src="/DawgLogo.png" alt="DAWG" className="footer-logo" /> */}
           {/* <p className="footer-tagline">Travel better. Travel together.</p> */}
 
@@ -76,6 +76,7 @@ export default function Footer() {
             flexDirection: "column",
             alignItems: "center",
             textAlign: "center",
+            width: "220px"
           }}
         >
           {/* <button className="button">Message Us</button> */}
@@ -116,48 +117,10 @@ export default function Footer() {
       <div className="footer-bottom">
         <div className="footer-bottom-content">
           <p>© {new Date().getFullYear()} DAWG. All rights reserved.</p>
-          <p>Terms of Service</p>
-          <p>Privacy Policy</p>
-          <p>Affiliate Disclosure</p>
-
-          {/* <div className="footer-socials">
-            <a
-              href={socialLinks.instagram || undefined}
-              target="_blank"
-              rel="noreferrer"
-            >
-              Instagram
-            </a>
-            <a
-              href={socialLinks.facebook || undefined}
-              target="_blank"
-              rel="noreferrer"
-            >
-              Facebook
-            </a>
-            <a
-              href={socialLinks.pinterest || undefined}
-              target="_blank"
-              rel="noreferrer"
-            >
-              Pinterest
-            </a>
-            <a
-              href={socialLinks.linkedin || undefined}
-              target="_blank"
-              rel="noreferrer"
-            >
-              LinkedIn
-            </a>
-            <a href="mailto:dia.diaspora@gmail.com">Gmail</a>
-          </div> */}
+          <Link to="/terms">Terms of Service</Link>
+          <Link to="/privacy">Privacy Policy</Link>
+          <Link to="/affiliate-disclosure">Affiliate Disclosure</Link>
         </div>
-
-        {/* <div className="footer-community">
-          Everyone has their own unique experience.{" "}
-          <Link to="/hoots">Share yours with the DAWG community.</Link>{" "}
-          Celebrate diverse travelers through our BIPOC and LGBTQ+ community.
-        </div> */}
       </div>
     </footer>
   );
