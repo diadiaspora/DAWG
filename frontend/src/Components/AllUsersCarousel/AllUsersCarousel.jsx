@@ -80,8 +80,15 @@ export default function AllUsersCarousel() {
               }}
             >
               <img
-                src={img.avatarUrl}
+                src={
+                  img.avatarUrl || "https://www.dawgtravel.app/dawgmoney.png"
+                }
                 alt="avatar"
+                onError={(e) => {
+                  e.currentTarget.onerror = null;
+                  e.currentTarget.src =
+                    "https://www.dawgtravel.app/dawgmoney.png";
+                }}
                 style={{
                   marginLeft: "0px",
                   width: "32px",
