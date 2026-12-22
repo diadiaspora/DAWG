@@ -14,11 +14,7 @@ const SearchComponent = () => {
     const handleResize = () => {
       const isNowMobile = window.innerWidth <= 480;
       setIsMobile(isNowMobile);
-      if (isNowMobile) {
-        setActiveForm("airlineInfo");
-      } else {
-        setActiveForm("flights");
-      }
+ setActiveForm("flights");
     };
 
     handleResize();
@@ -29,25 +25,7 @@ const SearchComponent = () => {
   return (
     <>
       <div>
-        <div
-          className="mobile-dog"
-          style={{
-            width: "380px",
-            marginTop: "40px",
-            marginBottom: "-16px",
-            marginLeft: "-12px",
-          }}
-        >
-          <div>
-            <img src="/pit.png" className="dog-mobile" alt="labrador" />
-          </div>
-          <div>
-            <img src="/doodle.png" className="dog-mobile" alt="shitzu" />
-          </div>
-          <div>
-            <img src="/english.png" className="dog-mobile" alt="terrier" />
-          </div>
-        </div>
+        
         <div className="headerWrapper">
           <div className="headbuttonz">
             <HeadButtons
@@ -56,10 +34,11 @@ const SearchComponent = () => {
             />
           </div>
           <div className="box">
-            {!isMobile && activeForm === "flights" && <SearchFlights />}
-            {activeForm === "airlineInfo" && <SearchAirlines />}
-            {activeForm === "documents" && <SearchDocuments />}
-            {activeForm === "services" && <SearchServices />}
+            {activeForm === "flights" && <SearchFlights />}
+
+            {!isMobile && activeForm === "airlineInfo" && <SearchAirlines />}
+            {!isMobile && activeForm === "documents" && <SearchDocuments />}
+            {!isMobile && activeForm === "services" && <SearchServices />}
           </div>
         </div>
       </div>

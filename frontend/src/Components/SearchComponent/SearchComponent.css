@@ -67,6 +67,7 @@
     height: auto;
     margin-top: 0px;
     margin-bottom: 0px;
+    background-color: red;
   }
 
   .headbuttonz {
@@ -74,7 +75,10 @@
     width: 100%;
     margin-left: 0px;
     margin-bottom: 0;
+    background-color: green;
+    display: none;
   }
+
 }
 .headerWrapper {
   border-left: 1px solid #D3D3D3;
@@ -92,4 +96,63 @@
   background-color: #ffffff;
  box-shadow: 1px 2px 20px rgba(129, 129, 129, 0.2);
 
+}
+
+@media screen and (max-width: 480px) {
+  .headerWrapper {
+    position: static;
+    transform: none;
+    left: auto;
+    width: 100%;
+    
+    margin-right: 0;
+    box-sizing: border-box;
+    background-color: purple;
+    margin-top: 26px;
+  }
+}
+
+
+
+@media screen and (max-width: 480px) {
+  .headerWrapper {
+    position: static;
+    transform: none;
+    left: auto;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;          /* prevents flex/grid/content min-width blowout */
+    margin-left: 0;
+    margin-right: 0;
+    margin-top: 26px;
+    padding-left: 12px;      /* optional: keeps inner content off the purple edge */
+    padding-right: 12px;
+    box-sizing: border-box;
+    overflow-x: clip;        /* clips stray child overflow without breaking sticky */
+    background-color: purple;
+  }
+
+  .box {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    flex-wrap: wrap;
+  }
+
+  .box > * {
+    max-width: 100%;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .home,
+  .page-container,
+  .header-wrapper,
+  .header {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box;
+  }
 }

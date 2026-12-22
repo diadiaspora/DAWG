@@ -38,7 +38,7 @@ export default function NavBarMobile({ user, setUser, profile }) {
 
   return (
     <>
-      <nav className="NavBarMobile" style={{ backgroundColor: "#1e37691f" }}>
+      <nav className="NavBarMobile" style={{ backgroundColor: "#57B6CC" }}>
         <div
           onClick={() => setMenuOpen((prev) => !prev)}
           style={{
@@ -106,6 +106,7 @@ export default function NavBarMobile({ user, setUser, profile }) {
             />
           </NavLink>
         </div>
+        <div className="nav-scoop"></div>
       </nav>
 
       {menuOpen && (

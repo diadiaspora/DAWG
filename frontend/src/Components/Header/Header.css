@@ -50,20 +50,23 @@ h2 {
 
 @media (max-width: 480px) {
   .header {
-    max-width: 91vw;
+   
+    margin-left: 0px;
     width: 100%;
-    margin-left: 10px;
-    margin-top: 20px;
-    margin-bottom: 25px;
-    background-color: #1e3769;
+    font-size: 14px;
+    background-color: transparent;
     height: 70px;
     border-radius: 7px;
-    color: white;
+    color: #000000;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     text-align: left;
-    padding-bottom: 32px;
+    margin: 0 auto;
+    transform: none;
+position: relative;
+left: auto;
+   
   }
 
   .header h1 {
@@ -84,13 +87,14 @@ h2 {
   }
 
   .header h1 {
-    color: white; 
-    margin-left: 26px;
+    color: #000000; 
+    margin-left: 0px;
   }
 
 .header h2 {
-  color: white; 
-  margin-left: 26px;
+  color: #000000; 
+  margin-left: 0px;
+  font-size: 16px;
   
 }
 
@@ -101,6 +105,56 @@ h2 {
 
 .dog-mobile {
   display: flex;
+}
+
+.header-text {
+  display: block;
+  width: 100%;
+  padding: 0 12px;
+}
+
+.header-text h1,
+.header-text h2 {
+  display: block;
+  visibility: visible;
+  opacity: 1;
+  color: #000000 !important;
+  margin-left: 0;
+}
+
+.hey {
+  margin-top: 0;
+  margin-bottom: 4px;
+  font-size: 20px;
+}
+
+.where {
+  margin-top: 0;
+  font-size: 13px;
+}
+
+.header > div {
+  width: 100%;
+  justify-content: flex-start;
+  align-items: flex-start;
+}
+
+.header-text {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 0 12px;
+}.header > div {
+  width: 100%;
+  justify-content: flex-start;
+  align-items: flex-start;
+}
+
+.header-text {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 0 12px;
 }
 
 }
@@ -148,5 +202,18 @@ h2 {
 
 .hey {
   white-space: nowrap;
+}
+
+
+
+.header-text {
+  width: 370px;
+}
+
+@media (max-width: 480px) {
+  .header-text {
+    width: 100%;
+    padding: 0 12px;
+  }
 }
 

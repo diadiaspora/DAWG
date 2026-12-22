@@ -260,3 +260,11 @@
   display: block;
   flex-shrink: 0;
 }
+
+@media (max-width: 480px) {
+  .NavBar {
+    display: none;}
+
+      .NavBarTwo {
+    display: none;}
+}

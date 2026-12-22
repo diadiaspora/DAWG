@@ -44,12 +44,7 @@ export default function HomePage({ user, setUser, hoots, setHoots }) {
     <>
       <section className="home">
         <div className="page-container">
-          <div
-            className="mobileCarousel"
-            style={{ marginBottom: "0px", marginTop: "20px" }}
-          >
-            <MobileCarousel />
-          </div>
+   
           <div className="header-wrapper">
             <Header user={user} setUser={setUser} />
           </div>

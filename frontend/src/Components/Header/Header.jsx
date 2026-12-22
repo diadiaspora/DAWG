@@ -4,7 +4,7 @@ export default function Header({ user }) {
   return (
     <div className="header">
       <div style={{ display: "flex" }}>
-        <div style={{ width: "370px" }}>
+        <div className="header-text">
           <h1 className="hey">Hey {user ? user.name : ""}</h1>
           <h2 className="where">Where are you and your dog going next?</h2>
         </div>
@@ -68,7 +68,7 @@ export default function Header({ user }) {
               src="/english.png"
               className="dog"
               alt="English bulldog"
-              style={{ marginTop: "23px", marginRight:"0px" }}
+              style={{ marginTop: "23px", marginRight: "0px" }}
             />
           </div>
         </div>
