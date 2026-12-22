@@ -20,7 +20,7 @@
 
 @media (max-width: 480px) {
   .gal {
-    display: none;
+    display: block;
   }
 }
 

@@ -44,7 +44,6 @@ export default function HomePage({ user, setUser, hoots, setHoots }) {
     <>
       <section className="home">
         <div className="page-container">
-   
           <div className="header-wrapper">
             <Header user={user} setUser={setUser} />
           </div>
@@ -58,95 +57,12 @@ export default function HomePage({ user, setUser, hoots, setHoots }) {
 
         <div className="wide-home">
           <main className="mainly-home">
-            <div
-              className="mobile-dog"
-              style={{
-                width: "380px",
-                marginTop: "0px",
-                marginBottom: "0px",
-              }}
-            >
-              <div>
-                <img src="/lab.png" className="dog-mobile" alt="labrador" />
-              </div>
-              <div>
-                <img src="/shitzu.png" className="dog-mobile" alt="shitzu" />
-              </div>
-              <div>
-                <img
-                  src="/terrier.png"
-                  className="dog-mobile"
-                  alt="terrier"
-                  style={{ marginTop: "30.5px" }}
-                />
-              </div>
-            </div>
-            {/* <div className="mobile-text-tea" style={{ marginBottom: "40px" }}>
-              <h2>Everything You Need</h2>
-              <button
-                style={{
-                  backgroundColor: "#4AA692",
-                  borderWidth: "0px",
-                  borderRadius: "7px",
-                  color: "#000000",
-                  fontSize: "14px",
-                  height: "34px",
-                  width: "80px",
-                  padding: "5px",
-                  marginTop: "0px",
-                  marginBottom: "0px",
-                }}
-              >
-                Shop
-              </button>
-            </div>
-            <MarketplaceWrapper /> */}
-
-            <div
-              className="mobile-dog"
-              style={{
-                width: "380px",
-                marginTop: "18px",
-                marginBottom: "0px",
-              }}
-            >
-              <div>
-                <img src="/lab.png" className="dog-mobile" alt="labrador" />
-              </div>
-              <div>
-                <img src="/shitzu.png" className="dog-mobile" alt="shitzu" />
-              </div>
-              <div>
-                <img
-                  src="/terrier.png"
-                  className="dog-mobile"
-                  alt="terrier"
-                  style={{ marginTop: "30.5px" }}
-                />
-              </div>
-            </div>
-
-            <div className="mobile-text" style={{ marginBottom: "10px" }}>
-              <h2>Besties</h2>
-              <button
-                style={{
-                  backgroundColor: "#4AA692",
-                  borderWidth: "0px",
-                  borderRadius: "7px",
-                  color: "#000000",
-                  fontSize: "14px",
-                  height: "34px",
-                  width: "100px",
-                  padding: "5px",
-                  marginTop: "0px",
-                  marginBottom: "0px",
-                }}
-              >
-                Post Your Pet
-              </button>
-            </div>
             <div className="seperator">
               If you dont know where your going, go with your dawg
+            </div>
+
+            <div className="seperator-mobile">
+              If you dont know where your going,<br></br> go with your dawg
             </div>
             <Feature />
             <Gallery />
@@ -164,7 +80,6 @@ export default function HomePage({ user, setUser, hoots, setHoots }) {
             <CustomMarketplace />
             <div className="signup-links">
               <a href="/signup">Shop All</a>
-      
             </div>
 
             <div className="seperator">
@@ -177,48 +92,8 @@ export default function HomePage({ user, setUser, hoots, setHoots }) {
               handleAddHoot={handleAddHoot}
             />
 
-            <div
-              className="mobile-dog"
-              style={{
-                width: "380px",
-                marginTop: "18px",
-                marginBottom: "0px",
-              }}
-            >
-              <div>
-                <img src="/lab.png" className="dog-mobile" alt="labrador" />
-              </div>
-              <div>
-                <img src="/shitzu.png" className="dog-mobile" alt="shitzu" />
-              </div>
-              <div>
-                <img
-                  src="/terrier.png"
-                  className="dog-mobile"
-                  alt="terrier"
-                  style={{ marginTop: "30.5px" }}
-                />
-              </div>
-            </div>
-            <div className="mobile-text-tea">
-              <h2>Heres What Everyone's Saying</h2>
-              <button
-                style={{
-                  backgroundColor: "red",
-                  borderWidth: "0px",
-                  borderRadius: "7px",
-                  color: "#000000",
-                  fontSize: "14px",
-                  height: "34px",
-                  width: "80px",
-                  padding: "5px",
-                  marginTop: "0px",
-                  marginBottom: "0px",
-                }}
-              >
-                Post
-              </button>
-            </div>
+        
+    
 
             <HootLongList
               user={user}
@@ -228,48 +103,7 @@ export default function HomePage({ user, setUser, hoots, setHoots }) {
               handleAddHoot={handleAddHoot}
             />
 
-            <div
-              className="mobile-dog"
-              style={{
-                width: "380px",
-                marginTop: "0px",
-                marginBottom: "0px",
-              }}
-            >
-              <div>
-                <img src="/lab.png" className="dog-mobile" alt="labrador" />
-              </div>
-              <div>
-                <img src="/shitzu.png" className="dog-mobile" alt="shitzu" />
-              </div>
-              <div>
-                <img
-                  src="/terrier.png"
-                  className="dog-mobile"
-                  alt="terrier"
-                  style={{ marginTop: "30.5px" }}
-                />
-              </div>
-            </div>
-            <div className="mobile-text-tea">
-              <h2>All the Pet Travel Tea</h2>
-              <button
-                style={{
-                  backgroundColor: "#4AA692",
-                  borderWidth: "0px",
-                  borderRadius: "7px",
-                  color: "#000000",
-                  fontSize: "14px",
-                  height: "34px",
-                  width: "80px",
-                  padding: "5px",
-                  marginTop: "0px",
-                  marginBottom: "0px",
-                }}
-              >
-                View All
-              </button>
-            </div>
+           
             <div
               className="seperators"
               style={{ marginTop: "24px", marginBottom: "0px" }}

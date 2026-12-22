@@ -42,7 +42,7 @@ const Gallery = () => {
 
   if (isMobile) {
   
-    return <AllUserCarouselMobile />;
+    return <AllUsersCarousel />;
   }
 
 return (

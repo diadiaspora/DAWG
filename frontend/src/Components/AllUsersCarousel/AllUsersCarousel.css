@@ -23,9 +23,75 @@
   max-width: 100%;
 }
 
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 300px;
+  min-width: 200px;
+  flex-shrink: 0;
+  border: 1px solid #d3d3d3;
+  box-shadow: 1px 2px 20px rgba(129, 129, 129, 0.2);
+  border-radius: 20px;
+  padding: 6px;
+}
+
+.cardimage {
+  height: 260px;
+  width: 100%;
+  border-radius: 20px;
+  object-fit: cover;
+  cursor: pointer;
+  user-select: none;
+}
+
+.cardtext {
+    font-weight: bold;
+  font-size: 18px;
+  color: #000000;
+  margin-left: 8px;
+  margin-top: 0;
+  font-family: Manrope, sans-serif;
+}
+
+.avatar {
+   margin-left: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50px;
+  object-fit: cover;
+  margin-bottom: 0;
+}
+
+@media (max-width: 480px) {
+  .card {
+    width: 100px;
+    min-width: 100px;
+  }
+}
+
 @media (max-width: 480px) {
   .gallery-scroll-container {
     width: 100%;
     max-width: 100%;
+  }
+
+  .card {
+    display: block;
+    width: 200px;
+    min-width: 200px;
+  }
+
+  .cardimage {
+    height: 160px;
+  }
+
+  .cardtext {
+    font-size: 14px
+  }
+
+  .avatar {
+    width: 24px;
+    height: 24px;
   }
 }

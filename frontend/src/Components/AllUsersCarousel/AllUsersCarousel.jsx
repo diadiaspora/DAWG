@@ -53,21 +53,7 @@ export default function AllUsersCarousel() {
         {allImages.length === 0 && <p>No images available.</p>}
 
         {[...allImages, ...allImages].map((img, idx) => (
-          <div
-            key={idx}
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-              width: "300px",
-              minWidth: "200px",
-              flexShrink: 0,
-              border: "1px solid #d3d3d3",
-              boxShadow: "1px 2px 20px rgba(129, 129, 129, 0.2)",
-              borderRadius: "20px",
-              padding: "6px",
-            }}
-          >
+          <div key={idx} className="card">
             <div
               style={{
                 display: "flex",
@@ -89,24 +75,13 @@ export default function AllUsersCarousel() {
                   e.currentTarget.src =
                     "https://www.dawgtravel.app/dawgmoney.png";
                 }}
-                style={{
-                  marginLeft: "0px",
-                  width: "32px",
-                  height: "32px",
-                  borderRadius: "150%",
-                  objectFit: "cover",
-                  marginBottom: "0px",
-                }}
+
+                className="avatar"
+         
               />
               <div
-                style={{
-                  fontWeight: "bold",
-                  fontSize: "18px",
-                  color: "#000000",
-                  marginLeft: "8px",
-                  marginTop: "0px",
-                  fontFamily: "Manrope, sans-serif",
-                }}
+                className="cardtext"
+          
               >
                 {img.username
                   ? img.username.charAt(0).toUpperCase() + img.username.slice(1)
@@ -135,11 +110,8 @@ export default function AllUsersCarousel() {
                 </div>
               </div>
               <div
+                className="cardtext"
                 style={{
-                  fontFamily: "Manrope, sans-serif",
-                  fontWeight: "bold",
-                  fontSize: "18px",
-                  color: "#000000",
                   marginLeft: "4px",
                   marginTop: "0px",
                 }}
@@ -153,15 +125,7 @@ export default function AllUsersCarousel() {
             <img
               src={img.imageUrl}
               alt={`Gallery image ${idx + 1}`}
-              style={{
-                height: "260px",
-                width: "100%",
-                borderRadius: "20px",
-
-                objectFit: "cover",
-                cursor: "pointer",
-                userSelect: "none",
-              }}
+              className="cardimage"
               draggable={false}
             />
           </div>

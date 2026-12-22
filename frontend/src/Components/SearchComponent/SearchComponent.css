@@ -92,7 +92,7 @@
   transform: translateX(-50%);
   box-sizing: border-box;
   padding-bottom: 24px;
-  padding-top: 24px;
+  padding-top: 0px;
   min-height: 200px;
   background-color: #ffffff;
  box-shadow: 1px 2px 20px rgba(129, 129, 129, 0.2);
@@ -125,7 +125,7 @@
     min-width: 0;          /* prevents flex/grid/content min-width blowout */
     margin-left: 0;
     margin-right: 0;
-    margin-top: 26px;
+    margin-top: 24px;
     padding-left: 12px;      /* optional: keeps inner content off the purple edge */
     padding-right: 12px;
     box-sizing: border-box;
