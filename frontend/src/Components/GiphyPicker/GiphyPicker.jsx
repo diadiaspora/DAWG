@@ -28,16 +28,7 @@ useEffect(() => {
   };
 
   return (
-    <div
-      style={{
-        marginTop: "12px",
-        width: "100%",
-        maxWidth: "100%",
-        minWidth: 0,
-        boxSizing: "border-box",
-        overflow: "hidden",
-      }}
-    >
+    <div className="giphy-picker">
       <label className="label">Search GIFs</label>
       <div style={{ display: "flex", gap: "8px", width: "100%", minWidth: 0 }}>
         <input
@@ -57,42 +48,15 @@ useEffect(() => {
         </button>
       </div>
 
-      <div
-        style={{
-          display: "flex",
-          flexDirection: "row",
-          gap: "8px",
-          marginTop: "10px",
-          width: "100%",
-          maxWidth: "100%",
-          boxSizing: "border-box",
-          maxHeight: "160px",
-          overflowX: "auto",
-          overflowY: "hidden",
-          paddingBottom: "8px",
-        }}
-      >
+      <div className="gif-results">
         {gifs.map((gif) => (
           <img
             key={gif.id}
             src={gif.images.fixed_height.url}
             alt="gif"
-            style={{
-              height: "150px",
-              width: "auto",
-              maxWidth: "none",
-              borderRadius: "6px",
-              cursor: "pointer",
-              flexShrink: 0,
-              border:
-                selectedGif === gif.id
-                  ? "4px solid #1E3769"
-                  : "2px solid transparent",
-              boxShadow:
-                selectedGif === gif.id
-                  ? "0 0 8px rgba(30,55,105,0.6)"
-                  : "0 0 4px rgba(0,0,0,0.1)",
-            }}
+            className={`gif-result-image ${
+              selectedGif === gif.id ? "selected" : ""
+            }`}
             onClick={() => handleSelect(gif)}
           />
         ))}

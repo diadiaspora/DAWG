@@ -131,3 +131,9 @@ margin-bottom: 6px;
     max-width: 100%;
   }
 }
+
+.hootform {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+}

@@ -43,3 +43,46 @@ margin-bottom: 6px;
    font-size: 14px;
    font-weight: 700;
 }
+
+.giphy-picker {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  margin-top: 12px;
+}
+
+.gif-results {
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+  margin-top: 10px;
+
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+
+  height: 160px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 8px;
+
+  flex-wrap: nowrap;
+}
+
+.gif-result-image {
+  height: 150px;
+  width: auto;
+  max-width: none;
+  flex: 0 0 auto;
+  border-radius: 6px;
+  cursor: pointer;
+  box-sizing: border-box;
+  border: 2px solid transparent;
+}
+
+.gif-result-image.selected {
+  border: 4px solid #1E3769;
+  box-shadow: 0 0 8px rgba(30,55,105,0.6);
+}
