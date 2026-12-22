@@ -63,12 +63,6 @@
   margin-bottom: 0;
 }
 
-@media (max-width: 480px) {
-  .card {
-    width: 100px;
-    min-width: 100px;
-  }
-}
 
 @media (max-width: 480px) {
   .gallery-scroll-container {
@@ -78,12 +72,12 @@
 
   .card {
     display: block;
-    width: 200px;
-    min-width: 200px;
+    width: 250px;
+    min-width: 250px;
   }
 
   .cardimage {
-    height: 160px;
+    height: 200px;
   }
 
   .cardtext {
@@ -94,4 +88,25 @@
     width: 24px;
     height: 24px;
   }
+}
+
+.gallery-scroll-container {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  gap: 16px;
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x;
+  scrollbar-width: none;
+}
+
+.gallery-scroll-container::-webkit-scrollbar {
+  display: none;
+}
+
+.card {
+  flex: 0 0 auto;
 }
