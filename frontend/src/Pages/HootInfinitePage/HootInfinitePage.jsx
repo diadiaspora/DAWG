@@ -113,7 +113,7 @@ export default function HootInfinatePage({ user, setUser }) {
   }, []);
 
   return (
-    <section style={{ marginTop: "24px" }}>
+    <section className="hootInfinitePage">
       <div className="wide">
         <main className="mainly">
           {hoots.map((hoot, index) => {

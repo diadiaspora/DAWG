@@ -13,12 +13,17 @@ export default function HootVertical({
   lastHootRef,
 }) {
   const [displayedHoots, setDisplayedHoots] = useState(hoots);
+  const handleLoadMore = () => {
+    setVisibleCount((prev) => prev + limit);
+  };
 
   useEffect(() => {
     setDisplayedHoots(hoots);
   }, [hoots]);
 
-  const visibleHoots = limit ? displayedHoots.slice(0, limit) : displayedHoots;
+const [visibleCount, setVisibleCount] = useState(limit || 5);
+
+const visibleHoots = displayedHoots.slice(0, visibleCount);
 
   const handleLike = async (hoot) => {
     const likes = hoot.likes || [];
@@ -145,10 +150,14 @@ export default function HootVertical({
         })}
       </div>
 
-      {showLoadMore && displayedHoots.length > limit && (
-        <Link to="/allposts" className="hootVerticalLoadMore">
+      {showLoadMore && visibleCount < displayedHoots.length && (
+        <button
+          type="button"
+          className="hootVerticalLoadMore"
+          onClick={handleLoadMore}
+        >
           Load More
-        </Link>
+        </button>
       )}
 
       {displayedHoots.length === 0 && (

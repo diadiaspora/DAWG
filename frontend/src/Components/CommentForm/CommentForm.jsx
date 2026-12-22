@@ -36,13 +36,7 @@ const CommentForm = ({ handleAddComment, parentId = null, onCancel }) => {
         </label>
         <div
           className="commdiv"
-          style={{
-            display: "flex",
-            flexDirection: isMobile ? "column" : "row",
-            width: "100%",
-            marginLeft: "0px",
-            gap: isMobile ? "8px" : "0",
-          }}
+     
         >
           <textarea
             className="texta"
@@ -51,23 +45,12 @@ const CommentForm = ({ handleAddComment, parentId = null, onCancel }) => {
             id="text-input"
             value={formData.text}
             onChange={handleChange}
-            style={{
-              flex: 1,
-              borderWidth: "1px",
-              borderColor: "#d3d3d3",
-              backgroundColor: "#F9F9F9",
-              padding: "8px",
-              borderRadius: "50px",
-              width: isMobile ? "calc(100% + 20px)" : "auto",
-            }}
+    
           />
           <button
             type="submit"
-            className={`comment-btn ${isMobile ? "comment-btn-mobile" : ""}`}
-            style={{
-              marginLeft: isMobile ? "0" : "12px",
-              width: isMobile ? "calc(100% + 20px)" : "170px",
-            }}
+            className="comment-btn"
+        
           >
             {parentId ? "Reply" : "Comment"}
           </button>

@@ -1,5 +1,12 @@
 import { useState, useEffect } from "react";
-import { Map, NotebookPen, ShoppingBag, UserRound } from "lucide-react";
+import { Link } from "react-router-dom";
+import {
+  Map,
+  NotebookPen,
+  ShoppingBag,
+  UserRound,
+  SquarePlus,
+} from "lucide-react";
 import "./FooterMobile.css";
 
 const FooterMobile = () => {
@@ -36,33 +43,30 @@ const FooterMobile = () => {
   return (
     <footer className={`footerMobile ${visible ? "visible" : ""}`}>
       <div className="footerMobileContent">
-        <div className="footerMobileItem">
-          <img
-            src="/White Dawg.svg"
-            alt="Home"
-          />
+        <Link to="/" className="footerMobileItem">
+          <img src="/White Dawg.svg" alt="Home" />
           <span>Home</span>
-        </div>
+        </Link>
 
-        <div className="footerMobileItem">
+        <Link to="/plans" className="footerMobileItem">
           <Map size={28} />
           <span>Plan</span>
-        </div>
+        </Link>
 
-        <div className="footerMobileItem">
-          <NotebookPen size={28} />
+        <Link to="/allposts" className="footerMobileItem">
+          <SquarePlus size={28} />
           <span>Post</span>
-        </div>
+        </Link>
 
-        <div className="footerMobileItem">
+        <Link to="/marketplace" className="footerMobileItem">
           <ShoppingBag size={28} />
           <span>Shop</span>
-        </div>
+        </Link>
 
-        <div className="footerMobileItem">
+        <Link to="/profiles/" className="footerMobileItem">
           <UserRound size={28} />
           <span>Profile</span>
-        </div>
+        </Link>
       </div>
     </footer>
   );

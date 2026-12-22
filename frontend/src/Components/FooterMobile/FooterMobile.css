@@ -54,6 +54,7 @@
     align-items: center;
     gap: 5px;
     flex: 1;
+      text-decoration: none;
 
     color: #ffffff;
     font-size: 12px;

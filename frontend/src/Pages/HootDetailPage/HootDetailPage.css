@@ -11,3 +11,20 @@
   padding-left: 24px;
   padding-top: 24px;
 }
+
+.hoot-detail-page {
+  width: 100%;
+  max-width: 1080px;
+  box-sizing: border-box;
+  margin: 0 auto;
+}
+
+@media screen and (max-width: 480px) {
+  .hoot-detail-page {
+    width: 100%;
+    max-width: 100%;
+    padding-left: 16px;
+    padding-right: 16px;
+   
+  }
+}

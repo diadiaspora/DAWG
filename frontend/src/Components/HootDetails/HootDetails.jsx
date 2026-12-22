@@ -5,6 +5,7 @@ import CommentForm from "../CommentForm/CommentForm";
 import CommentTree from "../CommentTree/CommentTree";
 import CommentThread from "../CommentThread/CommentThread";
 import LinkifyText from "../LinkifyText/LinkifyText";
+import "./HootDetails.css";
 
 const HootDetails = ({ hootId, user, setUser }) => {
   const [hoot, setHoot] = useState(null);
@@ -43,18 +44,10 @@ const HootDetails = ({ hootId, user, setUser }) => {
   const nestedComments = hoot?.comments ? CommentTree(hoot.comments) : [];
 
   return (
-    <main
-      style={{
-        display: "flex",
-        width: "1080px",
-        marginTop: "24px",
-        marginBottom: "24px",
-      }}
-    >
-      <div style={{ display: "flex", flexDirection: "column" }}>
-        <section style={{ width: "746px", marginLeft: "0px" }}>
-          <header></header>
-          <div style={{ display: "flex", flexDirection: "column" }}>
+    <main className="main-detail">
+      <div className="detail-wrapper">
+        <section className="detail-section">
+          <div className="detail-card-wrapper">
             <div
               style={{
                 borderStyle: "solid",
@@ -63,11 +56,12 @@ const HootDetails = ({ hootId, user, setUser }) => {
                 borderRadius: "50px",
                 paddingBottom: "24px",
                 backgroundColor: "#ffffff",
-                overflowY: "auto",
-                height: "100%",
+              
                 paddingLeft: "12px",
                 paddingRight: "12px",
                 paddingTop: "24px",
+                width: "100%",
+                boxSizing: "border-box",
               }}
             >
               <div
@@ -147,10 +141,18 @@ const HootDetails = ({ hootId, user, setUser }) => {
                   />
                 </div>
               )}
-              <div style={{ marginLeft: "0px",   border: "1px solid #d3d3d3", padding: "12px",
-  borderRadius: "20px",
-  
-  backgroundColor: "#F9F9F9", marginTop: "24px", marginBottom: "24px"}}>
+              <div
+                style={{
+                  marginLeft: "0px",
+                  border: "1px solid #d3d3d3",
+                  padding: "12px",
+                  borderRadius: "20px",
+
+                  backgroundColor: "#F9F9F9",
+                  marginTop: "24px",
+                  marginBottom: "24px",
+                }}
+              >
                 <h1
                   style={{
                     fontWeight: "bold",
@@ -169,7 +171,7 @@ const HootDetails = ({ hootId, user, setUser }) => {
                     color: "#000000",
 
                     fontFamily: "Manrope, sans-serif",
-                   
+
                     lineHeight: "1.5em",
                   }}
                 >
@@ -181,7 +183,7 @@ const HootDetails = ({ hootId, user, setUser }) => {
                 parentId={null}
               />
 
-              <div style={{marginTop: "24px"}}>
+              <div style={{ marginTop: "24px" }}>
                 {!hoot.comments?.length && (
                   <p
                     style={{
@@ -210,6 +212,7 @@ const HootDetails = ({ hootId, user, setUser }) => {
         <section></section>
       </div>
       <div
+        className="form"
         style={{
           marginLeft: "24px",
           border: "1px solid #d3d3d3",

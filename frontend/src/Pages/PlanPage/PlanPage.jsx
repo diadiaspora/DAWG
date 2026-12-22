@@ -29,6 +29,9 @@ export default function PlanPage({ user, setUser }) {
       <section className="plan">
         <div>
           <div>
+            <div className="seperator-mobile">
+              Create a Plan
+            </div>
             <PlanBasicsForm
               planId={planId}
               setPlanId={setPlanId}
@@ -36,7 +39,7 @@ export default function PlanPage({ user, setUser }) {
               setUser={setUser}
             />
           </div>
-      
+
           {user && (
             <div style={{ marginTop: "24px" }}>
               <UsersPlans user={user} />
@@ -49,7 +52,7 @@ export default function PlanPage({ user, setUser }) {
               margin: "0 auto",
             }}
           >
-            <div className="seperator" style={{marginTop: "24px"}}>
+            <div className="seperator" style={{ marginTop: "24px" }}>
               If you dont know where your going, go with your dawg
             </div>
             <Destinations />

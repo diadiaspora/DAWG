@@ -55,18 +55,8 @@ const HootForm = (props) => {
     <main>
       <form
         onSubmit={handleSubmit}
-        style={{
-          display: "flex",
-          flexDirection: "column",
-          width: "100%",
-          backgroundColor: "#57B6CC",
-          borderRadius: "50px",
-          paddingTop: "24px",
-          paddingLeft: "12px",
-          paddingRight: "12px",
-          height: "100%",
-          paddingBottom: "24px",
-        }}
+        className="hootform"
+   
       >
         <p
           style={{

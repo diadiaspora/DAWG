@@ -16,7 +16,7 @@ const HootDetailsPage = ({ user, setUser, hoots, setHoots }) => {
 
   return (
     <>
-      <div>
+      <div className="hoot-detail-page">
         <HootDetails hootId={hootId} user={user} setUser={setUser} />
         <div className="seperator">
           If you dont know what to say, talk about your dawg
