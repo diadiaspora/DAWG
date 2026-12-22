@@ -1,4 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
 
 * {
   box-sizing: border-box;
@@ -198,40 +197,9 @@
 }
 
 @media (min-width: 300px) and (max-width: 480px) {
-  .hootyblue {
-    max-width: 90vw;
-    width: 100%;
-    height: 70px;
-    margin-right: 0px;
-    margin-left: 27px;
-  }
-
-  .hooty-button {
-    display: none;
-  }
-
-  .htwo {
-    max-width: 90vw;
-    width: 100%;
-    margin-left: 2px;
-    margin-right: 0;
-    color: #ffffff;
-    font-size: 18px;
-  }
-
-  .visible {
-    margin-left: 21px;
-    margin-left: 1rem;
-    margin-bottom: 0px;
-  }
-
-  .hoot-long-header {
-    display: none;
-  }
 
   .hootmargin {
-    margin-left: 0px;
-    margin-top: 58px;
-    margin-bottom: 32px;
+    display: none;
   }
+  
 }

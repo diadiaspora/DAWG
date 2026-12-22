@@ -14,6 +14,7 @@ import MobileCarousel from "../../Components/MobileCarousel/MobileCarousel";
 import Destinations from "../../Components/Destinations/Destinations";
 import Feature from "../../Components/Feature/Feature";
 import Seperator from "../../Components/Seperator/Seperator";
+import HootVertical from "../../Components/HootVertical/HootVertical";
 import CustomMarketplace from "../../Components/CustomMarketplace/CustomMarketplace";
 
 import "slick-carousel/slick/slick.css";
@@ -77,6 +78,9 @@ export default function HomePage({ user, setUser, hoots, setHoots }) {
             <div className="seperator">
               If you dont know what to buy, buy something for your dawg.
             </div>
+            <div className="seperator-mobile">
+              If you dont know what to buy,<br></br> buy something for your dawg
+            </div>
             <CustomMarketplace />
             <div className="signup-links">
               <a href="/signup">Shop All</a>
@@ -85,15 +89,15 @@ export default function HomePage({ user, setUser, hoots, setHoots }) {
             <div className="seperator">
               If you dont know what to say, talk about your dawg
             </div>
+            <div className="seperator-mobile">
+              If you dont know what to say,<br></br> say something about your dawg
+            </div>
             <HootFeature
               hoots={hoots}
               user={user}
               setHoots={setHoots}
               handleAddHoot={handleAddHoot}
             />
-
-        
-    
 
             <HootLongList
               user={user}
@@ -103,14 +107,15 @@ export default function HomePage({ user, setUser, hoots, setHoots }) {
               handleAddHoot={handleAddHoot}
             />
 
-          
+            <HootVertical hoots={hoots} user={user} limit={10} />
+
             <div
               className="seperators"
               style={{ marginTop: "24px", marginBottom: "0px" }}
             >
               If you dont know what to do, do it for your dawg
             </div>
-            
+
             <BlogsComponent />
           </main>
         </div>
