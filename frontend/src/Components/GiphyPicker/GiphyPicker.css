@@ -97,9 +97,9 @@ margin-bottom: 6px;
   min-width: 0;
   box-sizing: border-box;
 
-  max-height: 320px;
-  overflow-y: auto;
-  overflow-x: hidden;
+  height: auto;
+max-height: none;
+overflow: visible;
   padding: 4px;
 }
 
