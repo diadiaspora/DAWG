@@ -48,20 +48,21 @@ export default function NavBarMobile({ user, setUser, profile }) {
             width: "33%",
           }}
         >
-          <GiHamburgerMenu style={{ fontSize: "28px", color: "#1E3769" }} />
+          <img src="/DawgLogo.png" style={{width: "100px"}} />
+          {/* <GiHamburgerMenu style={{ fontSize: "28px", color: "#1E3769" }} /> */}
         </div>
         <div style={{ width: "20%" }}>
-          <NavLink to="/">
+          {/* <NavLink to="/">
             <img
               src="/dawg.png"
               className="doglo"
               alt="dawg logo letters"
               style={{ width: "80px" }}
             />
-          </NavLink>
+          </NavLink> */}
         </div>
         <div className="nav-icons" style={{ width: "33%" }}>
-          <NavLink
+          {/* <NavLink
             to="/marketplace"
             onClick={() => setMenuOpen(false)}
             style={{ width: "33%" }}
@@ -75,7 +76,7 @@ export default function NavBarMobile({ user, setUser, profile }) {
                 marginLeft: "10px",
               }}
             />
-          </NavLink>
+          </NavLink> */}
           <NavLink
             to="/cart"
             onClick={() => setMenuOpen(false)}
@@ -91,7 +92,7 @@ export default function NavBarMobile({ user, setUser, profile }) {
             />
           </NavLink>
 
-          <NavLink
+          {/* <NavLink
             to="/login"
             onClick={() => setMenuOpen(false)}
             style={{ width: "33%" }}
@@ -104,7 +105,7 @@ export default function NavBarMobile({ user, setUser, profile }) {
                 margin: "0px",
               }}
             />
-          </NavLink>
+          </NavLink> */}
         </div>
         <div className="nav-scoop"></div>
       </nav>

@@ -10,6 +10,8 @@
   height: 70px;
 
   border-bottom-left-radius: 50px;
+  padding-right: 0px;
+  padding-left: 0px;
 }
 
 .NavBarMobile {
@@ -90,4 +92,28 @@
   border-radius: 100%;
   box-shadow: 10px 10px 5px 100px #57B6CC;
   z-index: -1;
+}
+
+.mobileCart {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #1E3769;
+  font-size: 28px;
+  text-decoration: none;
+}
+
+.NavBarMobile {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 0 0px;
+  box-sizing: border-box;
+}
+
+.nav-icons {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
 }

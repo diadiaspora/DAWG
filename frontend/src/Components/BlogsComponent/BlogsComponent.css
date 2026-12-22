@@ -101,54 +101,27 @@
 }
 
 @media (min-width: 300px) and (max-width: 480px) {
-  .blog-header {
-    display: none;
-  }
 
-  .tea {
-    margin-top: 0px;
-    margin-right: 0px;
-  }
 
-  .buttdiss {
-    display: none;
-  }
-
-  .bluelabel {
-    background-color: #1e3769;
-    max-width: 85vw;
-    width: 100%;
-    margin-left: 16px;
-    display: flex;
-    border-radius: 7px;
-    height: 70px;
-    align-items: baseline;
-    margin-bottom: 24px;
-    padding: 12px;
-  }
-
-  .bluelabel:hover {
-    background-color: #4aa692;
-    color: #1e3769;
-  }
-
-  .bloggy {
-    max-width: 90vw;
-    width: 100%;
-  }
   .blogs-component-container {
-    max-width: 91vw;
-    margin-top: 0px auto;
-    padding-left: 2rem;
-    width: 100vw;
-    display: flex;
+  
+    display: none;
 
-    justify-content: center;
-    align-items: center;
-    margin-bottom: 18px;
+    
   }
   .blog-scroll-container {
-    margin-top: -26px;
-    margin-bottom: 0px;
+display: none;
   }
+
+  .blog-scroll-container::-webkit-scrollbar {
+  display: none;
+}
+
+.blog-scroll-container::-webkit-scrollbar-track {
+  display: none;
+}
+
+.blog-scroll-container::-webkit-scrollbar-thumb {
+  display: none;
+}
 }

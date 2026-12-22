@@ -48,6 +48,7 @@ import TermsPage from "../TermsPage/TermsPage";
 import PrivacyPage from "../PrivacyPage/PrivacyPage";
 import AffiliateDisclosurePage from "../AffiliateDisclosurePage/AffiliateDisclosurePage";
 import AboutPage from "../AboutPage/AboutPage";
+import FooterMobile from "../../Components/FooterMobile/FooterMobile";
 import "./App.css";
 
 export default function App() {
@@ -371,6 +372,7 @@ export default function App() {
             </section>
           </CartProvider>
           <Footer />
+          <FooterMobile />
         </main>
       </StoreCartProvider>
     </>

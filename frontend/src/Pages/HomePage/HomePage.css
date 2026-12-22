@@ -343,6 +343,10 @@ img {
 display: none;
   }
 
+    .seperators {
+display: none;
+  }
+
   .seperator-mobile {
     display: block;
   height: 60px;
