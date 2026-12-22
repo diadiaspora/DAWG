@@ -29,14 +29,30 @@ export default function AllUsersCarousel() {
     fetchAllImages();
   }, []);
 
+  const isInteracting = useRef(false);
+
   useEffect(() => {
     const scrollContainer = scrollRef.current;
-    if (!scrollContainer) return;
+    if (!scrollContainer || allImages.length === 0) return;
 
     const scrollSpeed = 1;
     const scrollInterval = 30;
 
+    const handlePointerDown = () => {
+      isInteracting.current = true;
+    };
+
+    const handlePointerUp = () => {
+      isInteracting.current = false;
+    };
+
+    scrollContainer.addEventListener("pointerdown", handlePointerDown);
+    window.addEventListener("pointerup", handlePointerUp);
+    window.addEventListener("pointercancel", handlePointerUp);
+
     const intervalId = setInterval(() => {
+      if (isInteracting.current) return;
+
       if (scrollContainer.scrollLeft >= scrollContainer.scrollWidth / 2) {
         scrollContainer.scrollLeft = 0;
       } else {
@@ -44,7 +60,14 @@ export default function AllUsersCarousel() {
       }
     }, scrollInterval);
 
-    return () => clearInterval(intervalId);
+    return () => {
+      clearInterval(intervalId);
+
+      scrollContainer.removeEventListener("pointerdown", handlePointerDown);
+
+      window.removeEventListener("pointerup", handlePointerUp);
+      window.removeEventListener("pointercancel", handlePointerUp);
+    };
   }, [allImages]);
 
   return (
