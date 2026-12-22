@@ -21,6 +21,12 @@
 @media (max-width: 480px) {
   .gal {
     display: block;
+       padding-left: 16px;
+    margin-left: 0px;
+  }
+  .AllUsersCarousel {
+    padding-left: 0px;
+    margin-left: 0px;
   }
 }
 

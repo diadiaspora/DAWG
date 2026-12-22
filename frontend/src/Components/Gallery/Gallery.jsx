@@ -40,11 +40,6 @@ const Gallery = () => {
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
-  if (isMobile) {
-  
-    return <AllUsersCarousel />;
-  }
-
 return (
   <section className="gal">
     <div className="AllUsersCarousel">
