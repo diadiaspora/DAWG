@@ -102,3 +102,19 @@
   background-color: #FFC436;
   color: #15284e;
 }
+
+@media screen and (max-width: 480px) {
+  .custom-add-cart {
+    background-color: #FFC436;
+     color: #15284e;
+  }
+
+  .custom-product-price {
+     font-size: 16px;
+  }
+
+  .custom-product-info h3 {
+    font-size: 18px;
+   
+  }
+}

@@ -129,7 +129,7 @@ const visibleHoots = displayedHoots.slice(0, visibleCount);
                     onClick={() => handleLike(hoot)}
                     aria-label={isLiked ? "Unlike hoot" : "Like hoot"}
                   >
-                    {isLiked ? <FaHeart /> : <FaRegHeart />}
+                    {isLiked ? <FaHeart style={{color: "red"}} /> : <FaRegHeart style={{color: "#000000"}} />}
                   </button>
 
                   <span>{likes.length + guestLikes.length}</span>

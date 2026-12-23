@@ -43,7 +43,7 @@ export default function NavBarMobile({ user, setUser, profile }) {
           onClick={() => setMenuOpen((prev) => !prev)}
           style={{
             marginLeft: "16px",
-            marginTop: "16px",
+            marginTop: "0px",
             cursor: "pointer",
             width: "33%",
           }}
