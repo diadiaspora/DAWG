@@ -165,7 +165,7 @@
   position: absolute;
   left: 0;
   opacity: 0;
-  color: #4aa692;
+  color: #1e3769;
 }
 
 .hootVerticalComment:hover .commentDefault {
@@ -237,10 +237,10 @@
   margin: 36px auto;
   text-align: center;
   align-content: center;
-  height: 35px;
+  height: auto;
   border-top-left-radius: 50px;
   border-top-right-radius: 50px;
-  font-size: 18px;
+  font-size: 24px;
   font-weight: 700;
   justify-content: center;
    color: #1e3769;
