@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { FaRegComment, FaComment } from "react-icons/fa";
 import { FaHeart, FaRegHeart } from "react-icons/fa6";
+import { FiDownload } from "react-icons/fi";
+
 import * as hootService from "../../services/hootService";
 import "./HootVertical.css";
 
@@ -129,7 +131,11 @@ const visibleHoots = displayedHoots.slice(0, visibleCount);
                     onClick={() => handleLike(hoot)}
                     aria-label={isLiked ? "Unlike hoot" : "Like hoot"}
                   >
-                    {isLiked ? <FaHeart style={{color: "red"}} /> : <FaRegHeart style={{color: "#000000"}} />}
+                    {isLiked ? (
+                      <FaHeart style={{ color: "red" }} />
+                    ) : (
+                      <FaRegHeart style={{ color: "#000000" }} />
+                    )}
                   </button>
 
                   <span>{likes.length + guestLikes.length}</span>
@@ -149,18 +155,20 @@ const visibleHoots = displayedHoots.slice(0, visibleCount);
           );
         })}
       </div>
-<div style={{marginRight: "16px",  marginLeft: "16px"}}>
-      {showLoadMore && visibleCount < displayedHoots.length && (
-        <button
-          type="button"
-          className="hootVerticalLoadMore"
-          onClick={handleLoadMore}
-        >
-          Load More
-        </button>
+      <div style={{ marginRight: "16px", marginLeft: "16px" }}>
+        {showLoadMore && visibleCount < displayedHoots.length && (
+          <button
+            type="button"
+            className="hootVerticalLoadMore"
+            onClick={handleLoadMore}
+          >
+            Load More
+          </button>
         )}
-        </div>
-<div className="app"> Dowload the App</div>
+      </div>
+      <div className="app"> <FiDownload style={{marginRight: "12px"}} />
+      Download the App
+      </div>
       {displayedHoots.length === 0 && (
         <p className="hootVerticalEmpty">No hoots to display.</p>
       )}

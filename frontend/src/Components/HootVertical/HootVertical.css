@@ -232,10 +232,16 @@
 }
 
 .app {
-  background-color: #57b6cc ;
-  margin: 0 auto;
+  display: flex;
+  background-color: transparent;
+  margin: 36px auto;
   text-align: center;
-  height: 75px;
+  align-content: center;
+  height: 35px;
   border-top-left-radius: 50px;
   border-top-right-radius: 50px;
+  font-style: 18px;
+  font-weight: 700;
+  justify-content: center;
+   color: #1e3769;
 }
