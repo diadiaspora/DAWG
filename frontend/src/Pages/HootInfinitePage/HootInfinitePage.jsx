@@ -5,12 +5,29 @@ import SearchComponent from "../../Components/SearchComponent/SearchComponent.js
 import HootCard from "../../Components/HootCard/HootCard";
 import Spinner from "../../Components/Spinner/Spinner";
 import HootForm from "../../Components/HootForm/HootForm";
-import HootFormMobile from "../../Components/HootFormMobile/HootFormMobile";
 import "./HootInfinatePage.css";
 
 export default function HootInfinatePage({ user, setUser }) {
   const [hoots, setHoots] = useState([]);
   const [page, setPage] = useState(1);
+  const [categories, setCategories] = useState([]);
+  const [selectedCategory, setSelectedCategory] = useState("");
+
+  
+  useEffect(() => {
+    const fetchCategories = async () => {
+      try {
+        const response = await fetch("/api/categories");
+        const data = await response.json();
+        setCategories(data);
+      } catch (err) {
+        console.error("Failed to fetch categories:", err);
+      }
+    };
+
+    fetchCategories();
+  }, []);
+
   const [hasMore, setHasMore] = useState(true);
   const [loading, setLoading] = useState(false);
   const [showForm, setShowForm] = useState(false);
@@ -29,9 +46,10 @@ export default function HootInfinatePage({ user, setUser }) {
 
       observer.current = new IntersectionObserver(
         (entries) => {
-          if (entries[0].isIntersecting && hasMore && !loading) {
-            setPage((prev) => prev + 1);
-          }
+         if (entries[0].isIntersecting && hasMore && !loading) {
+           setPage((prev) => prev + 1);
+           observer.current?.disconnect();
+         }
         },
         {
           rootMargin: "200px",
@@ -50,16 +68,24 @@ export default function HootInfinatePage({ user, setUser }) {
       setLoading(true);
 
       try {
-        const { data, hasMore: more } = await hootService.getPaginated(page);
+        const { data, hasMore: more } = await hootService.getPaginated(
+          page,
+          10,
+          selectedCategory,
+        );
 
         if (!cancelled) {
-          setHoots((prev) => {
-            const existingIds = new Set(prev.map((hoot) => hoot._id));
-
-            const newHoots = data.filter((hoot) => !existingIds.has(hoot._id));
-
-            return [...prev, ...newHoots];
-          });
+          if (page === 1) {
+            setHoots(data);
+          } else {
+            setHoots((prev) => {
+              const existingIds = new Set(prev.map((hoot) => hoot._id));
+              const newHoots = data.filter(
+                (hoot) => !existingIds.has(hoot._id),
+              );
+              return [...prev, ...newHoots];
+            });
+          }
 
           setHasMore(more);
         }
@@ -79,7 +105,7 @@ export default function HootInfinatePage({ user, setUser }) {
     return () => {
       cancelled = true;
     };
-  }, [page]);
+  }, [page, selectedCategory]);
 
   useEffect(() => {
     return () => {
@@ -112,10 +138,33 @@ export default function HootInfinatePage({ user, setUser }) {
     };
   }, []);
 
+const handleCategoryChange = (e) => {
+  if (observer.current) {
+    observer.current.disconnect();
+  }
+
+  setHoots([]);
+  setPage(1);
+  setHasMore(true);
+ 
+  setSelectedCategory(e.target.value);
+};
+
   return (
     <section className="hootInfinitePage">
       <div className="wide">
         <main className="mainly">
+          <div className="category-search">
+            <select value={selectedCategory} onChange={handleCategoryChange}>
+              <option value="">All Categories</option>
+
+              {categories.map((category) => (
+                <option key={category._id} value={category.name}>
+                  {category.name}
+                </option>
+              ))}
+            </select>
+          </div>
           {hoots.map((hoot, index) => {
             const isLast = index === hoots.length - 1;
 

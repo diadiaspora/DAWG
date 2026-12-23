@@ -301,15 +301,19 @@ async function unlikeComment(req, res) {
 async function getPaginatedHoots(req, res) {
   const page = parseInt(req.query.page) || 1;
   const limit = parseInt(req.query.limit) || 10;
+  const category = req.query.category;
 
   try {
-    const hoots = await Hoot.find({})
+    // Build the database filter
+    const filter = category ? { category: category } : {};
+
+    const hoots = await Hoot.find(filter)
       .sort({ createdAt: -1 })
       .skip((page - 1) * limit)
       .limit(limit)
       .populate("author", "username avatar");
 
-    const total = await Hoot.countDocuments();
+    const total = await Hoot.countDocuments(filter);
     const hasMore = page * limit < total;
 
     res.json({ data: hoots, hasMore });

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, forwardRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { FaRegComment } from "react-icons/fa";
 import { IoMdHeartEmpty } from "react-icons/io";
@@ -9,7 +9,7 @@ import CommentForm from "../CommentForm/CommentForm";
 import CommentThread from "../CommentThread/CommentThread";
 import CommentTree from "../CommentTree/CommentTree";
 
-export default function HootCard({ hoot, user, setUser }) {
+const HootCard = forwardRef(function HootCard({ hoot, user, setUser }, ref) {
   const navigate = useNavigate();
   const [localHoot, setLocalHoot] = useState(hoot);
 
@@ -71,6 +71,7 @@ export default function HootCard({ hoot, user, setUser }) {
 
   return (
     <div
+      ref={ref}
       className="hoot-card"
       onClick={() => navigate(`/hoots/${localHoot._id}`)}
     >
@@ -245,7 +246,7 @@ export default function HootCard({ hoot, user, setUser }) {
           </span>
         </div>
       </div>
-      <div style={{marginBottom: "12px"}}>
+      <div style={{ marginBottom: "12px" }}>
         <CommentForm handleAddComment={handleAddComment} parentId={null} />
       </div>
       <div>
@@ -277,4 +278,6 @@ export default function HootCard({ hoot, user, setUser }) {
       </div>
     </div>
   );
-}
+});
+
+export default HootCard;

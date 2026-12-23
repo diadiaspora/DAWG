@@ -51,10 +51,16 @@ export async function likeComment(hootId, commentId) {
 export async function unlikeComment(hootId, commentId) {
   return sendRequest(
     `/api/hoots/${hootId}/comments/${commentId}/unlike`,
-    "PUT"
+    "PUT",
   );
 }
 
-export async function getPaginated(page = 1, limit = 10) {
-  return sendRequest(`${BASE_URL}/paginated?page=${page}&limit=${limit}`);
+export async function getPaginated(page = 1, limit = 10, category = "") {
+  const query = new URLSearchParams({ page, limit });
+
+  if (category) {
+    query.append("category", category);
+  }
+
+  return sendRequest(`${BASE_URL}/paginated?${query.toString()}`);
 }
