@@ -3,6 +3,7 @@ import * as planService from "../../services/planService";
 import "./PlanBasicForm.css";
 import { useNavigate } from "react-router-dom";
 import CalendarFull from "../CalendarFull/CalendarFull.jsx";
+import Select from "react-select";
 import LoginComponent from "../LoginComponent/LoginComponent.jsx";
 
 
@@ -407,23 +408,8 @@ export default function PlanBasicsForm({ user, setUser }) {
   }
 
   return (
-    <div
-      className="plan-containter"
-      style={{
-        marginTop: "24px",
-        display: "flex",
-        justifyContent: "center",
-      }}
-    >
-      <div
-        style={{
-          backgroundColor: "#ffffff",
-          width: "100%",
-          borderRadius: "50px",
-          padding: "24px",
-          border: "1px solid #d3d3d3",
-        }}
-      >
+    <div className="plan-container">
+      <div className="planBasic">
         <div>
           <div className="seperator">Create a Plan</div>
         </div>
@@ -530,19 +516,33 @@ export default function PlanBasicsForm({ user, setUser }) {
 
             <div className="plan-destination-field">
               <label>Country</label>
-              <select
+
+              <Select
+                classNamePrefix="country-select"
                 name="country"
-                value={formData.country}
-                onChange={handleChange}
-                required
-              >
-                <option value="">Select Country</option>
-                {countries.map(([code, name]) => (
-                  <option key={code} value={code}>
-                    {getFlag(code)} {name}
-                  </option>
-                ))}
-              </select>
+               
+                options={countries.map(([code, name]) => ({
+                  value: code,
+                  label: `${getFlag(code)} ${name}`,
+                }))}
+                value={
+                  countries
+                    .map(([code, name]) => ({
+                      value: code,
+                      label: `${getFlag(code)} ${name}`,
+                    }))
+                    .find((option) => option.value === formData.country) || null
+                }
+                onChange={(selectedOption) =>
+                  setFormData((prev) => ({
+                    ...prev,
+                    country: selectedOption ? selectedOption.value : "",
+                  }))
+                }
+                placeholder="Search country..."
+                isSearchable
+                isClearable
+              />
             </div>
           </div>
 
@@ -700,7 +700,13 @@ export default function PlanBasicsForm({ user, setUser }) {
             <>
               <div className="weather-current">
                 <div>
-                  <h4 style={{fontSize:"18px", fontWeight: "700", marginTop: "8px"}}>
+                  <h4
+                    style={{
+                      fontSize: "18px",
+                      fontWeight: "700",
+                      marginTop: "8px",
+                    }}
+                  >
                     {destinationWeather.location.city},{" "}
                     {destinationWeather.location.country}
                   </h4>
@@ -719,7 +725,7 @@ export default function PlanBasicsForm({ user, setUser }) {
               </div>
 
               <div className="weather-details">
-                <p style={{color: "#000000"}}>
+                <p style={{ color: "#000000" }}>
                   Feels like:{" "}
                   <strong>
                     {Math.round(destinationWeather.current.feelsLike)}°
@@ -776,10 +782,9 @@ export default function PlanBasicsForm({ user, setUser }) {
               <p
                 style={{
                   fontWeight: "500",
-                fontSize: "14px",
-                textAlign: "center",
-                  marginTop: "6px"
-                  
+                  fontSize: "14px",
+                  textAlign: "center",
+                  marginTop: "6px",
                 }}
               >
                 Enter a destination to see its weather.

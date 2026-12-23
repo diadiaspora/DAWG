@@ -1,6 +1,18 @@
 
 .plan-container {
- background-color: #ffffff;
+ background-color: transparent;
+         margin-top: 24px;
+        display: flex;
+        justify-content: center;
+}
+
+.planBasic {
+       width: 100%;
+          border-radius: 50px;
+          padding: 24px;
+          border: 1px solid #d3d3d3;
+            margin-top: 0px;
+         
 }
 
 .destination-photo-section {
@@ -308,7 +320,151 @@ margin-top: 24px;
 }
 
 @media screen and (max-width: 480px) {
+  .calendar-wrapper {
+  display: none;
+}
+
   .destination-weather-card {
     display: none;
   }
+
+  .plan-container {
+    box-sizing: border-box;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: flex-start;
+  }
+
+.planBasic {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  flex: 1 1 100%;
+  margin: -8px 0;
+  padding: 16px;
 }
+
+.plan-date-field select:first-of-type {
+  min-width: 0px;
+}
+
+.plan-date-input {
+  font-size: 16px;
+}
+
+.plan-destination-field {
+   font-size: 16px;
+}
+
+.destiny {
+  font-size: 16px;
+}
+
+.country {
+   font-size: 16px !important;
+}
+
+.create-plan {
+   font-size: 16px !important;
+}
+}
+
+.country-select__control {
+  
+  height: 54px;
+  min-height: 44px;
+  border: 1px solid #d3d3d3 !important;
+  border-radius: 50px !important;
+  background-color: #f9f9f9 !important;
+  box-shadow: none !important;
+  font-family: "Manrope", sans-serif;
+  font-size: 16px;
+}
+
+.country-select__control--is-focused {
+  border-color: #57b6cc !important;
+  box-shadow: none !important;
+}
+
+.country-select__placeholder,
+.country-select__single-value {
+  font-family: "Manrope", sans-serif;
+  font-size: 16px;
+  padding: 0px;
+}
+
+.country-select__menu {
+  border-radius: 12px;
+  overflow: hidden;
+  font-family: "Manrope", sans-serif;
+}
+
+.country-select__option {
+  font-size: 14px;
+  cursor: pointer;
+  padding: 0px;
+}
+
+.country-select__option--is-focused {
+  background-color: #eaf7fa;
+}
+
+.country-select__option--is-selected {
+  background-color: #1e3769;
+}
+
+/* Remove the vertical line beside the dropdown arrow */
+.country-select__indicator-separator {
+  display: none;
+}
+
+/* Align the dropdown arrow */
+.country-select__indicators {
+  padding-right: 8px;
+}
+
+.country-select__dropdown-indicator {
+  padding: 8px 12px;
+}
+
+/* Keep the text aligned with the other inputs */
+.country-select__value-container {
+  padding-left: 14px;
+}
+
+.country-select__control {
+  min-height: 54px;
+}
+
+.country-select__value-container {
+  display: flex;
+  align-items: center;
+  padding-left: 14px;
+}
+
+.country-select__input-container {
+  margin: 0;
+  padding: 0;
+}
+
+.country-select__single-value,
+.country-select__placeholder {
+  margin: 0;
+  transform: translateY(-50%);
+}
+
+.country-select__indicators {
+  height: 52px;
+  display: flex;
+  align-items: center;
+}
+
+.country-select__dropdown-indicator {
+  display: flex;
+  align-items: center;
+  padding: 8px 12px;
+}
+

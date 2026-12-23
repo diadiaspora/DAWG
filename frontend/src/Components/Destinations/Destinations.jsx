@@ -36,7 +36,12 @@ export default function Destinations() {
         minHeight: "300px",
         border: "1px solid #D3D3D3",
         boxShadow: "1px 2px 20px rgba(129, 129, 129, 0.2)",
-        marginTop: "24px",
+        marginTop: window.matchMedia("(max-width: 480px)").matches
+          ? "16px"
+          : "24px",
+        marginBottom: window.matchMedia("(max-width: 480px)").matches
+          ? "100px"
+          : "0px",
       }}
     />
   );

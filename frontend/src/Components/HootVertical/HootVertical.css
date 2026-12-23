@@ -234,14 +234,15 @@
 .app {
   display: flex;
   background-color: transparent;
-  margin: 36px auto;
+  margin: 32px auto;
   text-align: center;
   align-content: center;
   height: auto;
   border-top-left-radius: 50px;
   border-top-right-radius: 50px;
-  font-size: 24px;
+  font-size: 20px;
   font-weight: 700;
   justify-content: center;
    color: #1e3769;
+   margin-bottom: 32px;
 }

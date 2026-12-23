@@ -29,7 +29,7 @@ export default function PlanPage({ user, setUser }) {
       <section className="plan">
         <div>
           <div>
-            <div className="seperator-mobile">
+            <div className="seperator-mobile" style={{fontSize: "20px", paddingTop: "24px", marginBotton: "0px", marginLeft: "0px", marginRight: "0px"}}>
               Create a Plan
             </div>
             <PlanBasicsForm
@@ -54,6 +54,9 @@ export default function PlanPage({ user, setUser }) {
           >
             <div className="seperator" style={{ marginTop: "24px" }}>
               If you dont know where your going, go with your dawg
+            </div>
+             <div className="seperator-mobile" style={{marginTop: "25px", marginBottom: "0px", marginLeft: "0px", marginRight: "0px"}}>
+              If you dont know where your going<br></br> go with your dog
             </div>
             <Destinations />
           </div>
