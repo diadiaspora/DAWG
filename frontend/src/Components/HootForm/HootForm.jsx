@@ -1,10 +1,33 @@
 import "./HootForm.css";
 import GiphyPicker from "../GiphyPicker/GiphyPicker";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 const HootForm = (props) => {
   const navigate = useNavigate();
+  const [categories, setCategories] = useState([]);
+  const [newCategory, setNewCategory] = useState("");
+  const [categoryFocused, setCategoryFocused] = useState(false);
+  const [categoryLoading, setCategoryLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchCategories = async () => {
+      try {
+        const response = await fetch("/api/categories");
+        if (!response.ok) throw new Error("Failed to fetch categories");
+
+        const data = await response.json();
+        setCategories(data);
+      } catch (err) {
+        console.error("Error loading categories:", err);
+      } finally {
+        setCategoryLoading(false);
+      }
+    };
+
+    fetchCategories();
+  }, []);
+
   const [formData, setFormData] = useState({
     title: "",
     text: "",
@@ -12,6 +35,51 @@ const HootForm = (props) => {
     gifUrl: "",
   });
 
+  const handleAddCategory = async () => {
+    const name = newCategory.trim();
+
+    if (!name) return;
+
+    try {
+      const response = await fetch("/api/categories", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ name }),
+      });
+
+      if (!response.ok) {
+        throw new Error("Failed to create category");
+      }
+
+      const savedCategory = await response.json();
+
+      setCategories((prev) => {
+        const alreadyExists = prev.some(
+          (category) =>
+            category.normalizedName === savedCategory.normalizedName,
+        );
+
+        if (alreadyExists) return prev;
+
+        return [...prev, savedCategory].sort((a, b) =>
+          a.name.localeCompare(b.name),
+        );
+      });
+
+      setFormData((prev) => ({
+        ...prev,
+        category: savedCategory.name,
+      }));
+
+      setNewCategory("");
+      setCategoryFocused(false);
+    } catch (err) {
+      console.error("Error adding category:", err);
+    }
+  };
+  
   const [gifResetKey, setGifResetKey] = useState(0);
   
   const [successMessage, setSuccessMessage] = useState("");
@@ -53,11 +121,7 @@ const HootForm = (props) => {
 
   return (
     <main>
-      <form
-        onSubmit={handleSubmit}
-        className="hootform"
-   
-      >
+      <form onSubmit={handleSubmit} className="hootform">
         <p
           style={{
             marginBottom: "0px",
@@ -110,43 +174,66 @@ const HootForm = (props) => {
         <label htmlFor="category-input" className="label">
           Category
         </label>
-        <select
-          required
-          name="category"
-          id="category-input"
-          value={formData.category}
-          onChange={handleChange}
-          className="custom-dropdown"
-        >
-          <option value="General">General</option>
-          <option value="Airlines">Airlines</option>
-          <option value="Argentina">Argentina</option>
-          <option value="Australia">Australia</option>
-          <option value="Bali">Bali</option>
-          <option value="Berlin">Berlin</option>
-          <option value="Brazil">Brazil</option>
-          <option value="Canada">Canada</option>
-          <option value="Chile">Chile</option>
-          <option value="Colombia">Colombia</option>
-          <option value="Costa Rica">Costa Rica</option>
-          <option value="Egypt">Egypt</option>
-          <option value="France">France</option>
-          <option value="Greece">Greece</option>
-          <option value="Guatemala">Guatemala</option>
-          <option value="India">India</option>
-          <option value="Italy">Italy</option>
-          <option value="Mexico">Mexico</option>
-          <option value="New Zealand">New Zealand</option>
-          <option value="Peru">Peru</option>
-          <option value="Philippines">Philippines</option>
-          <option value="South Africa">South Africa</option>
-          <option value="Spain">Spain</option>
-          <option value="Thailand">Thailand</option>
-          <option value="United Kingdom">United Kingdom</option>
-          <option value="USA">USA</option>
-          <option value="LGBTQ">LGBTQ</option>
-          <option value="BIPOC">BIPOC</option>
-        </select>
+
+        <div className="category-input-wrapper">
+          <input
+            type="text"
+            id="category-input"
+            className="custom-dropdown"
+            placeholder={
+              categoryLoading
+                ? "Loading categories..."
+                : "Search or create a category"
+            }
+            value={categoryFocused ? newCategory : formData.category}
+            onChange={(e) => setNewCategory(e.target.value)}
+            onFocus={() => {
+              setCategoryFocused(true);
+              setNewCategory("");
+            }}
+            onBlur={() => {
+              setCategoryFocused(false);
+            }}
+            required
+          />
+
+          {newCategory.trim() &&
+            !categories.some(
+              (category) =>
+                category.name.toLowerCase() ===
+                newCategory.trim().toLowerCase(),
+            ) && (
+              <button
+                type="button"
+                onClick={handleAddCategory}
+                className="add-category-button"
+              >
+                + Create "{newCategory.trim()}"
+              </button>
+            )}
+
+          <div className="category-options">
+            {categories
+              .filter((category) =>
+                category.name.toLowerCase().includes(newCategory.toLowerCase()),
+              )
+              .map((category) => (
+                <button
+                  type="button"
+                  key={category._id}
+                  onClick={() => {
+                    setFormData((prev) => ({
+                      ...prev,
+                      category: category.name,
+                    }));
+                    setNewCategory("");
+                  }}
+                >
+                  {category.name}
+                </button>
+              ))}
+          </div>
+        </div>
 
         <GiphyPicker
           resetKey={gifResetKey}

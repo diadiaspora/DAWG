@@ -5,7 +5,7 @@
   border-radius: 50px !important;
   outline: none;
   transition: border-color 0.2s ease-in-out;
-    font-family: "Manrope", sans-serif;
+  font-family: "Manrope", sans-serif;
   background-color: #f9f9f9;
 
 }
@@ -39,7 +39,7 @@ margin-bottom: 6px;
 }
 
 .custom-input-text {
-    border: 1px solid #d3d3d3;
+  border: 1px solid #d3d3d3;
   padding: 6px;
   height: 210px;
   border-radius: 25px !important;
@@ -84,7 +84,7 @@ margin-bottom: 6px;
 }
 
 .hootform {
-    display: flex;
+  display: flex;
   flex-direction: column;
   width: 100%;
   background-color: #57b6cc;
@@ -135,7 +135,7 @@ margin-bottom: 6px;
 .hootform {
   min-width: 0;
   max-width: 100%;
-  overflow: hidden;
+ overflow: visible;
 }
 
 @media screen and (max-width: 480px) {
@@ -151,4 +151,61 @@ margin-bottom: 6px;
     max-width: 100%;
     min-width: 0;
   }
+}
+
+/* Category dropdown */
+.category-input-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.category-input-wrapper .custom-dropdown {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.category-options {
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 0;
+  right: 0;
+  max-height: 220px;
+  overflow-y: auto;
+  background: #ffffff;
+  border: 1px solid #d3d3d3;
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  z-index: 1000;
+  display: none;
+}
+
+.category-input-wrapper:focus-within .category-options {
+  display: block;
+}
+
+.category-options button,
+.add-category-button {
+  width: 100%;
+  padding: 11px 14px;
+  border: none;
+  background: #ffffff;
+  color: #1E3769;
+  text-align: left;
+  font-family: "Manrope", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.category-options button:hover,
+.add-category-button:hover {
+  background: #eaf8fb;
+  color: #197F97;
+}
+
+.add-category-button {
+  margin-top: 6px;
+  border: 1px solid #57B6CC;
+  border-radius: 12px;
+  color: #197F97;
 }

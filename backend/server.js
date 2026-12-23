@@ -16,7 +16,6 @@ app.use(express.static(path.join(__dirname, "../frontend/dist")));
 app.use(express.json());
 
 app.use(require("./middleware/checkToken"));
-
 // API Routes
 app.use("/api/auth", require("./routes/auth"));
 app.use("/api/posts", require("./routes/posts"));
@@ -26,6 +25,8 @@ app.use("/api/profiles", require("./routes/profiles"));
 app.use("/api/blogs", require("./routes/blogs"));
 
 app.use("/api/hoots", require("./routes/hoots"));
+app.use("/api/categories", require("./routes/categories"));
+
 app.use("/api/pets", require("./routes/pets"));
 app.use("/api/gallerys", require("./routes/gallerys"));
 app.use("/api/orders", require("./routes/orders"));
