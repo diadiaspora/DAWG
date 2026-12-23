@@ -48,7 +48,7 @@ export default function NavBarMobile({ user, setUser, profile }) {
             width: "33%",
           }}
         >
-          <img src="/DawgLogo.png" style={{width: "100px"}} />
+          <img src="/DawgLogo.png" style={{ width: "100px" }} />
           {/* <GiHamburgerMenu style={{ fontSize: "28px", color: "#1E3769" }} /> */}
         </div>
         <div style={{ width: "20%" }}>
@@ -120,7 +120,7 @@ export default function NavBarMobile({ user, setUser, profile }) {
               <NavLink to="/plans" onClick={() => setMenuOpen(false)}>
                 Plan
               </NavLink>
-              <NavLink to="/allposts" onClick={() => setMenuOpen(false)}>
+              <NavLink to="/mobileposts" onClick={() => setMenuOpen(false)}>
                 Posts
               </NavLink>
               <NavLink to="/marketplace" onClick={() => setMenuOpen(false)}>

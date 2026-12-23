@@ -195,3 +195,55 @@
     display: none;
   }
 }
+
+.post-filters {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin-bottom: 24px;
+}
+
+.post-filters input,
+.post-filters select {
+  height: 46px;
+  padding: 0 16px;
+  border: 1px solid #d3d3d3;
+  border-radius: 50px;
+  background-color: #fff;
+  color: #1e3769;
+  font-family: "Manrope", sans-serif;
+  font-size: 14px;
+  box-sizing: border-box;
+  outline: none;
+}
+
+.post-filters input {
+  flex: 2;
+  min-width: 0;
+}
+
+.post-filters select {
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.post-filters input:focus,
+.post-filters select:focus {
+  border-color: #57b6cc;
+  box-shadow: 0 0 0 2px rgba(87, 182, 204, 0.15);
+}
+
+@media (max-width: 600px) {
+  .post-filters {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .post-filters input,
+  .post-filters select {
+    width: 100%;
+    flex: none;
+  }
+}

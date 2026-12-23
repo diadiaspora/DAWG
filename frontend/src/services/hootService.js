@@ -55,11 +55,21 @@ export async function unlikeComment(hootId, commentId) {
   );
 }
 
-export async function getPaginated(page = 1, limit = 10, category = "") {
-  const query = new URLSearchParams({ page, limit });
+export async function getPaginated(
+  page = 1,
+  limit = 10,
+  category = "",
+  search = "",
+  sort = "newest",
+) {
+  const query = new URLSearchParams({ page, limit, sort });
 
   if (category) {
     query.append("category", category);
+  }
+
+  if (search) {
+    query.append("search", search);
   }
 
   return sendRequest(`${BASE_URL}/paginated?${query.toString()}`);

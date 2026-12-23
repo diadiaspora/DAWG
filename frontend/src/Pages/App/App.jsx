@@ -49,6 +49,8 @@ import PrivacyPage from "../PrivacyPage/PrivacyPage";
 import AffiliateDisclosurePage from "../AffiliateDisclosurePage/AffiliateDisclosurePage";
 import AboutPage from "../AboutPage/AboutPage";
 import FooterMobile from "../../Components/FooterMobile/FooterMobile";
+import MobilePostsPage from "../MobilePostsPage/MobilePostsPage";
+
 import "./App.css";
 
 export default function App() {
@@ -135,6 +137,10 @@ export default function App() {
             <section id="main-section">
               {user ? (
                 <Routes>
+                  <Route
+                    path="/mobileposts"
+                    element={<MobilePostsPage hoots={hoots} user={user} />}
+                  />
                   <Route path="/terms" element={<TermsPage />} />
                   <Route path="/privacy" element={<PrivacyPage />} />
                   <Route
@@ -233,7 +239,6 @@ export default function App() {
                   <Route path="/product/:productId" element={<ProductPage />} />
                   <Route path="/cart" element={<CartPage />} />
                   <Route path="/fly" element={<FlyPage />} />
-
                   <Route path="/articles" element={<BlogPage />} />
                   <Route
                     path="/articles/:blogId"
@@ -275,6 +280,10 @@ export default function App() {
                 </Routes>
               ) : (
                 <Routes>
+                  <Route
+                    path="/mobileposts"
+                    element={<MobilePostsPage hoots={hoots} user={user} />}
+                  />
                   <Route path="/terms" element={<TermsPage />} />
                   <Route path="/privacy" element={<PrivacyPage />} />
                   <Route

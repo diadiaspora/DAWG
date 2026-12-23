@@ -15,7 +15,6 @@ module.exports = {
 };
 
 async function create(req, res) {
-  
   try {
     const Profile = require("../models/profile");
     let profile;
@@ -31,15 +30,15 @@ async function create(req, res) {
       // Guest: find or create the shared Anonymous profile
       profile = await Profile.findOne({ username: "Anonymous", author: null });
 
-if (!profile) {
-  profile = new Profile({
-    username: "Anonymous",
-  });
-}
+      if (!profile) {
+        profile = new Profile({
+          username: "Anonymous",
+        });
+      }
 
-profile.username = "Anonymous";
-profile.avatar = "/dawgmoney.png";
-await profile.save();
+      profile.username = "Anonymous";
+      profile.avatar = "/dawgmoney.png";
+      await profile.save();
     }
 
     req.body.author = profile._id;
@@ -104,7 +103,6 @@ async function update(req, res) {
   }
 }
 
-
 async function comment(req, res) {
   try {
     const Profile = require("../models/profile");
@@ -156,7 +154,6 @@ async function comment(req, res) {
     res.status(500).json({ message: err.message });
   }
 }
-
 
 async function deleteHoot(req, res) {
   try {
@@ -218,7 +215,7 @@ async function unlikeHoot(req, res) {
     if (!hoot) return res.status(404).json({ message: "Hoot not found" });
 
     hoot.likes = hoot.likes.filter(
-      (id) => id.toString() !== profileId.toString()
+      (id) => id.toString() !== profileId.toString(),
     );
     await hoot.save();
 
@@ -286,7 +283,7 @@ async function unlikeComment(req, res) {
     const userId = req.user._id;
 
     comment.likes = comment.likes.filter(
-      (id) => id.toString() !== userId.toString()
+      (id) => id.toString() !== userId.toString(),
     );
 
     await hoot.save();
@@ -301,24 +298,78 @@ async function unlikeComment(req, res) {
 async function getPaginatedHoots(req, res) {
   const page = parseInt(req.query.page) || 1;
   const limit = parseInt(req.query.limit) || 10;
-  const category = req.query.category;
+
+  const category = req.query.category || "";
+  const search = req.query.search || "";
+  const sort = req.query.sort || "newest";
 
   try {
-    // Build the database filter
-    const filter = category ? { category: category } : {};
+    const filter = {};
 
-    const hoots = await Hoot.find(filter)
-      .sort({ createdAt: -1 })
-      .skip((page - 1) * limit)
-      .limit(limit)
-      .populate("author", "username avatar");
+    if (category) {
+      filter.category = category;
+    }
+
+    if (search.trim()) {
+      const searchRegex = new RegExp(
+        search.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&"),
+        "i",
+      );
+
+      const Profile = require("../models/profile");
+
+      const matchingProfiles = await Profile.find({
+        username: searchRegex,
+      }).select("_id");
+
+      filter.$or = [
+        { title: searchRegex },
+        { text: searchRegex },
+        { author: { $in: matchingProfiles.map((p) => p._id) } },
+      ];
+    }
+
+    let sortOption = { createdAt: -1 };
+
+    if (sort === "oldest") {
+      sortOption = { createdAt: 1 };
+    } else if (sort === "liked") {
+      sortOption = { likeCount: -1, createdAt: -1 };
+    } else if (sort === "commented") {
+      sortOption = { commentCount: -1, createdAt: -1 };
+    }
+
+    const hoots = await Hoot.aggregate([
+      { $match: filter },
+      {
+        $addFields: {
+          likeCount: {
+            $add: [
+              { $size: { $ifNull: ["$likes", []] } },
+              { $size: { $ifNull: ["$guestLikes", []] } },
+            ],
+          },
+          commentCount: {
+            $size: { $ifNull: ["$comments", []] },
+          },
+        },
+      },
+      { $sort: sortOption },
+      { $skip: (page - 1) * limit },
+      { $limit: limit },
+    ]);
+
+    await Hoot.populate(hoots, {
+      path: "author",
+      select: "username avatar",
+    });
 
     const total = await Hoot.countDocuments(filter);
     const hasMore = page * limit < total;
 
     res.json({ data: hoots, hasMore });
   } catch (err) {
-    console.error(err);
+    console.error("Failed to fetch paginated hoots:", err);
     res.status(500).json({ error: "Failed to fetch hoots" });
   }
 }

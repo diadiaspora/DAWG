@@ -1,0 +1,33 @@
+.mobile-posts-page {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.mobile-posts-search {
+  width: 100%;
+  margin-bottom: 24px;
+}
+
+.mobile-posts-search input {
+  width: 100%;
+  height: 48px;
+  padding: 0 18px;
+  border: 1px solid #d3d3d3;
+  border-radius: 50px;
+  box-sizing: border-box;
+  font-family: "Manrope", sans-serif;
+  font-size: 15px;
+  outline: none;
+}
+
+.mobile-posts-search input:focus {
+  border-color: #57b6cc;
+  box-shadow: 0 0 0 2px rgba(87, 182, 204, 0.15);
+}
+
+.mobile-posts-search input::placeholder {
+  color: #888;
+}

@@ -10,8 +10,26 @@ import "./HootInfinatePage.css";
 export default function HootInfinatePage({ user, setUser }) {
   const [hoots, setHoots] = useState([]);
   const [page, setPage] = useState(1);
-  const [categories, setCategories] = useState([]);
-  const [selectedCategory, setSelectedCategory] = useState("");
+const [categories, setCategories] = useState([]);
+const [selectedCategory, setSelectedCategory] = useState("");
+  const [search, setSearch] = useState("");
+  const [debouncedSearch, setDebouncedSearch] = useState("");
+  const [sort, setSort] = useState("newest");
+  
+useEffect(() => {
+  const timer = setTimeout(() => {
+    if (observer.current) {
+      observer.current.disconnect();
+    }
+
+    setHoots([]);
+    setPage(1);
+    setHasMore(true);
+    setDebouncedSearch(search);
+  }, 400);
+
+  return () => clearTimeout(timer);
+}, [search]);
 
   
   useEffect(() => {
@@ -72,6 +90,8 @@ export default function HootInfinatePage({ user, setUser }) {
           page,
           10,
           selectedCategory,
+          debouncedSearch,
+          sort,
         );
 
         if (!cancelled) {
@@ -105,7 +125,7 @@ export default function HootInfinatePage({ user, setUser }) {
     return () => {
       cancelled = true;
     };
-  }, [page, selectedCategory]);
+  }, [page, selectedCategory, debouncedSearch, sort]);
 
   useEffect(() => {
     return () => {
@@ -138,7 +158,7 @@ export default function HootInfinatePage({ user, setUser }) {
     };
   }, []);
 
-const handleCategoryChange = (e) => {
+const resetFilters = () => {
   if (observer.current) {
     observer.current.disconnect();
   }
@@ -146,15 +166,34 @@ const handleCategoryChange = (e) => {
   setHoots([]);
   setPage(1);
   setHasMore(true);
- 
+};
+
+const handleCategoryChange = (e) => {
+  resetFilters();
   setSelectedCategory(e.target.value);
+};
+
+const handleSortChange = (e) => {
+  resetFilters();
+  setSort(e.target.value);
+};
+
+const handleSearchChange = (e) => {
+  setSearch(e.target.value);
 };
 
   return (
     <section className="hootInfinitePage">
       <div className="wide">
         <main className="mainly">
-          <div className="category-search">
+          <div className="post-filters">
+            <input
+              type="search"
+              placeholder="Search posts..."
+              value={search}
+              onChange={handleSearchChange}
+            />
+
             <select value={selectedCategory} onChange={handleCategoryChange}>
               <option value="">All Categories</option>
 
@@ -163,6 +202,13 @@ const handleCategoryChange = (e) => {
                   {category.name}
                 </option>
               ))}
+            </select>
+
+            <select value={sort} onChange={handleSortChange}>
+              <option value="newest">Newest First</option>
+              <option value="oldest">Oldest First</option>
+              <option value="liked">Most Liked</option>
+              <option value="commented">Most Commented</option>
             </select>
           </div>
           {hoots.map((hoot, index) => {
