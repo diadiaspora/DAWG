@@ -30,7 +30,7 @@
 
 .mobile-dropdown-menu {
   position: absolute;
-  top: 64px;
+  top: 74px;
   right: 0;
   width: 100%;
   background-color: white;
@@ -40,6 +40,7 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
+  border-radius: 25px;
 }
 
 .mobile-dropdown-menu a {

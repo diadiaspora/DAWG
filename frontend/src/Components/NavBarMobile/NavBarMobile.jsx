@@ -51,32 +51,8 @@ export default function NavBarMobile({ user, setUser, profile }) {
           <img src="/DawgLogo.png" style={{ width: "100px" }} />
           {/* <GiHamburgerMenu style={{ fontSize: "28px", color: "#1E3769" }} /> */}
         </div>
-        <div style={{ width: "20%" }}>
-          {/* <NavLink to="/">
-            <img
-              src="/dawg.png"
-              className="doglo"
-              alt="dawg logo letters"
-              style={{ width: "80px" }}
-            />
-          </NavLink> */}
-        </div>
+        <div style={{ width: "20%" }}></div>
         <div className="nav-icons" style={{ width: "33%" }}>
-          {/* <NavLink
-            to="/marketplace"
-            onClick={() => setMenuOpen(false)}
-            style={{ width: "33%" }}
-          >
-            <IoStorefrontSharp
-              style={{
-                width: "100%",
-                fontSize: "28px",
-                color: "#1E3769",
-                padding: "0px",
-                marginLeft: "10px",
-              }}
-            />
-          </NavLink> */}
           <NavLink
             to="/cart"
             onClick={() => setMenuOpen(false)}
@@ -91,21 +67,6 @@ export default function NavBarMobile({ user, setUser, profile }) {
               }}
             />
           </NavLink>
-
-          {/* <NavLink
-            to="/login"
-            onClick={() => setMenuOpen(false)}
-            style={{ width: "33%" }}
-          >
-            <FaRegUserCircle
-              style={{
-                width: "100%",
-                fontSize: "28px",
-                color: "#1E3769",
-                margin: "0px",
-              }}
-            />
-          </NavLink> */}
         </div>
         <div className="nav-scoop"></div>
       </nav>
@@ -114,21 +75,26 @@ export default function NavBarMobile({ user, setUser, profile }) {
         <div ref={menuRef} className="mobile-dropdown-menu">
           {user ? (
             <>
-              <NavLink to="/fly" onClick={() => setMenuOpen(false)}>
-                Flights
+              <NavLink to="/" onClick={() => setMenuOpen(false)}>
+                Home
               </NavLink>
+
               <NavLink to="/plans" onClick={() => setMenuOpen(false)}>
                 Plan
               </NavLink>
+
               <NavLink to="/mobileposts" onClick={() => setMenuOpen(false)}>
                 Posts
               </NavLink>
+
               <NavLink to="/marketplace" onClick={() => setMenuOpen(false)}>
                 Shop
               </NavLink>
+
               <NavLink to="/profiles/" onClick={() => setMenuOpen(false)}>
                 Profile
               </NavLink>
+
               <Link
                 to="/"
                 onClick={() => {
@@ -138,27 +104,31 @@ export default function NavBarMobile({ user, setUser, profile }) {
               >
                 Log Out
               </Link>
-              {/* <img
-                src={avatarSrc}
-                className="avatar"
-                alt="User Avatar"
-                style={{ width: "33px", borderRadius: "300px" }}
-              /> */}
             </>
           ) : (
             <>
               <NavLink to="/" onClick={() => setMenuOpen(false)}>
                 Home
               </NavLink>
-              <NavLink to="/fly" onClick={() => setMenuOpen(false)}>
-                Flights
+
+              <NavLink to="/plans" onClick={() => setMenuOpen(false)}>
+                Plan
               </NavLink>
-              <NavLink to="/marketplace" onClick={() => setMenuOpen(false)}>
-                Marketplace
-              </NavLink>
-              <NavLink to="/allposts" onClick={() => setMenuOpen(false)}>
+
+              <NavLink to="/mobileposts" onClick={() => setMenuOpen(false)}>
                 Posts
               </NavLink>
+              <NavLink to="/marketplace" onClick={() => setMenuOpen(false)}>
+                Shop
+              </NavLink>
+
+              <Link to="/login" onClick={() => setMenuOpen(false)}>
+                Log In
+              </Link>
+
+              <Link to="/signup" onClick={() => setMenuOpen(false)}>
+                Sign Up
+              </Link>
             </>
           )}
         </div>

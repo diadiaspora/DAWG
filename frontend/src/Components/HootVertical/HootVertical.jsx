@@ -149,7 +149,7 @@ const visibleHoots = displayedHoots.slice(0, visibleCount);
           );
         })}
       </div>
-
+<div style={{marginRight: "16px",  marginLeft: "16px"}}>
       {showLoadMore && visibleCount < displayedHoots.length && (
         <button
           type="button"
@@ -158,8 +158,9 @@ const visibleHoots = displayedHoots.slice(0, visibleCount);
         >
           Load More
         </button>
-      )}
-
+        )}
+        </div>
+<div className="app"> Dowload the App</div>
       {displayedHoots.length === 0 && (
         <p className="hootVerticalEmpty">No hoots to display.</p>
       )}
