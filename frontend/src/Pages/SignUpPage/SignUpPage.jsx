@@ -133,8 +133,18 @@ export default function SignUpPage({ setUser }) {
 
         <hr style={{ marginTop: "16px" }} />
 
-        <div style={{ display: "flex", justifyContent: "center" , width: "100%", paddinLeft: "24px"}}>
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "center",
+            width: "100%",
+            paddinLeft: "24px",
+          }}
+        >
           <GoogleSignInButton setUser={setUser} />
+        </div>
+        <div className="signup-prompt">
+          Already have an account? <a href="/login">Log In</a>
         </div>
       </div>
     </div>

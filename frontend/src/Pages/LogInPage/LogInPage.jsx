@@ -126,6 +126,10 @@ export default function LogInPage({ setUser }) {
         <div style={{ display: "flex", justifyContent: "center" }}>
           <GoogleSignInButton setUser={setUser} />
         </div>
+        <div className="signup-prompt">
+  Don't have an account?{" "}
+  <a href="/signup">Sign up</a>
+</div>
       </div>
     </div>
   );
