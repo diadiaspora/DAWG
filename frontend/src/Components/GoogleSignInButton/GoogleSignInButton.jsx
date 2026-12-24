@@ -25,6 +25,12 @@ export default function GoogleSignInButton({ setUser, onSuccess }) {
         return;
       }
 
+      const availableWidth = Math.floor(
+        buttonRef.current.getBoundingClientRect().width,
+      );
+
+      if (availableWidth <= 0) return;
+
       buttonRef.current.innerHTML = "";
 
       window.google.accounts.id.initialize({
@@ -54,7 +60,8 @@ export default function GoogleSignInButton({ setUser, onSuccess }) {
         size: "large",
         shape: "pill",
         text: "continue_with",
-        width: buttonRef.current.parentElement.clientWidth,
+        locale: "en",
+        width: availableWidth,
       });
     }
 
@@ -77,6 +84,7 @@ export default function GoogleSignInButton({ setUser, onSuccess }) {
       }
 
       script.addEventListener("load", renderGoogleButton);
+
       script.addEventListener(
         "error",
         () => {
@@ -98,14 +106,25 @@ export default function GoogleSignInButton({ setUser, onSuccess }) {
   }, [setUser, navigate, onSuccess]);
 
   return (
-    <div style={{ marginTop: "12px", width: "100%" }}>
+    <div
+      style={{
+        marginTop: "12px",
+        width: "100%",
+        minWidth: 0,
+        maxWidth: "100%",
+        boxSizing: "border-box",
+      }}
+    >
       <div
         ref={buttonRef}
         style={{
           display: "flex",
           justifyContent: "center",
           width: "100%",
+          minWidth: 0,
+          maxWidth: "100%",
           height: "44px",
+          boxSizing: "border-box",
         }}
       />
 
