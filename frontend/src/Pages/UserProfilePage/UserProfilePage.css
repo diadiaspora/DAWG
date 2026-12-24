@@ -40,12 +40,12 @@
     max-width: 480px;
     display: flex;
     flex-direction: row;
-    align-items: flex-start;
+    align-items: center;
     justify-content: flex-start;
     flex-wrap: nowrap;
     box-sizing: border-box;
     margin-left: 16px;
-    margin-bottom: 100px;
+    margin-bottom: 0px;
   }
 
   .userprofile {
