@@ -105,15 +105,4 @@
     display: none;
   }
 
-  .seperator-mobile {
-    display: block;
-    width: 100%;
-    box-sizing: border-box;
-    text-align: center;
-    color: #1e3769;
-    font-weight: 700;
-    font-size: 17px;
-    padding: 0 12px;
-    margin-bottom: 16px;
-  }
 }
