@@ -26,6 +26,7 @@ export default function Feature() {
 
   return (
     <section className="feature">
+      
       <div className="feature-image">
         <Link to="/plans" className="start-planning">
           Start Planning

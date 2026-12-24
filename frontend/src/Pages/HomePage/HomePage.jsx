@@ -62,7 +62,7 @@ export default function HomePage({ user, setUser, hoots, setHoots }) {
               If you dont know where your going, go with your dawg
             </div>
 
-            <div className="seperator-mobile" style={{ marginBottom: "16px"}}>
+            <div className="seperator-mobil" style={{ marginBottom: "16px"}}>
               If you dont know where your going,<br></br> go with your dawg
             </div>
             <Feature />

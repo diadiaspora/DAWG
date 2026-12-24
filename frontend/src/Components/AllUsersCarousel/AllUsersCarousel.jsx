@@ -122,13 +122,7 @@ export default function AllUsersCarousel() {
                   <div
                     
                     className="s"
-                    style={{
-                      marginTop: "0px",
-                      fontWeight: "bold",
-                      marginLeft: "0px",
-                      fontSize: "18px",
-                      fontFamily: "Manrope, sans-serif",
-                    }}
+                
                   >
                     's
                   </div>

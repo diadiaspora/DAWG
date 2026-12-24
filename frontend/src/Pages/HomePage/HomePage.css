@@ -302,10 +302,6 @@ img {
   color: #197F97;
 }
 
-  .seperator-mobile {
-    display: none !important;
-
-}
 
 
 @media screen and (max-width: 480px) {
@@ -352,7 +348,7 @@ display: none;
 display: none;
   }
 
-  .seperator-mobile {
+  .seperator-mobil {
     display: block;
   height: 60px;
   background-color: #57B6CC;
