@@ -45,6 +45,7 @@
     flex-wrap: nowrap;
     box-sizing: border-box;
     margin-left: 16px;
+    margin-bottom: 100px;
   }
 
   .userprofile {
