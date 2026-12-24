@@ -147,9 +147,6 @@
     padding: 0 16px;
   }
 
-  .sep {
-    display: none;
-  }
 
   .gallery-scroll {
     width: 100%;
@@ -361,6 +358,46 @@
     width: 100%;
     max-width: 100%;
     display: block;
+    box-sizing: border-box;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .gallery-container {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 0 16px;
+    box-sizing: border-box;
+  }
+
+  .gallery-scroll {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-x;
+    box-sizing: border-box;
+  }
+}@media screen and (max-width: 480px) {
+  .gallery-container {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 0 16px;
+    box-sizing: border-box;
+  }
+
+  .gallery-scroll {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-x;
     box-sizing: border-box;
   }
 }
