@@ -100,6 +100,12 @@ body {
 }
 
   .seperator-mobile {
+    display: none;
+ 
+}
+
+@media screen and (max-width: 480px) {
+    .seperator-mobile {
     display: block;
   height: 60px;
   background-color: #57B6CC;
@@ -116,4 +122,5 @@ body {
   margin-top: 16px;
   font-size: 16px;
    line-height: 18px;
+}
 }
