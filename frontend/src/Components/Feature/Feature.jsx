@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { Link } from "react-router-dom";
 import "./Feature.css";
 
 export default function Feature() {
@@ -26,7 +27,9 @@ export default function Feature() {
   return (
     <section className="feature">
       <div className="feature-image">
-        <button className="start-planning">Start Planning</button>
+        <Link to="/plans" className="start-planning">
+          Start Planning
+        </Link>{" "}
       </div>
 
       <div className="feature-widget" ref={widgetRef}></div>
