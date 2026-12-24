@@ -370,6 +370,10 @@ margin-top: 24px;
 .create-plan {
    font-size: 16px !important;
 }
+
+.seperator {
+  display: none;
+}
 }
 
 .country-select__control {
