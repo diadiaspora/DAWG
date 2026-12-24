@@ -1,95 +1,151 @@
 
+/* Main card */
+
 .plan-basic-card {
   width: 100%;
   max-width: 1080px;
   min-height: 350px;
   margin: 0 auto 25px;
-  border-radius: 50px;
+  padding: 12px;
+  border-radius: 25px;
   overflow: hidden;
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+  background-color: #ffffff;
   border: 1px solid #d3d3d3;
   box-sizing: border-box;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.10);
 }
 
-.plan-basic-overlay {
-  min-height: 350px;
-  padding: 24px;
-  box-sizing: border-box;
+/* Desktop card layout */
+
+.plan-basic-display {
+  display: flex;
+  align-items: stretch;
+  gap: 24px;
+  width: 100%;
+  min-height: 324px;
+}
+
+/* Image */
+
+.plan-basic-image {
+  flex: 0 0 69.5%;
+  min-width: 0;
+  min-height: 324px;
+  overflow: hidden;
+  border-radius: 25px;
+  background-color: #f4f6f7;
+}
+
+.plan-basic-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 324px;
+  object-fit: cover;
+  border-radius: 25px;
+}
+
+.plan-basic-placeholder {
+  width: 100%;
+  height: 100%;
+  min-height: 324px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: #1e3769;
+}
+
+.plan-basic-placeholder span {
+  font-size: 26px;
+  font-weight: 800;
+  font-family: "Manrope", sans-serif;
+}
+
+.plan-basic-placeholder p {
+  font-size: 12px;
+  color: #888888;
+}
+
+/* Right-side content */
+
+.plan-basic-content {
+  flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  color: #000000;
-  background-color: #ffffffb2;
-  margin: 24px;
-  border-radius: 50px;
+  padding: 12px 12px 12px 0;
 }
 
 .plan-basic-info {
-  max-width: 650px;
-}
-
-.plan-destination {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.plan-destination svg {
-  font-size: 30px;
-  color: #57B6CC;
+  min-width: 0;
 }
 
 .plan-destination h1 {
-  font-size: 42px;
+  font-size: 32px;
   margin: 0;
-  color: #000;
+  color: #000000;
   font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.plan-basic-country {
+  font-size: 15px;
+  color: #888888;
+  margin: 5px 0 0;
 }
 
 .plan-trip-date {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-top: 15px;
-  font-size: 19px;
+  margin-top: 12px;
+  font-size: 16px;
+  color: #000000;
+  font-weight: 700;
 }
 
-.plan-trip-date svg {
-  font-size: 23px;
-  color: #57B6CC;
-}
+/* Notes: seven-line maximum on desktop */
 
 .plan-trip-notes {
-  margin-top: 25px;
-  padding: 15px;
-  max-width: 500px;
-  min-height: 45px;
-  border-radius: 10px;
-  background: transparent;
-  color: #000;
+  margin-top: 16px;
+  color: #555555;
   font-size: 14px;
   line-height: 1.6;
+  overflow-wrap: anywhere;
+
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 7;
+  line-clamp: 7;
+  overflow: hidden;
 }
+
+/* Edit button */
 
 .plan-edit-button {
   align-self: flex-end;
-  background: #1e3769;
-  color: #fff;
-  border: none;
-  border-radius: 50px;
-  padding: 10px 22px;
-  cursor: pointer;
-  font-size: 14px;
-  border: 2px solid #1e3769;
   width: 264px;
+  min-height: 42px;
+  padding: 10px 22px;
+  background-color: #1e3769;
+  color: #ffffff;
+  border: 2px solid #1e3769;
+  border-radius: 50px;
+  font-family: "Manrope", sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
 }
 
 .plan-edit-button:hover {
-  background: #fff;
-  color: #1e3769;
+  background-color: #FFC436;
+  color: #15284e;
+  border-color: #FFC436;
 }
+
+/* Edit form */
 
 .plan-basic-form {
   background: white;
@@ -179,47 +235,73 @@
   font-size: 13px;
 }
 
+/* Mobile card layout */
+
 @media (max-width: 600px) {
   .plan-basic-card {
     min-height: 0;
+    padding: 12px;
     border-radius: 25px;
   }
 
-  .plan-basic-overlay {
+  .plan-basic-display {
+    flex-direction: column;
+    gap: 0;
     min-height: 0;
-    margin: 12px;
-    padding: 18px;
-    border-radius: 20px;
+  }
+
+  .plan-basic-image {
+    flex: none;
+    width: 100%;
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+  }
+
+  .plan-basic-image img {
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+  }
+
+  .plan-basic-placeholder {
+    min-height: 0;
+  }
+
+  .plan-basic-content {
+    padding: 14px 0 0;
     gap: 18px;
   }
 
-  .plan-destination {
-    flex-wrap: wrap;
+  .plan-destination h1 {
+    font-size: 24px;
   }
 
-  .plan-destination h1 {
-    font-size: 30px;
-    overflow-wrap: anywhere;
+  .plan-basic-country {
+    font-size: 14px;
   }
 
   .plan-trip-date {
-    flex-wrap: wrap;
-    font-size: 16px;
+    font-size: 15px;
+    margin-top: 12px;
   }
 
+  /* Show all notes on mobile */
+
   .plan-trip-notes {
-    max-width: 100%;
-    box-sizing: border-box;
-    margin-top: 16px;
-    padding: 10px;
-    overflow-wrap: anywhere;
+    display: block;
+    margin-top: 14px;
+    font-size: 14px;
+    line-height: 1.6;
+    overflow: visible;
+    -webkit-line-clamp: unset;
+    line-clamp: unset;
   }
 
   .plan-edit-button {
     width: 100%;
     align-self: stretch;
-    box-sizing: border-box;
   }
+
+  /* Edit form */
 
   .plan-basic-form {
     min-height: 0;

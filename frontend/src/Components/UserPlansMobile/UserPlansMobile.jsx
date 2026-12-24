@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import * as planService from "../../services/planService";
 import { Link } from "react-router-dom";
@@ -7,7 +6,6 @@ import "./UserPlansMobile.css";
 
 export default function UserPlansMobile() {
   const [plans, setPlans] = useState([]);
-  const [hoveredPlanId, setHoveredPlanId] = useState(null);
 
   useEffect(() => {
     async function fetchPlans() {
@@ -50,56 +48,68 @@ export default function UserPlansMobile() {
         <div className="user-plans-mobile-carousel">
           <ul className="user-plans-mobile-list">
             {plans.map((plan) => (
-              <li
-                key={plan._id}
-                className="user-plans-mobile-item"
-                onMouseEnter={() => setHoveredPlanId(plan._id)}
-                onMouseLeave={() => setHoveredPlanId(null)}
-              >
-                <Link
-                  to={`${plan._id}`}
-                  className="user-plans-mobile-card"
-                  style={{
-                    border:
-                      hoveredPlanId === plan._id
-                        ? "2px solid #57B6CC"
-                        : "1px solid #BCC7D4",
-                    backgroundImage: plan.destinationImage?.url
-                      ? `linear-gradient(rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0.45)), url("${plan.destinationImage.url}")`
-                      : "linear-gradient(rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0.45)), linear-gradient(135deg, #1e3769, #57b6cc)",
-                  }}
-                >
-                  <h3>{plan.destination}</h3>
+              <li key={plan._id} className="user-plans-mobile-item">
+                <article className="user-plans-mobile-card">
+                  <Link to={`${plan._id}`} className="user-plans-mobile-link">
+                    <div className="user-plans-mobile-image">
+                      {plan.destinationImage?.url ? (
+                        <img
+                          src={plan.destinationImage.url}
+                          alt={
+                            plan.city || plan.destination || "Trip destination"
+                          }
+                        />
+                      ) : (
+                        <div className="user-plans-mobile-placeholder">
+                          <span>DAWG</span>
+                          <p>Destination Image</p>
+                        </div>
+                      )}
+                    </div>
 
-                  <p className="user-plans-mobile-date">
-                    {plan.month} {plan.day}, {plan.year}
-                  </p>
+                    <div className="user-plans-mobile-info">
+                      <h3>{plan.city || plan.destination}</h3>
 
-                  <span className="user-plans-mobile-view">
+                      {plan.country && (
+                        <p className="user-plans-mobile-country">
+                          {plan.country}
+                        </p>
+                      )}
+
+                      <p className="user-plans-mobile-date">
+                        {plan.month} {plan.day}, {plan.year}
+                      </p>
+                    </div>
+                  </Link>
+
+                  <Link to={`${plan._id}`} className="user-plans-mobile-button">
                     View Plan
-                  </span>
-                </Link>
+                  </Link>
+                </article>
               </li>
             ))}
 
             {promoCards.map((promo) => (
-              <li
-                key={promo.id}
-                className="user-plans-mobile-item"
-              >
-                <div
-                  className="user-plans-mobile-card user-plans-mobile-promo"
-                  style={{
-                    background:
-                      "linear-gradient(135deg, #1e3769, #57b6cc)",
-                  }}
-                >
-                  <h3>{promo.title}</h3>
+              <li key={promo.id} className="user-plans-mobile-item">
+                <article className="user-plans-mobile-card">
+                  <div className="user-plans-mobile-link">
+                    <div className="user-plans-mobile-image">
+                      <div className="user-plans-mobile-placeholder">
+                        <span>DAWG</span>
+                        <p>Promo Image</p>
+                      </div>
+                    </div>
 
-                  <p className="user-plans-mobile-date">
-                    {promo.subtitle}
-                  </p>
-                </div>
+                    <div className="user-plans-mobile-info">
+                      <h3>{promo.title}</h3>
+                      <p className="user-plans-mobile-promo-text">
+                        {promo.subtitle}
+                      </p>
+                    </div>
+                  </div>
+
+                  <span className="user-plans-mobile-button">Learn More</span>
+                </article>
               </li>
             ))}
           </ul>

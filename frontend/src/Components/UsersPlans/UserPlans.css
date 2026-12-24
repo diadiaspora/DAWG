@@ -2,9 +2,8 @@
   box-sizing: border-box;
   width: 100%;
   max-width: 1080px;
-  margin: 0;
-  margin-top: 0;
   min-width: 0;
+  margin: 0;
 }
 
 .user-plans-carousel {
@@ -15,20 +14,6 @@
   overflow-y: hidden;
   padding-bottom: 16px;
   -webkit-overflow-scrolling: touch;
-}
-
-.blue-plans {
-  box-sizing: border-box;
-  width: 100%;
-  min-height: 84px;
-  background-color: #57B6CC;
-  border-radius: 50px;
-  margin-bottom: 24px;
-  color: #15284E;
-  font-family: "Manrope", sans-serif;
-  font-weight: 800;
-  font-size: 20px;
-  padding: 24px;
 }
 
 .user-plans-carousel ul {
@@ -44,32 +29,146 @@
 }
 
 .user-plans-carousel li {
-  flex: 0 0 300px;
+  flex: 0 0 360px;
+  width: 360px;
   scroll-snap-align: start;
 }
 
-@media (max-width: 768px) {
-  .user-plans {
-    box-sizing: border-box;
-    width: 100%;
-    max-width: 100%;
-    margin-left: 0;
-    min-width: 0;
-  }
+/* Trip and promo cards */
 
-  .blue-plans {
-    max-width: 100%;
-  }
+.user-plan-card {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  background-color: #ffffff;
+  border-radius: 25px;
+  overflow: hidden;
+  border: 1px solid #d3d3d3;
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
+.user-plan-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.10);
+}
 
-@media (max-width: 768px) {
+.user-plan-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Destination image */
+
+.user-plan-image {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background-color: #f4f6f7;
+  overflow: hidden;
+  border-radius: 25px;
+}
+
+.user-plan-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 25px;
+}
+
+.user-plan-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: #1e3769;
+}
+
+.user-plan-placeholder span {
+  font-size: 26px;
+  font-weight: 800;
+  font-family: "Manrope", sans-serif;
+}
+
+.user-plan-placeholder p {
+  font-size: 12px;
+  color: #888888;
+}
+
+/* Destination information */
+
+.user-plan-info {
+  padding: 12px 0 8px;
+}
+
+.user-plan-info h3 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #000000;
+  margin: 0 0 4px;
+}
+
+.user-plan-country {
+  font-size: 14px;
+  color: #888888;
+  margin: 0 0 10px;
+}
+
+.user-plan-date {
+  font-size: 16px;
+  font-weight: 700;
+  color: #000000;
+  margin: 0 0 12px;
+}
+
+/* Promo card text */
+
+.promo-card-text {
+  font-size: 14px;
+  color: #555555;
+  margin: 8px 0 12px;
+  line-height: 1.5;
+}
+
+/* View Plan / Learn More button */
+
+.user-plan-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 42px;
+  box-sizing: border-box;
+  background-color: #1e3769;
+  color: #ffffff;
+  border: none;
+  border-radius: 50px;
+  font-family: "Manrope", sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.user-plan-button:hover {
+  background-color: #FFC436;
+  color: #15284e;
+}
+
+/* Mobile */
+
+@media screen and (max-width: 768px) {
   .user-plans {
     box-sizing: border-box;
     width: auto;
     max-width: 100%;
     margin-left: 16px;
-    margin-right: 0; /* let the carousel scroll to the edge, or set 16px if you want a right gutter */
+    margin-right: 0;
     min-width: 0;
     overflow: hidden;
   }
@@ -77,12 +176,24 @@
   .user-plans-carousel {
     width: 100%;
     max-width: 100%;
-    padding-right: 16px; /* breathing room after the last card when scrolled */
+    padding-right: 16px;
   }
 
-  .blue-plans {
-    width: auto;
-    max-width: 100%;
-    margin-right: 16px; /* matches the 16px left inset so the pill doesn't touch the right edge */
+  .user-plans-carousel li {
+    flex: 0 0 300px;
+    width: 300px;
+  }
+
+  .user-plan-button {
+    background-color: #FFC436;
+    color: #15284e;
+  }
+
+  .user-plan-info h3 {
+    font-size: 18px;
+  }
+
+  .user-plan-date {
+    font-size: 16px;
   }
 }

@@ -302,6 +302,11 @@ img {
   color: #197F97;
 }
 
+  .seperator-mobile {
+    display: none !important;
+
+}
+
 
 @media screen and (max-width: 480px) {
   .page-container {

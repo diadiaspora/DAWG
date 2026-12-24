@@ -120,6 +120,8 @@ export default function AllUsersCarousel() {
                 <div style={{ display: "flex" }}>
                   <IoIosHeart size={18} color="red" />
                   <div
+                    
+                    className="s"
                     style={{
                       marginTop: "0px",
                       fontWeight: "bold",
