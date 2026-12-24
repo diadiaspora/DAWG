@@ -371,3 +371,39 @@ display: none;
 }
 }
 
+
+/* Homepage mobile-only separators */
+/* Hidden on desktop and tablet */
+
+.home-mobile-separator {
+  display: none;
+}
+
+/* Mobile homepage separators */
+
+@media screen and (max-width: 480px) {
+  .home-mobile-separator {
+    display: block;
+    height: 60px;
+    background-color: #57B6CC;
+    border-radius: 50px;
+    margin-left: 16px;
+    margin-right: 16px;
+    color: #15284E;
+    font-family: "Manrope", sans-serif;
+    font-weight: 800;
+    font-size: 16px;
+    padding: 12px 16px 0;
+    box-sizing: border-box;
+  }
+
+  .home-mobile-separator-destination {
+    margin-top: 16px;
+    margin-bottom: 16px;
+  }
+
+  .home-mobile-separator-hoot {
+    margin-top: 0;
+    margin-bottom: 16px;
+  }
+}

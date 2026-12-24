@@ -62,8 +62,10 @@ export default function HomePage({ user, setUser, hoots, setHoots }) {
               If you dont know where your going, go with your dawg
             </div>
 
-            <div className="seperator-mobil" style={{ marginBottom: "16px"}}>
-              If you dont know where your going,<br></br> go with your dawg
+            <div className="home-mobile-separator home-mobile-separator-destination">
+              If you dont know where your going,
+              <br />
+              go with your dawg
             </div>
             <Feature />
             <Gallery />
@@ -78,8 +80,10 @@ export default function HomePage({ user, setUser, hoots, setHoots }) {
             <div className="seperator">
               If you dont know what to buy, buy something for your dawg.
             </div>
-            <div className="seperator-mobile" style={{marginTop: "-4px", marginBottom: "0px"}}>
-              If you dont know what to buy,<br></br> buy something for your dawg
+            <div className="home-mobile-separator home-mobile-separator-shop">
+              If you dont know what to buy,
+              <br />
+              buy something for your dawg
             </div>
             <CustomMarketplace />
             <div className="signup-links">
@@ -89,8 +93,10 @@ export default function HomePage({ user, setUser, hoots, setHoots }) {
             <div className="seperator">
               If you dont know what to say, talk about your dawg
             </div>
-            <div className="seperator-mobile" style={{marginTop: "0px", marginBottom: "16px"}}>
-              If you dont know what to say,<br></br> say something about your dawg
+            <div className="home-mobile-separator home-mobile-separator-hoot">
+              If you dont know what to say,
+              <br />
+              say something about your dawg
             </div>
             <HootFeature
               hoots={hoots}
