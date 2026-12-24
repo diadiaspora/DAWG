@@ -18,14 +18,17 @@ const CommentForm = ({ handleAddComment, parentId = null, onCancel }) => {
     setFormData({ ...formData, [evt.target.name]: evt.target.value });
   };
 
-  const handleSubmit = (evt) => {
-    evt.preventDefault();
-    const dataToSend = { ...formData };
-    if (parentId) dataToSend.parentId = parentId;
-    handleAddComment(dataToSend);
-    setFormData({ text: "" });
-    if (onCancel) onCancel();
-  };
+const handleSubmit = (evt) => {
+  evt.preventDefault();
+
+  textareaRef.current?.blur();
+
+  const dataToSend = { ...formData };
+  if (parentId) dataToSend.parentId = parentId;
+  handleAddComment(dataToSend);
+  setFormData({ text: "" });
+  if (onCancel) onCancel();
+};
 
   return (
     <form
