@@ -22,9 +22,8 @@
   justify-content: space-between;
   color: #000000;
   background-color: #ffffffb2;
-
- margin: 24px;
- border-radius: 50px;
+  margin: 24px;
+  border-radius: 50px;
 }
 
 .plan-basic-info {
@@ -35,7 +34,6 @@
   display: flex;
   align-items: center;
   gap: 12px;
-
 }
 
 .plan-destination svg {
@@ -46,7 +44,7 @@
 .plan-destination h1 {
   font-size: 42px;
   margin: 0;
-    color: #000000;
+  color: #000;
   font-weight: 700;
 }
 
@@ -70,7 +68,7 @@
   min-height: 45px;
   border-radius: 10px;
   background: transparent;
-  color: #000000;
+  color: #000;
   font-size: 14px;
   line-height: 1.6;
 }
@@ -78,7 +76,7 @@
 .plan-edit-button {
   align-self: flex-end;
   background: #1e3769;
-  color: #ffffff;
+  color: #fff;
   border: none;
   border-radius: 50px;
   padding: 10px 22px;
@@ -89,11 +87,9 @@
 }
 
 .plan-edit-button:hover {
-  background: #ffffff;
+  background: #fff;
   color: #1e3769;
 }
-
-/* Edit form */
 
 .plan-basic-form {
   background: white;
@@ -184,19 +180,65 @@
 }
 
 @media (max-width: 600px) {
+  .plan-basic-card {
+    min-height: 0;
+    border-radius: 25px;
+  }
+
   .plan-basic-overlay {
-    padding: 20px;
+    min-height: 0;
+    margin: 12px;
+    padding: 18px;
+    border-radius: 20px;
+    gap: 18px;
+  }
+
+  .plan-destination {
+    flex-wrap: wrap;
   }
 
   .plan-destination h1 {
     font-size: 30px;
+    overflow-wrap: anywhere;
+  }
+
+  .plan-trip-date {
+    flex-wrap: wrap;
+    font-size: 16px;
+  }
+
+  .plan-trip-notes {
+    max-width: 100%;
+    box-sizing: border-box;
+    margin-top: 16px;
+    padding: 10px;
+    overflow-wrap: anywhere;
+  }
+
+  .plan-edit-button {
+    width: 100%;
+    align-self: stretch;
+    box-sizing: border-box;
+  }
+
+  .plan-basic-form {
+    min-height: 0;
+    padding: 18px;
   }
 
   .plan-date-inputs {
     flex-wrap: wrap;
   }
 
+  .plan-date-inputs select {
+    max-width: 100%;
+  }
+
   .plan-form-actions {
     flex-wrap: wrap;
+  }
+
+  .plan-form-actions button {
+    max-width: 100%;
   }
 }

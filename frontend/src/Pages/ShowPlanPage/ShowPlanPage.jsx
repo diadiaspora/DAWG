@@ -40,8 +40,17 @@ return (
         <PlanFlightForm plan={plan} setPlan={setPlan} />
       </div>
     </section>
-    <div className="seperator" style={{width: "1080px", margin: "0 auto", marginBottom: "24px"}}>
-     Important Travel Documents
+    <div
+      className="seperator"
+      style={{ width: "1080px", margin: "0 auto", marginBottom: "24px" }}
+    >
+      Important Travel Documents
+    </div>
+    <div
+      className="seperator-mobile"
+      style={{ marginTop: "0px", marginBottom: "16px" }}
+    >
+      If you dont know what to say,<br></br> say something about your dawg
     </div>
     <GoogleDrive />
   </main>

@@ -20,7 +20,6 @@ export default function PlanFlightForm({ plan, setPlan }) {
     outboundArrivalTime: plan?.outboundArrivalTime
       ? plan.outboundArrivalTime
       : "",
-
     returnFlightNumber: plan?.returnFlightNumber ? plan.returnFlightNumber : "",
     returnDate: plan?.returnDate ? plan.returnDate : "",
     returnDepartureTime: plan?.returnDepartureTime
@@ -38,6 +37,7 @@ export default function PlanFlightForm({ plan, setPlan }) {
 
   async function handleSubmit(evt) {
     evt.preventDefault();
+
     try {
       const planData = new FormData();
 
@@ -56,6 +56,7 @@ export default function PlanFlightForm({ plan, setPlan }) {
       }
 
       const updatedPlan = await planService.update(plan._id, planData);
+
       setErrorMsg("");
       setPlan({ ...updatedPlan });
       setShowForm(false);
@@ -94,6 +95,7 @@ export default function PlanFlightForm({ plan, setPlan }) {
             >
               Upload Ticket
             </label>
+
             <input
               name="ticket"
               type="file"
@@ -109,6 +111,7 @@ export default function PlanFlightForm({ plan, setPlan }) {
               }}
             />
           </div>
+
           <div style={{ display: "flex", marginTop: "12px" }}>
             <div style={{ width: "500px" }}>
               <h4
@@ -123,7 +126,11 @@ export default function PlanFlightForm({ plan, setPlan }) {
               </h4>
 
               <div
-                style={{ display: "flex", gap: "10px", alignItems: "flex-end" }}
+                style={{
+                  display: "flex",
+                  gap: "10px",
+                  alignItems: "flex-end",
+                }}
               >
                 <div style={{ display: "flex", flexDirection: "column" }}>
                   <label htmlFor="airline" style={{ marginLeft: "0px" }}>
@@ -167,6 +174,7 @@ export default function PlanFlightForm({ plan, setPlan }) {
                     }}
                   />
                 </div>
+
                 <div style={{ display: "flex", flexDirection: "column" }}>
                   <label htmlFor="outboundDate" style={{ marginLeft: "0px" }}>
                     Date
@@ -186,6 +194,7 @@ export default function PlanFlightForm({ plan, setPlan }) {
                   />
                 </div>
               </div>
+
               <div
                 className="form-group"
                 style={{
@@ -217,6 +226,7 @@ export default function PlanFlightForm({ plan, setPlan }) {
                     }}
                   />
                 </div>
+
                 <div style={{ display: "flex", flexDirection: "column" }}>
                   <label
                     htmlFor="outboundArrivalTime"
@@ -241,6 +251,7 @@ export default function PlanFlightForm({ plan, setPlan }) {
                 </div>
               </div>
             </div>
+
             <div style={{ marginLeft: "0px", width: "500px" }}>
               <h4
                 style={{
@@ -252,9 +263,14 @@ export default function PlanFlightForm({ plan, setPlan }) {
               >
                 Return Flight
               </h4>
+
               <div
                 className="form-group"
-                style={{ display: "flex", gap: "10px", alignItems: "flex-end" }}
+                style={{
+                  display: "flex",
+                  gap: "10px",
+                  alignItems: "flex-end",
+                }}
               >
                 <div style={{ display: "flex", flexDirection: "column" }}>
                   <label htmlFor="airline" style={{ marginLeft: "0px" }}>
@@ -275,6 +291,7 @@ export default function PlanFlightForm({ plan, setPlan }) {
                     }}
                   />
                 </div>
+
                 <div style={{ display: "flex", flexDirection: "column" }}>
                   <label
                     htmlFor="returnFlightNumber"
@@ -297,6 +314,7 @@ export default function PlanFlightForm({ plan, setPlan }) {
                     }}
                   />
                 </div>
+
                 <div style={{ display: "flex", flexDirection: "column" }}>
                   <label htmlFor="returnDate" style={{ marginLeft: "0px" }}>
                     Date
@@ -317,6 +335,7 @@ export default function PlanFlightForm({ plan, setPlan }) {
                   />
                 </div>
               </div>
+
               <div
                 className="form-group"
                 style={{
@@ -348,6 +367,7 @@ export default function PlanFlightForm({ plan, setPlan }) {
                     }}
                   />
                 </div>
+
                 <div style={{ display: "flex", flexDirection: "column" }}>
                   <label
                     htmlFor="returnArrivalTime"
@@ -373,6 +393,7 @@ export default function PlanFlightForm({ plan, setPlan }) {
               </div>
             </div>
           </div>
+
           <button
             type="submit"
             style={{
@@ -389,6 +410,7 @@ export default function PlanFlightForm({ plan, setPlan }) {
           >
             Update
           </button>
+
           {errorMsg && <p className="error">{errorMsg}</p>}
         </form>
       ) : (
@@ -411,360 +433,132 @@ export default function PlanFlightForm({ plan, setPlan }) {
             boxShadow: "0 4px 8px rgba(0, 0, 0, 0.2)",
           }}
         >
-          <div style={{ display: "flex" }}>
-            <div style={{ width: "500px" }}>
-              <h4
-                style={{
-                  fontSize: "18px",
-                  fontWeight: "800",
-                  color: "#1E3769",
-                }}
-              >
-                Outbound:
-              </h4>
-              <div>
-                <div style={{ display: "flex", marginTop: "8px" }}>
-                  <div style={{ display: "flex", flexDirection: "column" }}>
-                    <div>
-                      <strong style={{ fontSize: "16px", fontWeight: "600" }}>
-                        {" "}
-                        Airline:
-                      </strong>
-                    </div>
-                    <div
-                      style={{
-                        width: "150px",
-                        borderRadius: "50px",
-                        height: "44px",
-                        backgroundColor: "#ffffff",
-                        border: "1px solid #57B6CC",
-                        marginLeft: "0px",
-                        paddingLeft: "8px",
-                        paddingTop: "8px",
-                        marginRight: "12px",
-                        marginTop: "6px",
-                      }}
-                    >
-                      {plan.airline || "N/A"}
-                    </div>
-                  </div>
-                  <div>
-                    <div style={{ display: "flex", flexDirection: "column" }}>
-                      <strong style={{ fontSize: "16px", fontWeight: "600" }}>
-                        Flight Number:
-                      </strong>
-                    </div>
-                    <div
-                      style={{
-                        width: "150px",
-                        borderRadius: "50px",
-                        height: "44px",
-                        backgroundColor: "#ffffff",
-                        border: "1px solid #57B6CC",
-                        marginLeft: "0px",
-                        marginTop: "6px",
-                        paddingLeft: "8px",
-                        paddingTop: "8px",
-                        marginRight: "12px",
-                      }}
-                    >
-                      {plan.outboundFlightNumber || "N/A"}
-                    </div>
-                  </div>
-                  <div>
-                    <div>
-                      <strong style={{ fontSize: "16px", fontWeight: "600" }}>
-                        Date:
-                      </strong>
-                    </div>
-                    <div
-                      style={{
-                        width: "150px",
-                        borderRadius: "50px",
-                        height: "44px",
-                        backgroundColor: "#ffffff",
-                        border: "1px solid #57B6CC",
-                        marginLeft: "0px",
-                        paddingLeft: "8px",
-                        marginTop: "6px",
-                        paddingTop: "8px",
-                      }}
-                    >
-                      {plan.outboundDate
-                        ? new Date(plan.outboundDate).toLocaleDateString(
-                            "en-US",
-                            {
-                              year: "numeric",
-                              month: "long",
-                              day: "numeric",
-                            },
-                          )
-                        : "N/A"}
-                    </div>
+          <div className="flight-display-sections">
+            {/* OUTBOUND */}
+            <section className="flight-display-section">
+              <h4>Outbound:</h4>
+
+              <div className="flight-display-fields">
+                <div className="flight-display-field">
+                  <strong>Airline:</strong>
+                  <div className="flight-display-value">
+                    {plan.airline || "N/A"}
                   </div>
                 </div>
-                <div style={{ display: "flex", marginTop: "12px" }}>
-                  <div style={{ display: "flex", flexDirection: "column" }}>
-                    <div>
-                      <strong
-                        style={{
-                          fontSize: "16px",
-                          fontWeight: "600",
-                          color: "#000000",
-                        }}
-                      >
-                        Departure Time:
-                      </strong>
-                    </div>
-                    <div
-                      style={{
-                        width: "150px",
-                        borderRadius: "50px",
-                        height: "44px",
-                        backgroundColor: "#ffffff",
-                        border: "1px solid #57B6CC",
-                        marginLeft: "0px",
-                        paddingLeft: "8px",
-                        paddingTop: "8px",
-                        marginTop: "6px",
-                        marginRight: "12px",
-                      }}
-                    >
-                      {plan.outboundDepartureTime || "N/A"}
-                    </div>
-                  </div>
-                  <div>
-                    <strong
-                      style={{
-                        fontSize: "16px",
-                        fontWeight: "600",
-                        color: "#000000",
-                      }}
-                    >
-                      Arrival Time:
-                    </strong>
-                    <div
-                      style={{
-                        width: "150px",
-                        borderRadius: "50px",
-                        height: "44px",
-                        backgroundColor: "#ffffff",
-                        border: "1px solid #57B6CC",
-                        marginLeft: "0px",
-                        paddingLeft: "8px",
-                        paddingTop: "8px",
-                        marginTop: "6px",
-                        marginRight: "12px",
-                      }}
-                    >
-                      {plan.outboundArrivalTime || "N/A"}
-                    </div>
-                  </div>
-                  <div style={{ display: "flex" }}>
-                    <Link
-                      to={`/plans/${plan._id}/ticket`}
-                      style={{
-                        backgroundColor: "#d9d9d9",
-                        width: "150px",
-                        marginTop: "22px",
-                        color: "black",
-                        height: "44px",
-                        borderRadius: "50px",
-                        borderWidth: "2px",
-                        borderColor: "#d9d9d9",
-                        display: "flex",
-                        justifyContent: "center",
-                        alignItems: "center",
-                        textDecoration: "none",
-                      }}
-                    >
-                      View Ticket
-                    </Link>
+
+                <div className="flight-display-field">
+                  <strong>Flight Number:</strong>
+                  <div className="flight-display-value">
+                    {plan.outboundFlightNumber || "N/A"}
                   </div>
                 </div>
-              </div>
-            </div>
-            <>
-              <div
-                style={{
-                  marginLeft: "42px",
-                  display: "flex",
-                  flexDirection: "column",
-                }}
-              >
-                <div>
-                  <h4
-                    style={{
-                      fontSize: "18px",
-                      fontWeight: "800",
-                      color: "#1E3769",
-                    }}
+
+                <div className="flight-display-field">
+                  <strong>Date:</strong>
+                  <div className="flight-display-value">
+                    {plan.outboundDate
+                      ? new Date(plan.outboundDate).toLocaleDateString(
+                          "en-US",
+                          {
+                            year: "numeric",
+                            month: "long",
+                            day: "numeric",
+                          },
+                        )
+                      : "N/A"}
+                  </div>
+                </div>
+
+                <div className="flight-display-field">
+                  <strong>Departure Time:</strong>
+                  <div className="flight-display-value">
+                    {plan.outboundDepartureTime || "N/A"}
+                  </div>
+                </div>
+
+                <div className="flight-display-field">
+                  <strong>Arrival Time:</strong>
+                  <div className="flight-display-value">
+                    {plan.outboundArrivalTime || "N/A"}
+                  </div>
+                </div>
+
+                <div className="flight-display-field">
+                  <strong>Ticket:</strong>
+                  <Link
+                    to={`/plans/${plan._id}/ticket`}
+                    className="flight-ticket-link"
                   >
-                    Inbound:
-                  </h4>
-                </div>
-                <div style={{ display: "flex", marginTop: "8px" }}>
-                  <div>
-                    <div style={{ display: "flex" }}>
-                      <div style={{ display: "flex", flexDirection: "column" }}>
-                        <div>
-                          <strong
-                            style={{ fontSize: "16px", fontWeight: "600" }}
-                          >
-                            Airline:
-                          </strong>
-                        </div>
-                        <div
-                          style={{
-                            width: "150px",
-                            borderRadius: "50px",
-                            height: "44px",
-                            backgroundColor: "#ffffff",
-                            border: "1px solid #57B6CC",
-                            marginLeft: "0px",
-                            paddingLeft: "8px",
-                            paddingTop: "8px",
-                            marginRight: "12px",
-                            marginTop: "6px",
-                          }}
-                        >
-                          <div>{plan.airline || "N/A"}</div>
-                        </div>
-                      </div>
-                      <div style={{ display: "flex", flexDirection: "column" }}>
-                        <strong style={{ fontSize: "16px", fontWeight: "600" }}>
-                          Flight Number:
-                        </strong>
-
-                        <div
-                          style={{
-                            width: "150px",
-                            borderRadius: "50px",
-                            height: "44px",
-                            backgroundColor: "#ffffff",
-                            border: "1px solid #57B6CC",
-                            marginLeft: "0px",
-                            paddingLeft: "8px",
-                            paddingTop: "8px",
-                            marginRight: "12px",
-                            marginTop: "6px",
-                          }}
-                        >
-                          {plan.returnFlightNumber || "N/A"}
-                        </div>
-                      </div>
-                      <div>
-                        <div>
-                          <strong
-                            style={{ fontSize: "16px", fontWeight: "600" }}
-                          >
-                            Date:
-                          </strong>
-                        </div>
-                        <div
-                          style={{
-                            width: "150px",
-                            borderRadius: "50px",
-                            height: "44px",
-                            backgroundColor: "#ffffff",
-                            border: "1px solid #57B6CC",
-                            marginLeft: "0px",
-                            paddingLeft: "8px",
-                            paddingTop: "8px",
-                            marginRight: "12px",
-                            marginTop: "6px",
-                          }}
-                        >
-                          {plan.returnDate
-                            ? new Date(plan.returnDate).toLocaleDateString(
-                                "en-US",
-                                {
-                                  year: "numeric",
-                                  month: "long",
-                                  day: "numeric",
-                                },
-                              )
-                            : "N/A"}
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div style={{ display: "flex", marginTop: "12px" }}>
-                  <div style={{ display: "flex", flexDirection: "column" }}>
-                    <div>
-                      <strong style={{ fontSize: "16px", fontWeight: "600" }}>
-                        DepartTime:
-                      </strong>
-                    </div>
-                    <div
-                      style={{
-                        width: "150px",
-                        borderRadius: "50px",
-                        height: "44px",
-                        backgroundColor: "#ffffff",
-                        border: "1px solid #57B6CC",
-                        marginLeft: "0px",
-                        paddingLeft: "8px",
-                        paddingTop: "8px",
-                        marginRight: "12px",
-                        marginTop: "6px",
-                      }}
-                    >
-                      {plan.returnDepartureTime || "N/A"}
-                    </div>
-                  </div>
-                  <div>
-                    <strong style={{ fontSize: "16px", fontWeight: "600" }}>
-                      Arrival Time:
-                    </strong>
-                    <div
-                      style={{
-                        width: "150px",
-                        borderRadius: "50px",
-                        height: "44px",
-                        backgroundColor: "#ffffff",
-                        border: "1px solid #57B6CC",
-                        marginLeft: "0px",
-                        paddingLeft: "8px",
-                        paddingTop: "8px",
-                        marginRight: "12px",
-                        marginTop: "6px",
-                      }}
-                    >
-                      {plan.returnArrivalTime || "N/A"}
-                    </div>
-                  </div>
-                  <div style={{ display: "flex" }}>
-                    <Link
-                      to={`/plans/${plan._id}/ticket`}
-                      style={{
-                        backgroundColor: "#d9d9d9",
-                        width: "150px",
-                        marginTop: "18px",
-                        color: "black",
-                        height: "44px",
-                        borderRadius: "50px",
-                        borderWidth: "2px",
-                        borderColor: "#d9d9d9",
-                        display: "flex",
-                        justifyContent: "center",
-                        alignItems: "center",
-                        textDecoration: "none",
-                      }}
-                    >
-                      View Ticket
-                    </Link>
-                  </div>
+                    View Ticket
+                  </Link>
                 </div>
               </div>
-            </>
+            </section>
+
+            {/* INBOUND */}
+            <section className="flight-display-section">
+              <h4>Inbound:</h4>
+
+              <div className="flight-display-fields">
+                <div className="flight-display-field">
+                  <strong>Airline:</strong>
+                  <div className="flight-display-value">
+                    {plan.airline || "N/A"}
+                  </div>
+                </div>
+
+                <div className="flight-display-field">
+                  <strong>Flight Number:</strong>
+                  <div className="flight-display-value">
+                    {plan.returnFlightNumber || "N/A"}
+                  </div>
+                </div>
+
+                <div className="flight-display-field">
+                  <strong>Date:</strong>
+                  <div className="flight-display-value">
+                    {plan.returnDate
+                      ? new Date(plan.returnDate).toLocaleDateString("en-US", {
+                          year: "numeric",
+                          month: "long",
+                          day: "numeric",
+                        })
+                      : "N/A"}
+                  </div>
+                </div>
+
+                <div className="flight-display-field">
+                  <strong>Departure Time:</strong>
+                  <div className="flight-display-value">
+                    {plan.returnDepartureTime || "N/A"}
+                  </div>
+                </div>
+
+                <div className="flight-display-field">
+                  <strong>Arrival Time:</strong>
+                  <div className="flight-display-value">
+                    {plan.returnArrivalTime || "N/A"}
+                  </div>
+                </div>
+
+                <div className="flight-display-field">
+                  <strong>Ticket:</strong>
+                  <Link
+                    to={`/plans/${plan._id}/ticket`}
+                    className="flight-ticket-link"
+                  >
+                    View Ticket
+                  </Link>
+                </div>
+              </div>
+            </section>
           </div>
+
           {!plan.airline &&
             !plan.outboundFlightNumber &&
             !plan.outboundDate &&
             !plan.returnFlightNumber && <p>No flight details entered yet.</p>}
+
           <button
             onClick={() => setShowForm(true)}
             style={{

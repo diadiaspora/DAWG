@@ -1,3 +1,4 @@
+
 .planBox {
   display: flex;
   flex-direction: column;
@@ -8,7 +9,6 @@
   padding-bottom: 12px;
   border-radius: 20px;
 }
-
 
 .show-plan-page {
   width: 100%;
@@ -71,13 +71,49 @@
   gap: 20px;
 }
 
-/* Responsive */
+/* Mobile separator hidden by default */
+.seperator-mobile {
+  display: none;
+}
+
+/* Mobile adjustments */
 @media (max-width: 768px) {
   .show-plan-hero {
     height: 240px;
   }
 
   .show-plan-content {
+    width: 100%;
     max-width: calc(100% - 24px);
+    margin: 16px auto;
+    box-sizing: border-box;
+  }
+
+  .show-plan-forms {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .show-plan-forms > div {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  .seperator {
+    display: none;
+  }
+
+  .seperator-mobile {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    text-align: center;
+    color: #1e3769;
+    font-weight: 700;
+    font-size: 17px;
+    padding: 0 12px;
+    margin-bottom: 16px;
   }
 }

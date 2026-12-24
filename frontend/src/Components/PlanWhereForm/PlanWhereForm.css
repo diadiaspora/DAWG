@@ -1,9 +1,10 @@
 
 @import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap");
 
-/* MAIN FORM */
-.planWhere {
+/* MAIN WRAPPER */
+.plan-where-wrapper {
   width: 100%;
+  max-width: 100%;
   box-sizing: border-box;
   font-family: "Manrope", sans-serif;
   font-size: 14px;
@@ -12,7 +13,7 @@
   padding: 0;
 }
 
-/* FORM LAYOUT */
+/* DESKTOP TWO-COLUMN LAYOUT */
 .planWhereFormContainer {
   display: grid;
   grid-template-columns: minmax(0, 746px) minmax(0, 310px);
@@ -24,126 +25,128 @@
   box-sizing: border-box;
 }
 
-/* FORM CARD */
-.planWhereForm {
-  width: 100%;
-  padding: 24px;
-  border: 1px solid #d3d3d3;
-  border-radius: 50px;
-  background-color: #ffffff;
-  box-shadow: 1px 2px 20px rgba(129, 129, 129, 0.2);
+.plan-where-layout > * {
+  min-width: 0;
   box-sizing: border-box;
 }
 
-/* FORM HEADING */
-.planWhereForm h3,
-.planWhereForm h4,
-.planWhereForm .form-heading {
+/* OPEN FORM CARD */
+.plan-where-form {
+  width: 100%;
+  min-width: 0;
+  min-height: 377px;
+  box-sizing: border-box;
+  padding: 24px !important;
+  border: 1px solid #d3d3d3;
+  border-radius: 50px;
+  background-color: #f4f5f5;
+  box-shadow: 1px 2px 20px rgba(129, 129, 129, 0.2);
+  font-family: "Manrope", sans-serif;
+}
+
+.plan-where-form-heading {
   color: #1e3769;
   font-size: 17px;
   font-weight: 800;
-  margin-top: 0;
-  margin-bottom: 18px;
+  margin: 0 0 18px;
 }
 
-/* FORM ROW */
-.planWhereDateRow {
+/* CHECK-IN, CHECK-OUT, RECEIPT */
+.stay-date-fields {
   display: flex;
   align-items: flex-end;
   flex-wrap: wrap;
   gap: 16px;
   width: 100%;
-  margin-bottom: 20px;
+  min-width: 0;
+  box-sizing: border-box;
+  margin-bottom: 18px;
 }
 
-/* FORM FIELDS */
-.planWhereField {
+.stay-field {
   display: flex;
+  flex: 1 1 180px;
   flex-direction: column;
   gap: 7px;
   min-width: 0;
+  box-sizing: border-box;
 }
 
-.planWhereField label {
+.stay-field label,
+.stay-address-field label {
   color: #1e3769;
-  font-family: "Manrope", sans-serif;
   font-size: 14px;
   font-weight: 700;
 }
 
-/* INPUTS */
-.planWhereField input,
-.planWhereField textarea {
-  box-sizing: border-box;
+.stay-field input {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   height: 54px;
+  padding: 0 14px;
+  box-sizing: border-box;
   border: 1px solid #d3d3d3;
   border-radius: 50px;
-  background-color: #f9f9f9;
-  padding: 0 14px;
+  background-color: #ffffff;
+  color: #1e3769;
   font-family: "Manrope", sans-serif;
   font-size: 14px;
-  color: #1e3769;
 }
 
-.planWhereField input[type="date"] {
-  width: 100%;
-  min-width: 0;
-}
-
-.planWhereField textarea {
-  height: auto;
-  min-height: 110px;
+.stay-field input[type="file"] {
+  height: 54px;
   padding: 14px;
-  border-radius: 25px;
-  resize: vertical;
-}
-
-/* FILE INPUT */
-.planWhereField input[type="file"] {
-  height: auto;
-  min-height: 54px;
-  padding: 14px;
-  border-radius: 50px;
   font-size: 12px;
 }
 
-/* ADDRESS FIELD */
-.planWhereAddress {
+.stay-field input[type="date"] {
+  color-scheme: light;
+}
+
+/* ADDRESS */
+.stay-address-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
   width: 100%;
-  margin-top: 8px;
+  min-width: 0;
+  box-sizing: border-box;
 }
 
-/* REMOVE DEFAULT BROWSER FOCUS STYLING */
-.planWhere input:focus,
-.planWhere input:focus-visible,
-.planWhere textarea:focus,
-.planWhere textarea:focus-visible,
-.planWhere select:focus,
-.planWhere select:focus-visible {
-  outline: none !important;
-  outline-offset: 0 !important;
-  box-shadow: none !important;
-  border: 1px solid #57b6cc !important;
+.stay-address-field textarea {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 100px;
+  padding: 14px;
+  box-sizing: border-box;
+  border: 1px solid #d3d3d3;
+  border-radius: 25px;
+  background-color: #ffffff;
+  color: #1e3769;
+  font-family: "Manrope", sans-serif;
+  font-size: 14px;
+  resize: vertical;
 }
 
-/* PREVENT DEFAULT CHROME AUTOFILL HIGHLIGHT */
-.planWhere input:-webkit-autofill,
-.planWhere input:-webkit-autofill:focus {
-  -webkit-box-shadow: 0 0 0 1000px #f9f9f9 inset !important;
-  -webkit-text-fill-color: #1e3769 !important;
-}
-
-/* SUBMIT BUTTON */
-.planWhereSubmit {
+/* UPDATE BUTTON */
+.stay-update-container {
   display: flex;
   justify-content: flex-end;
+  width: 100%;
   margin-top: 18px;
 }
 
-.planWhereSubmit button {
+.stay-update-button,
+.stay-edit-button {
+  display: block;
   width: 100%;
   max-width: 250px;
-  height: 54px;
+  min-height: 54px;
+  box-sizing: border-box;
   border: 1px solid #1e3769;
   border-radius: 50px;
   background-color: #1e3769;
@@ -155,219 +158,261 @@
   transition: background-color 0.2s ease;
 }
 
-.planWhereSubmit button:hover {
+.stay-update-button:hover,
+.stay-edit-button:hover {
   background-color: #57b6cc;
   border-color: #57b6cc;
   color: #1e3769;
 }
 
 /* ERROR */
-.planWhere .error {
+.plan-where-form .error {
   color: #b42318;
   font-size: 13px;
   margin-top: 12px;
 }
 
-/* SAVED DETAILS CARD */
-.planWhereCard {
+/* WEATHER / MOTEL COLUMN */
+.plan-where-weather {
   width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+/* SAVED DETAILS CARD */
+.stay-display-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 18px;
+  width: 100%;
+  min-width: 0;
   min-height: 377px;
-  padding: 0px;
+  padding: 24px !important;
+  box-sizing: border-box;
   border: 1px solid #d3d3d3;
   border-radius: 50px;
   background-color: #ffffff;
   box-shadow: 1px 2px 20px rgba(129, 129, 129, 0.2);
-  box-sizing: border-box;
 }
 
-/* SAVED DETAILS */
-.planWhereCard h4 {
+.stay-display-heading {
+  margin: 0;
   color: #1e3769;
-  font-family: "Manrope", sans-serif;
   font-size: 17px;
   font-weight: 800;
 }
 
-.planWhereCard strong {
+.stay-display-dates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.stay-display-field {
+  display: flex;
+  flex: 1 1 180px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 7px;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.stay-display-field strong,
+.stay-display-address strong {
   color: #1e3769;
   font-size: 14px;
 }
 
-/* SAVED DETAILS VALUES */
-.planWhereCard .saved-value {
-  background-color: #f9f9f9;
+.stay-display-value,
+.stay-receipt-link,
+.stay-no-receipt,
+.stay-address-value {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 12px;
+  box-sizing: border-box;
   border: 1px solid #d3d3d3;
   border-radius: 25px;
-  padding: 12px;
-  min-height: 44px;
-  box-sizing: border-box;
+  background-color: #f9f9f9;
   color: #1e3769;
   font-size: 14px;
   overflow-wrap: anywhere;
 }
 
-/* EDIT BUTTON */
-.planWhereCard button {
-  width: 100%;
-  height: 54px;
-  border-radius: 50px;
-  border: none;
-  background-color: #1e3769;
-  color: #ffffff;
-  font-family: "Manrope", sans-serif;
-  font-weight: 700;
-  cursor: pointer;
+.stay-receipt-link {
+  text-decoration: none;
 }
 
-.planWhereCard button:hover {
-  background-color: #57b6cc;
+.stay-receipt-link:hover {
+  border-color: #57b6cc;
   color: #1e3769;
+}
+
+.stay-display-address {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.stay-edit-button {
+  align-self: flex-end;
+}
+
+/* INPUT FOCUS */
+.plan-where-wrapper input:focus,
+.plan-where-wrapper input:focus-visible,
+.plan-where-wrapper textarea:focus,
+.plan-where-wrapper textarea:focus-visible {
+  outline: none;
+  box-shadow: none;
+  border-color: #57b6cc;
+}
+
+.plan-where-wrapper input:-webkit-autofill,
+.plan-where-wrapper input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px #ffffff inset;
+  -webkit-text-fill-color: #1e3769;
 }
 
 /* MOBILE */
-@media (max-width: 900px) {
+@media (max-width: 768px) {
   .planWhereFormContainer {
-    grid-template-columns: 1fr;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
     width: 100%;
-    padding: 0 16px;
+    max-width: 100%;
+    gap: 16px;
+    margin: 16px 0 20px;
+    padding: 0;
+    box-sizing: border-box;
   }
 
-  .planWhereDateRow {
-    flex-wrap: wrap;
+  .planWhereFormContainer > * {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
   }
-}
 
-@media (max-width: 600px) {
-  .planWhereForm {
-    padding: 20px;
+  /* OPEN FORM */
+  .plan-where-form {
+    width: 100%;
+    max-width: 100%;
+    height: auto !important;
+    min-height: 0;
+    padding: 20px !important;
     border-radius: 30px;
+    overflow: hidden;
   }
 
-  .planWhereDateRow {
+  .stay-date-fields {
+    display: flex;
     flex-direction: column;
     align-items: stretch;
-  }
-
-  .planWhereField {
+    gap: 14px;
     width: 100%;
   }
 
-  .planWhereSubmit {
-    justify-content: center;
+  .stay-field,
+  .stay-receipt-field {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
   }
 
-  .planWhereSubmit button {
+  .stay-field input,
+  .stay-field input[type="date"],
+  .stay-field input[type="file"] {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  .stay-address-field,
+  .stay-address-field textarea {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  .stay-update-container {
+    width: 100%;
+    justify-content: stretch;
+  }
+
+  .stay-update-button {
+    width: 100%;
     max-width: 100%;
   }
 
-  .planWhereCard {
-    padding: 20px;
+  /* SAVED DETAILS */
+  .stay-display-card {
+    width: 100%;
+    max-width: 100%;
+    min-height: 0;
+    padding: 20px !important;
     border-radius: 30px;
+    gap: 16px;
+    overflow: hidden;
   }
-}
 
-/* REMOVE DEFAULT BROWSER FOCUS STYLING */
-.planWhere input:focus,
-.planWhere input:focus-visible,
-.planWhere textarea:focus,
-.planWhere textarea:focus-visible,
-.planWhere select:focus,
-.planWhere select:focus-visible {
-  outline: none !important;
-  outline-offset: 0 !important;
-  box-shadow: none !important;
-  border: 1px solid #57b6cc !important;
-}
+  .stay-display-dates {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+  }
 
-/* PREVENT DEFAULT CHROME AUTOFILL HIGHLIGHT */
-.planWhere input:-webkit-autofill,
-.planWhere input:-webkit-autofill:focus {
-  -webkit-box-shadow: 0 0 0 1000px #f9f9f9 inset !important;
-  -webkit-text-fill-color: #1e3769 !important;
-}
+  .stay-display-field {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
 
-/* FORCE REMOVE BLUE FOCUS BORDER */
-.planWhere input,
-.planWhere textarea,
-.planWhere select {
-  -webkit-appearance: none !important;
-  appearance: none !important;
-  outline: 0 !important;
-  box-shadow: none !important;
-}
+  .stay-display-value,
+  .stay-receipt-link,
+  .stay-no-receipt,
+  .stay-address-value {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
 
-.planWhere input:focus,
-.planWhere input:focus-visible,
-.planWhere input:active,
-.planWhere textarea:focus,
-.planWhere textarea:focus-visible,
-.planWhere select:focus,
-.planWhere select:focus-visible {
-  outline: 0 !important;
-  outline-offset: 0 !important;
-  box-shadow: none !important;
-  border: 1px solid #d3d3d3 !important;
-}
+  .stay-display-address {
+    width: 100%;
+    max-width: 100%;
+  }
 
-/* DATE INPUT */
-.planWhere input[type="date"] {
-  color-scheme: light;
-}
+  .stay-edit-button {
+    align-self: stretch;
+    width: 100%;
+    max-width: 100%;
+  }
 
-/* CHECK-IN AND CHECK-OUT: FORCE CONSISTENT BORDER */
-#checkIn,
-#checkOut {
-  appearance: none !important;
-  -webkit-appearance: none !important;
-  outline: none !important;
-  box-shadow: none !important;
-  border: 1px solid #d3d3d3 !important;
-  background-color: #ffffff !important;
-}
-
-/* REMOVE BLUE FOCUS STATE */
-#checkIn:focus,
-#checkIn:focus-visible,
-#checkOut:focus,
-#checkOut:focus-visible {
-  outline: none !important;
-  outline-offset: 0 !important;
-  box-shadow: none !important;
-  border: 1px solid #d3d3d3 !important;
-}
-
-/* ADDRESS TEXTAREA */
-#address,
-#address:focus,
-#address:focus-visible {
-  outline: none !important;
-  box-shadow: none !important;
-  border: 1px solid #57B6CC !important;
-}
-
-/* DATE INPUTS */
-.planWhereFormContainer input[type="date"] {
-  box-sizing: border-box !important;
-  border: 1px solid #d3d3d3 !important;
-  border-radius: 50px !important;
-  outline: none !important;
-  box-shadow: none !important;
-  background-color: #ffffff !important;
-  font-family: "Manrope", sans-serif;
-  color: #1e3769;
-}
-
-/* DATE INPUT FOCUS */
-.planWhereFormContainer input[type="date"]:focus,
-.planWhereFormContainer input[type="date"]:focus-visible,
-.planWhereFormContainer input[type="date"]:active {
-  border: 1px solid #57b6cc !important;
-  outline: none !important;
-  outline-offset: 0 !important;
-  box-shadow: none !important;
-}
-
-/* DATE PICKER INDICATOR */
-.planWhereFormContainer input[type="date"]::-webkit-calendar-picker-indicator {
-  cursor: pointer;
+  /* WEATHER CARD */
+  .plan-where-weather {
+   display: none;
+  }
 }
