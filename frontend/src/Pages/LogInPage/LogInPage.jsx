@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useLayoutEffect, useRef } from "react";
 import { useSearchParams } from "react-router-dom";
 import * as authService from "../../services/authService";
 import GoogleSignInButton from "../../Components/GoogleSignInButton/GoogleSignInButton";
@@ -9,6 +9,40 @@ export default function LogInPage({ setUser }) {
   const [errorMsg, setErrorMsg] = useState("");
   const [successMsg, setSuccessMsg] = useState("");
   const [searchParams] = useSearchParams();
+  const cardRef = useRef(null);
+
+  useLayoutEffect(() => {
+    const section = cardRef.current?.closest("section");
+    if (!section) return;
+
+    const prev = {
+      display: section.style.display,
+      justifyContent: section.style.justifyContent,
+      alignItems: section.style.alignItems,
+      padding: section.style.padding,
+      width: section.style.width,
+      maxWidth: section.style.maxWidth,
+      minWidth: section.style.minWidth,
+    };
+
+    section.style.display = "block";
+    section.style.justifyContent = "initial";
+    section.style.alignItems = "initial";
+    section.style.padding = "0 16px";
+    section.style.width = "100%";
+    section.style.maxWidth = "100%";
+    section.style.minWidth = "0";
+
+    return () => {
+      section.style.display = prev.display;
+      section.style.justifyContent = prev.justifyContent;
+      section.style.alignItems = prev.alignItems;
+      section.style.padding = prev.padding;
+      section.style.width = prev.width;
+      section.style.maxWidth = prev.maxWidth;
+      section.style.minWidth = prev.minWidth;
+    };
+  }, []);
 
   useEffect(() => {
     if (searchParams.get("verified") === "true") {
@@ -41,6 +75,7 @@ export default function LogInPage({ setUser }) {
   return (
     <div className="screen">
       <div
+        ref={cardRef}
         style={{
           borderStyle: "solid",
           borderWidth: "1px",
@@ -49,7 +84,8 @@ export default function LogInPage({ setUser }) {
           padding: "24px",
           maxWidth: "400px",
           width: "100%",
-          height: "100%",
+          margin: "0 auto",
+          boxSizing: "border-box",
         }}
         className="login"
       >
@@ -127,9 +163,8 @@ export default function LogInPage({ setUser }) {
           <GoogleSignInButton setUser={setUser} />
         </div>
         <div className="signup-prompt">
-  Don't have an account?{" "}
-  <a href="/signup">Sign up</a>
-</div>
+          Don't have an account? <a href="/signup">Sign up</a>
+        </div>
       </div>
     </div>
   );
