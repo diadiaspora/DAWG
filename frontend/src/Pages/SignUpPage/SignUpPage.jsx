@@ -40,22 +40,10 @@ export default function SignUpPage({ setUser }) {
   const disable = formData.password !== formData.confirm || loading;
 
   return (
-    <div className="">
+    <div className="frame">
       <div style={{ display: "flex" }}></div>
 
-      <div
-        style={{
-          borderStyle: "solid",
-          borderWidth: "1px",
-          borderColor: "#d3d3d3",
-          borderRadius: "50px",
-          padding: "24px",
-          maxWidth: "400px",
-          width: "100%",
-          height: "100%",
-        }}
-        className="signup"
-      >
+      <div className="signup">
         <h2
           style={{
             marginBottom: "12px",

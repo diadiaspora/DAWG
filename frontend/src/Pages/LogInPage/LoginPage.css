@@ -1,77 +1,160 @@
-.input-field {
-  width: 100%;
+
+/* Page container */
+.frame {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  width: 400px;
+  min-width: 0;
+  max-width: 100%;
+  padding: 0 16px;
+  margin: 24px auto;
+  box-sizing: border-box;
+}
+
+/* Login card */
+.login {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 400px;
+  width: 400px;
   max-width: 400px;
+  min-width: 0;
+  margin: 0 auto;
+  padding: 24px;
+  box-sizing: border-box;
+  border: 1px solid #d3d3d3;
+  border-radius: 50px;
+  background-color: #ffffff;
+  box-shadow: 1px 2px 20px rgba(129, 129, 129, 0.2);
+}
+
+/* Heading */
+.login-heading {
+  margin: 0 0 12px;
+  font-family: "Manrope", sans-serif;
+  font-weight: 800;
+  font-size: 18px;
+  text-align: center;
+}
+
+/* Form */
+.login form {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* Labels */
+.label {
+  display: block;
+  margin-top: 18px;
+  margin-bottom: 6px;
+  font-family: "Manrope", sans-serif;
+  font-size: 14px !important;
+}
+
+.login-password-label {
+  margin-top: 16px;
+}
+
+/* Inputs */
+.input-field {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
   height: 44px;
+  padding: 0 14px;
   box-sizing: border-box;
   border: 2px solid #e9e9e9;
-  background-color: white;
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  border-radius: 50px;
+  background-color: #ffffff;
   appearance: none;
   -webkit-appearance: none;
   outline: none;
   box-shadow: none;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .input-field:focus {
   border-color: #4aa692;
   box-shadow: 0 0 0 2px rgba(74, 166, 146, 0.4);
-  outline: none;
 }
 
-.signup-page {
+/* Login button */
+.login-button {
+  display: block;
   width: 100%;
-  box-sizing: border-box;
-  padding: 24px 16px 0;
-}
-
-.signup {
-  width: 100%;
-  max-width: 400px;
-  margin: 0 auto;
-  box-sizing: border-box;
-  overflow: hidden;
-  box-shadow: 1px 2px 20px rgba(129, 129, 129, 0.2);
-}
-
-.signup,
-.signup form,
-.signup input,
-.signup button {
-  box-sizing: border-box;
-  max-width: 100%;
-}
-
-.signup > * {
   min-width: 0;
   max-width: 100%;
+  height: 44px;
+  margin-top: 42px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 50px;
+  background-color: #1E3769;
+  color: #ffffff;
+  box-sizing: border-box;
+  cursor: pointer;
 }
 
-/* Keep Google's button inside the card without touching other pages */
-.signup .S9gUrf-YoZ4jf,
-.signup .S9gUrf-YoZ4jf > div,
-.signup .nsm7Bb-HzV7m-LgbsSe {
-  max-width: 100% !important;
-  min-width: 0 !important;
+/* Status messages */
+.login-success,
+.login-error {
+  margin: 0 0 16px;
+  overflow-wrap: anywhere;
+}
+
+.login-success {
+  color: green;
+}
+
+.login-error {
+  color: red;
+}
+
+/* Divider */
+.login-divider {
+  width: 100%;
+  margin-top: 16px;
   box-sizing: border-box;
 }
 
-.signup iframe[src*="accounts.google.com/gsi"] {
+/* Google Sign-In */
+.login-google {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.login .S9gUrf-YoZ4jf,
+.login .S9gUrf-YoZ4jf > div,
+.login .nsm7Bb-HzV7m-LgbsSe {
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+
+.login iframe[src*="accounts.google.com/gsi"] {
   max-width: 100% !important;
 }
 
-.label {
-  font-size: 14px !important;
-  font-family: "Manrope", sans-serif;
-  margin-top: 18px;
-  margin-bottom: 6px;
-}
-
+/* Signup prompt */
 .signup-prompt {
-  text-align: center;
   margin-top: 20px;
   font-family: "Manrope", sans-serif;
   font-size: 14px;
-  color: #333;
+  text-align: center;
+  color: #333333;
+  overflow-wrap: anywhere;
 }
 
 .signup-prompt a {
@@ -85,13 +168,21 @@
   text-decoration: underline;
 }
 
+/* Mobile */
 @media (max-width: 480px) {
-  .signup-page {
-    padding: 16px 16px 0;
+  .frame {
+    width: 100%;
+    padding: 0 16px;
+    margin: 80px auto;
+    margin-bottom: 150px;
   }
 
-  .signup {
-    padding: 20px 16px !important;
+  .login {
+    flex: 0 1 400px;
+    width: 100%;
+    max-width: 400px;
+    min-width: 0;
+    padding: 20px 16px;
   }
 
   .dogmoney,
