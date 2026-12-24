@@ -414,47 +414,29 @@ export default function PlanFlightForm({ plan, setPlan }) {
           {errorMsg && <p className="error">{errorMsg}</p>}
         </form>
       ) : (
-        <div
-          className="planFlightCard"
-          style={{
-            marginLeft: "0px",
-            marginRight: "0px",
-            backgroundColor: "#ffffff",
-            width: "1080px",
-            borderRadius: "50px",
-            padding: "4vmin",
-            display: "flex",
-            flexDirection: "column",
-            gap: "1.5vmin",
-            marginTop: "24px",
-            borderStyle: "solid",
-            borderWidth: "1px",
-            borderColor: "#d9d9d9",
-            boxShadow: "0 4px 8px rgba(0, 0, 0, 0.2)",
-          }}
-        >
+        <div className="plan-flight-card">
           <div className="flight-display-sections">
             {/* OUTBOUND */}
             <section className="flight-display-section">
-              <h4>Outbound:</h4>
+              <h2>Outbound</h2>
 
-              <div className="flight-display-fields">
+              <div className="flight-display-grid">
                 <div className="flight-display-field">
-                  <strong>Airline:</strong>
+                  <strong>Airline</strong>
                   <div className="flight-display-value">
                     {plan.airline || "N/A"}
                   </div>
                 </div>
 
                 <div className="flight-display-field">
-                  <strong>Flight Number:</strong>
+                  <strong>Flight Number</strong>
                   <div className="flight-display-value">
                     {plan.outboundFlightNumber || "N/A"}
                   </div>
                 </div>
 
                 <div className="flight-display-field">
-                  <strong>Date:</strong>
+                  <strong>Date</strong>
                   <div className="flight-display-value">
                     {plan.outboundDate
                       ? new Date(plan.outboundDate).toLocaleDateString(
@@ -470,52 +452,58 @@ export default function PlanFlightForm({ plan, setPlan }) {
                 </div>
 
                 <div className="flight-display-field">
-                  <strong>Departure Time:</strong>
+                  <strong>Departure Time</strong>
                   <div className="flight-display-value">
                     {plan.outboundDepartureTime || "N/A"}
                   </div>
                 </div>
 
                 <div className="flight-display-field">
-                  <strong>Arrival Time:</strong>
+                  <strong>Arrival Time</strong>
                   <div className="flight-display-value">
                     {plan.outboundArrivalTime || "N/A"}
                   </div>
                 </div>
 
                 <div className="flight-display-field">
-                  <strong>Ticket:</strong>
-                  <Link
-                    to={`/plans/${plan._id}/ticket`}
-                    className="flight-ticket-link"
-                  >
-                    View Ticket
-                  </Link>
+                  <strong>Ticket</strong>
+                  <div className="flight-display-value">
+                    {plan.ticket ? (
+                      <Link
+                        to={`/plans/${plan._id}/ticket`}
+                        className="flight-ticket-link"
+                      >
+                        View Ticket
+                      </Link>
+                    ) : (
+                      "No receipt uploaded"
+                    )}
+                  </div>
                 </div>
               </div>
             </section>
 
             {/* INBOUND */}
             <section className="flight-display-section">
-              <h4>Inbound:</h4>
+              <h2>Inbound</h2>
 
-              <div className="flight-display-fields">
+              <div className="flight-display-grid">
                 <div className="flight-display-field">
-                  <strong>Airline:</strong>
+                  <strong>Airline</strong>
                   <div className="flight-display-value">
                     {plan.airline || "N/A"}
                   </div>
                 </div>
 
                 <div className="flight-display-field">
-                  <strong>Flight Number:</strong>
+                  <strong>Flight Number</strong>
                   <div className="flight-display-value">
                     {plan.returnFlightNumber || "N/A"}
                   </div>
                 </div>
 
                 <div className="flight-display-field">
-                  <strong>Date:</strong>
+                  <strong>Date</strong>
                   <div className="flight-display-value">
                     {plan.returnDate
                       ? new Date(plan.returnDate).toLocaleDateString("en-US", {
@@ -528,47 +516,42 @@ export default function PlanFlightForm({ plan, setPlan }) {
                 </div>
 
                 <div className="flight-display-field">
-                  <strong>Departure Time:</strong>
+                  <strong>Departure Time</strong>
                   <div className="flight-display-value">
                     {plan.returnDepartureTime || "N/A"}
                   </div>
                 </div>
 
                 <div className="flight-display-field">
-                  <strong>Arrival Time:</strong>
+                  <strong>Arrival Time</strong>
                   <div className="flight-display-value">
                     {plan.returnArrivalTime || "N/A"}
                   </div>
                 </div>
 
                 <div className="flight-display-field">
-                  <strong>Ticket:</strong>
-                  <Link
-                    to={`/plans/${plan._id}/ticket`}
-                    className="flight-ticket-link"
-                  >
-                    View Ticket
-                  </Link>
+                  <strong>Ticket</strong>
+                  <div className="flight-display-value">
+                    {plan.ticket ? (
+                      <Link
+                        to={`/plans/${plan._id}/ticket`}
+                        className="flight-ticket-link"
+                      >
+                        View Ticket
+                      </Link>
+                    ) : (
+                      "No receipt uploaded"
+                    )}
+                  </div>
                 </div>
               </div>
             </section>
           </div>
 
-          {!plan.airline &&
-            !plan.outboundFlightNumber &&
-            !plan.outboundDate &&
-            !plan.returnFlightNumber && <p>No flight details entered yet.</p>}
-
           <button
+            type="button"
+            className="plan-flight-edit-button"
             onClick={() => setShowForm(true)}
-            style={{
-              height: "44px",
-              backgroundColor: "#1E3769",
-              borderWidth: "2px",
-              borderColor: "#1E3769",
-              borderRadius: "50px",
-              fontSize: "18px",
-            }}
           >
             Edit
           </button>

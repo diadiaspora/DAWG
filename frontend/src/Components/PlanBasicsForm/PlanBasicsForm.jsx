@@ -670,8 +670,14 @@ export default function PlanBasicsForm({ user, setUser }) {
                 "Create Plan"
               ) : (
                 <>
-                  <Link to="/login">Sign in</Link> or{" "}
-                  <Link to="/signup">Sign up</Link> to create a plan
+                  <Link to="/login" className="plan-auth-link">
+                    Sign in
+                  </Link>{" "}
+                  or{" "}
+                  <Link to="/signup" className="plan-auth-link">
+                    Sign up
+                  </Link>{" "}
+                  to create a plan
                 </>
               )}
             </button>
