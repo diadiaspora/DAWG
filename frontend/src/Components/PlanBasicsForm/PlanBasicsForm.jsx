@@ -666,7 +666,14 @@ export default function PlanBasicsForm({ user, setUser }) {
                 borderRadius: "50px",
               }}
             >
-              {user ? "Create Plan" : "Sign in or sign up to create a plan"}
+              {user ? (
+                "Create Plan"
+              ) : (
+                <>
+                  <Link to="/login">Sign in</Link> or{" "}
+                  <Link to="/signup">Sign up</Link> to create a plan
+                </>
+              )}
             </button>
           </div>
         </form>
