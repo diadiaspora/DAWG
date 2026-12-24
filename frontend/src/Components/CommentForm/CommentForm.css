@@ -87,3 +87,8 @@
 .commdiv {
   margin-bottom: -12px;
 }
+
+.texta {
+  font-size: 16px !important;
+  -webkit-text-size-adjust: 100%;
+}

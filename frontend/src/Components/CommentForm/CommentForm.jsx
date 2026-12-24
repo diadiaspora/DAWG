@@ -1,10 +1,9 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import "./CommentForm.css";
 
 const CommentForm = ({ handleAddComment, parentId = null, onCancel }) => {
   const [formData, setFormData] = useState({ text: "" });
   const [isMobile, setIsMobile] = useState(false);
-  const textareaRef = useRef(null);
 
   useEffect(() => {
     const checkMobile = () => setIsMobile(window.innerWidth <= 480);
@@ -19,9 +18,6 @@ const CommentForm = ({ handleAddComment, parentId = null, onCancel }) => {
 
   const handleSubmit = (evt) => {
     evt.preventDefault();
-
-    textareaRef.current?.blur();
-
     const dataToSend = { ...formData };
     if (parentId) dataToSend.parentId = parentId;
     handleAddComment(dataToSend);
@@ -38,17 +34,24 @@ const CommentForm = ({ handleAddComment, parentId = null, onCancel }) => {
         <label htmlFor="text-input" hidden>
           Comment
         </label>
-        <div className="commdiv">
+        <div
+          className="commdiv"
+     
+        >
           <textarea
-            ref={textareaRef}
             className="texta"
             required
             name="text"
             id="text-input"
             value={formData.text}
             onChange={handleChange}
+    
           />
-          <button type="submit" className="comment-btn">
+          <button
+            type="submit"
+            className="comment-btn"
+        
+          >
             {parentId ? "Reply" : "Comment"}
           </button>
         </div>
