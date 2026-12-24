@@ -479,3 +479,38 @@ margin-top: 24px;
 
   
 }
+
+/* MOBILE DATE INPUT */
+@media (max-width: 768px) {
+  .plan-date-row {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    margin-bottom: 18px;
+  }
+
+  .plan-date-field {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  .plan-date-input {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    height: 54px;
+    box-sizing: border-box;
+    padding: 0 14px;
+    font-size: 16px;
+    border: 1px solid #d3d3d3;
+    border-radius: 50px;
+    background-color: #f9f9f9;
+  }
+}
