@@ -16,12 +16,16 @@ const [selectedCategory, setSelectedCategory] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState("");
   const [sort, setSort] = useState("newest");
   
-useEffect(() => {
-  const timer = setTimeout(() => {
-    if (observer.current) {
-      observer.current.disconnect();
-    }
+const isInitialSearch = useRef(true);
 
+useEffect(() => {
+  if (isInitialSearch.current) {
+    isInitialSearch.current = false;
+    return;
+  }
+
+  const timer = setTimeout(() => {
+    if (observer.current) observer.current.disconnect();
     setHoots([]);
     setPage(1);
     setHasMore(true);
@@ -30,7 +34,6 @@ useEffect(() => {
 
   return () => clearTimeout(timer);
 }, [search]);
-
   
   useEffect(() => {
     const fetchCategories = async () => {
