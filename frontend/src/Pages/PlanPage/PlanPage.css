@@ -26,6 +26,10 @@
 .seperator-mobilez {
   display: none;
 }
+
+  .seperator-mobilezz {
+  display: none;
+}
  
 /* Tablet and mobile */
 @media (max-width: 768px) {
@@ -116,7 +120,7 @@
     box-sizing: border-box;
   }
 
-  .seperator-mobilez {
+  .seperator-mobilezz {
   display: block;
 }
 }
