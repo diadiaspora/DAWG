@@ -1,74 +1,75 @@
-import { useContext } from "react";
-import { CartContext } from "../../context/CartContext";
+import { useStoreCart } from "../../context/StoreCartContext";
 import { useNavigate } from "react-router-dom";
-import { FaCircleMinus } from "react-icons/fa6";
-import { FaCirclePlus } from "react-icons/fa6";
+import { FaCircleMinus, FaCirclePlus } from "react-icons/fa6";
 import "./Cart.css";
 
-export default function CartPage() {
-  const { checkout, loading, updateLineItemQuantity, removeLineItem } =
-    useContext(CartContext);
+export default function Cart() {
+  const { cartItems, updateQuantity, removeFromCart, subtotal } =
+    useStoreCart();
+
   const navigate = useNavigate();
 
-  if (loading) return <p>Loading cart...</p>;
-  if (!checkout || checkout.lineItems.length === 0) {
+  const handleUpdateQuantity = (productId, newQuantity) => {
+    if (newQuantity < 1) return;
+    updateQuantity(productId, newQuantity);
+  };
+
+  if (cartItems.length === 0) {
     return (
-      <div className="nobullets" style={{ marginTop: "24px" }}>
-        <h2 style={{ marginTop: "24px" }}>Your Cart is Empty</h2>
-        <button onClick={() => navigate("/")}>Continue Shopping</button>
+      <div className="cart-page" style={{ marginTop: "24px" }}>
+        <h2>Your Cart is Empty</h2>
+        <button type="button" onClick={() => navigate("/marketplace")}>
+          Continue Shopping
+        </button>
       </div>
     );
   }
 
-  const handleUpdateQuantity = async (lineItemId, newQuantity) => {
-    if (newQuantity <= 0) {
-      await removeLineItem([lineItemId]);
-    } else {
-      await updateLineItemQuantity(lineItemId, newQuantity);
-    }
-  };
-
-  const handleRemoveItem = async (lineItemId) => {
-    await removeLineItem([lineItemId]);
-  };
-
-  const handleProceedToCheckout = () => {
-    if (checkout && checkout.webUrl) {
-      window.location.href = checkout.webUrl;
-    } else {
-      alert("Checkout URL not available. Please try again.");
-    }
-  };
-
   return (
     <div className="cart-page" style={{ marginTop: "20px" }}>
       <h2>Your Shopping Cart</h2>
-      <ul class="nobullets">
-        {checkout.lineItems.map((item) => (
+
+      <ul className="nobullets">
+        {cartItems.map((item) => (
           <li key={item.id}>
-            <div style={{ display: "flex" }}>
-              <div>
-                <img
-                  src={item.variant.image?.src}
-                  alt={item.title}
-                  style={{ width: "50px", borderRadius: "7px" }}
-                />
-              </div>
+            <div style={{ display: "flex", alignItems: "center" }}>
+              {item.image && (
+                <div>
+                  <img
+                    src={item.image}
+                    alt={item.name}
+                    style={{
+                      width: "70px",
+                      borderRadius: "7px",
+                    }}
+                  />
+                </div>
+              )}
+
               <div
-                style={{ marginTop: "0px", marginLeft: "12px", width: "140px" }}
+                style={{
+                  marginLeft: "12px",
+                  width: "140px",
+                }}
               >
-                <h4 style={{ marginTop: "0px" }}>{item.title}</h4>
-                <p style={{ marginTop: "-20px", fontSize: "14px" }}>
-                  {item.variant.title}
-                </p>
+                <h4>{item.name}</h4>
+                {item.category && (
+                  <p style={{ fontSize: "14px" }}>{item.category}</p>
+                )}
+                <p>Price: ${(item.price * item.quantity).toFixed(2)}</p>
               </div>
+
               <div>
                 <div>Qty:</div>
+
                 <div>
                   <button
+                    type="button"
                     onClick={() =>
                       handleUpdateQuantity(item.id, item.quantity - 1)
                     }
+                    disabled={item.quantity <= 1}
+                    aria-label={`Decrease quantity of ${item.name}`}
                     style={{
                       backgroundColor: "transparent",
                       border: "none",
@@ -78,36 +79,48 @@ export default function CartPage() {
                   >
                     <FaCircleMinus />
                   </button>
+
                   <span> {item.quantity} </span>
+
                   <button
+                    type="button"
                     onClick={() =>
                       handleUpdateQuantity(item.id, item.quantity + 1)
                     }
+                    aria-label={`Increase quantity of ${item.name}`}
                     style={{
                       backgroundColor: "transparent",
                       border: "none",
                       cursor: "pointer",
                       color: "#1E3769",
-                      marginRight: "0px",
                     }}
                   >
                     <FaCirclePlus />
                   </button>
                 </div>
+
+                <button type="button" onClick={() => removeFromCart(item.id)}>
+                  Remove
+                </button>
               </div>
-            </div>
-            <div>
-              <p>Price: ${parseFloat(item.variant.price.amount).toFixed(2)}</p>
             </div>
           </li>
         ))}
       </ul>
 
-      <h3>Total: ${parseFloat(checkout.totalPrice.amount).toFixed(2)}</h3>
-      <button onClick={handleProceedToCheckout} className="check-button">
-        Proceeed to Checkout
+      <h3>Subtotal: ${subtotal.toFixed(2)}</h3>
+
+      <button
+        type="button"
+        onClick={() => navigate("/custom-checkout")}
+        className="check-button"
+      >
+        Proceed to Checkout
       </button>
-      <button onClick={() => navigate("/")}>Continue Shoppping</button>
+
+      <button type="button" onClick={() => navigate("/marketplace")}>
+        Continue Shopping
+      </button>
     </div>
   );
 }
