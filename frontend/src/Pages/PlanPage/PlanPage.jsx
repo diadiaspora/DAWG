@@ -3,10 +3,11 @@ import Header from "../../Components/Header/Header.jsx";
 import PlanBasicsForm from "../../Components/PlanBasicsForm/PlanBasicsForm.jsx";
 import SearchComponent from "../../Components/SearchComponent/SearchComponent.jsx";
 import Marketplace from "../../Components/Marketplace/Marketplace.jsx";
-import MarketplaceMobile from "../../Components/MarketplaceMobile/MarketplaceMobile.jsx"; // import mobile version
+import MarketplaceMobile from "../../Components/MarketplaceMobile/MarketplaceMobile.jsx";
 import HotelComponent from "../../Components/HotelComponent/HotelComponent";
 import Destinations from "../../Components/Destinations/Destinations";
 import UsersPlans from "../../Components/UsersPlans/UsersPlans";
+import UserPlansMobile from "../../Components/UserPlansMobile/UserPlansMobile";
 
 import "./PlanPage.css";
 
@@ -19,6 +20,7 @@ export default function PlanPage({ user, setUser }) {
     function handleResize() {
       setIsMobile(window.innerWidth <= 768);
     }
+
     window.addEventListener("resize", handleResize);
 
     return () => window.removeEventListener("resize", handleResize);
@@ -29,9 +31,10 @@ export default function PlanPage({ user, setUser }) {
       <section className="plan">
         <div>
           <div>
-            <div className="seperator-mobile" style={{fontSize: "20px", paddingTop: "24px", marginBotton: "0px", marginLeft: "0px", marginRight: "0px"}}>
-              Create a Plan
+            <div>
+              <div className="seperator-mobilez">Create a Plan</div>
             </div>
+
             <PlanBasicsForm
               planId={planId}
               setPlanId={setPlanId}
@@ -41,10 +44,15 @@ export default function PlanPage({ user, setUser }) {
           </div>
 
           {user && (
-            <div style={{ marginTop: "24px" }}>
-              <UsersPlans user={user} />
+            <div className="user-plans-slot">
+              {isMobile ? (
+                <UserPlansMobile user={user} />
+              ) : (
+                <UsersPlans user={user} />
+              )}
             </div>
           )}
+
           <div
             style={{
               maxWidth: "1080px",
@@ -55,16 +63,22 @@ export default function PlanPage({ user, setUser }) {
             <div className="seperator" style={{ marginTop: "24px" }}>
               If you dont know where your going, go with your dawg
             </div>
-             <div className="seperator-mobile" style={{marginTop: "25px", marginBottom: "0px", marginLeft: "0px", marginRight: "0px"}}>
-              If you dont know where your going<br></br> go with your dog
+
+            <div
+              className="seperator-mobilezz"
+              style={{
+                fontSize: "16px",
+                marginTop: "16px",
+              }}
+            >
+              If you dont know where your going
+              <br />
+              go with your dog
             </div>
+
             <Destinations />
           </div>
-          {/* <div style={{ marginTop: "-30px", marginLeft: "42px" }}>
-            {isMobile ? <MarketplaceMobile /> : <Marketplace />}
-          </div> */}
         </div>
-        {/* <Articles />  */}
       </section>
     </>
   );

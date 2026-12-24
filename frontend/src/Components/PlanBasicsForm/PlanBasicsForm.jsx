@@ -410,7 +410,7 @@ export default function PlanBasicsForm({ user, setUser }) {
   return (
     <div className="plan-container">
       <div className="planBasic">
-        <div>
+        <div className="plan-heading">
           <div className="seperator">Create a Plan</div>
         </div>
 
@@ -520,7 +520,6 @@ export default function PlanBasicsForm({ user, setUser }) {
               <Select
                 classNamePrefix="country-select"
                 name="country"
-               
                 options={countries.map(([code, name]) => ({
                   value: code,
                   label: `${getFlag(code)} ${name}`,

@@ -1,0 +1,164 @@
+
+.user-plans-mobile {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .user-plans-mobile {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    overflow: hidden;
+    margin: 0;
+  }
+
+  .blue-plans-mobile h1,
+  .seperator-mobilezz h1 {
+    margin: 0;
+    font-size: inherit;
+    font-weight: inherit;
+  }
+
+  .user-plans-mobile-viewport {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+
+  .user-plans-mobile-carousel {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    overflow-x: auto;
+    overflow-y: hidden;
+    contain: inline-size;
+    padding: 12px 0 16px;
+    margin: 0;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-x;
+
+    scrollbar-width: thin;
+    scrollbar-color: #57B6CC #E5EAF0;
+  }
+
+  .user-plans-mobile-carousel::-webkit-scrollbar {
+    height: 6px;
+  }
+
+  .user-plans-mobile-carousel::-webkit-scrollbar-track {
+    background: #E5EAF0;
+    border-radius: 10px;
+  }
+
+  .user-plans-mobile-carousel::-webkit-scrollbar-thumb {
+    background: #57B6CC;
+    border-radius: 10px;
+  }
+
+  .user-plans-mobile-list {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 16px;
+    width: max-content;
+    min-width: 0;
+    list-style: none;
+    padding: 0 0 8px;
+    margin: 0;
+    scroll-snap-type: x mandatory;
+  }
+
+  .user-plans-mobile-item {
+    display: block;
+    flex: 0 0 300px;
+    width: 300px;
+    min-width: 300px;
+    max-width: 300px;
+    box-sizing: border-box;
+    scroll-snap-align: start;
+  }
+
+  .user-plans-mobile-card {
+    display: block;
+    position: relative;
+    box-sizing: border-box;
+    width: 100%;
+    height: 180px;
+    padding: 16px;
+    border-radius: 25px;
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    text-decoration: none;
+    color: #000000;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  }
+
+  .user-plans-mobile-card h3 {
+    font-size: 18px;
+    font-weight: 800;
+    margin: 0 0 12px 8px;
+    color: #000000;
+  }
+
+  .user-plans-mobile-date {
+    font-size: 16px;
+    margin: 0 0 0 8px;
+    color: #000000;
+    font-weight: 700;
+  }
+
+  .user-plans-mobile-view {
+    display: block;
+    margin-top: 48px;
+    text-align: right;
+    color: #1E3769;
+    font-size: 16px;
+  }
+
+  .user-plans-mobile-empty {
+    margin: 12px 0;
+    font-family: "Manrope", sans-serif;
+  }
+
+  .seperator-mobilezz {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    height: 60px;
+    background-color: #57B6CC;
+    border-radius: 50px;
+    margin: 0;
+    color: #15284E;
+    font-family: "Manrope", sans-serif;
+    font-weight: 800;
+    font-size: 20px;
+    padding: 18px 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .user-plans-mobile,
+  .user-plans-mobile-viewport,
+  .user-plans-mobile-carousel {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .user-plans-mobile-item {
+    flex: 0 0 300px;
+    width: 300px;
+    min-width: 300px;
+    max-width: 300px;
+  }
+}

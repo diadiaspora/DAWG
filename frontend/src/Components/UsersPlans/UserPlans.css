@@ -1,9 +1,26 @@
 .user-plans {
-  margin-left: 0px;
-  margin-top: 0px;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1080px;
+  margin: 0;
+  margin-top: 0;
+  min-width: 0;
 }
+
+.user-plans-carousel {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 16px;
+  -webkit-overflow-scrolling: touch;
+}
+
 .blue-plans {
-  height: 60px;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 84px;
   background-color: #57B6CC;
   border-radius: 50px;
   margin-bottom: 24px;
@@ -11,16 +28,61 @@
   font-family: "Manrope", sans-serif;
   font-weight: 800;
   font-size: 20px;
-  padding-left: 24px;
-  padding-top: 24px;
-  max-width: 1080px;
+  padding: 24px;
+}
+
+.user-plans-carousel ul {
+  display: flex;
+  gap: 16px;
+  width: max-content;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: #1E3769 #f0f0f0;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.user-plans-carousel li {
+  flex: 0 0 300px;
+  scroll-snap-align: start;
 }
 
 @media (max-width: 768px) {
   .user-plans {
-    margin-left: 21px;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    margin-left: 0;
+    min-width: 0;
   }
+
   .blue-plans {
-    max-width: 320px;
+    max-width: 100%;
+  }
+}
+
+
+@media (max-width: 768px) {
+  .user-plans {
+    box-sizing: border-box;
+    width: auto;
+    max-width: 100%;
+    margin-left: 16px;
+    margin-right: 0; /* let the carousel scroll to the edge, or set 16px if you want a right gutter */
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .user-plans-carousel {
+    width: 100%;
+    max-width: 100%;
+    padding-right: 16px; /* breathing room after the last card when scrolled */
+  }
+
+  .blue-plans {
+    width: auto;
+    max-width: 100%;
+    margin-right: 16px; /* matches the 16px left inset so the pill doesn't touch the right edge */
   }
 }

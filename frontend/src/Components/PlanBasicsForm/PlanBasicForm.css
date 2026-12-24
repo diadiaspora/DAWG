@@ -372,7 +372,7 @@ margin-top: 24px;
 }
 
 .seperator {
-  display: none;
+  display: none !important;
 }
 }
 
@@ -472,3 +472,10 @@ margin-top: 24px;
   padding: 8px 12px;
 }
 
+@media screen and (max-width: 480px) {
+  .plan-heading {
+    display: none !important;
+  }
+
+  
+}

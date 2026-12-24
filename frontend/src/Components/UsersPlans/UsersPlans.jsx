@@ -51,19 +51,12 @@ export default function UserPlans() {
 
   return (
     <div className="user-plans">
-      <div className="blue-plans">
+      <div className="seperator" style={{marginTop: "24px"}}>
         <h1 style={{}}>Upcoming Trips</h1>
       </div>
 
       {plans.length ? (
-        <div
-          style={{
-            overflowX: "auto",
-            paddingBottom: "16px",
-            width: "1080px",
-            WebkitOverflowScrolling: "touch",
-          }}
-        >
+   <div className="user-plans-carousel">
           <ul
             style={{
               display: "flex",
