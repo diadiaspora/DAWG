@@ -47,14 +47,7 @@ export default function UserProfilePage({ user }) {
   return (
     <>
       <section style={{ paddingTop: "0px" }}>
-        <div
-          className="profilecards"
-          style={{
-            display: "flex",
-            flexDirection: "row",
-            alignItems: "center",
-          }}
-        >
+        <div className="profilecards">
           <div className="userprofile">
             <ProfileForm
               profile={profile}
@@ -74,7 +67,7 @@ export default function UserProfilePage({ user }) {
               flexShrink: 0,
             }}
           >
-            <IoIosHeart size={36} color="red" />
+            <IoIosHeart className="profile-heart" color="red" />
             <div
               style={{
                 fontWeight: "bold",
@@ -92,7 +85,7 @@ export default function UserProfilePage({ user }) {
           </div>
         </div>
 
-        <div style={{ width: "1080px", marginLeft: "0px" }}>
+        <div className="user">
           <UserCarousel user={user} profile={profile} />
         </div>
         <div

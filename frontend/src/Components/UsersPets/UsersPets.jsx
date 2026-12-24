@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import * as petService from "../../services/petService";
+import "./UserPets.css";
 
 export default function UsersPets({ user }) {
   const [pets, setPets] = useState([]);
@@ -59,35 +60,9 @@ export default function UsersPets({ user }) {
   const pet = pets[0];
 
   return (
-    <div
-      style={{
-        width: "auto",
-        minWidth: "max-content",
-        marginLeft: "0px",
-        overflow: "visible",
-      }}
-    >
-      <div
-        style={{
-          display: "flex",
-          paddingBottom: "16px",
-          overflow: "visible",
-        }}
-      >
-        <div
-          style={{
-            width: "auto",
-            minWidth: "max-content",
-            height: "80px",
-            padding: "0px",
-            boxSizing: "border-box",
-            display: "flex",
-            alignItems: "center",
-            backgroundColor: "transparent",
-            border: "none",
-            overflow: "visible",
-          }}
-        >
+    <div className="pets-container">
+      <div className="pets-row">
+        <div className="pets-content">
           {editingPet ? (
             <input
               autoFocus
@@ -104,17 +79,7 @@ export default function UsersPets({ user }) {
                 }
               }}
               placeholder="Enter pet name"
-              style={{
-                fontSize: "16px",
-                marginTop: "12px",
-                width: "auto",
-                minWidth: "150px",
-                height: "40px",
-                backgroundColor: "transparent",
-                border: "none",
-                borderRadius: "4px",
-                boxSizing: "border-box",
-              }}
+              className="pet-name-input"
             />
           ) : (
             <div
@@ -125,16 +90,10 @@ export default function UsersPets({ user }) {
               }}
               onMouseEnter={() => setIsHovered(true)}
               onMouseLeave={() => setIsHovered(false)}
+              className="pet-name"
               style={{
-                fontSize: "36px",
-                fontWeight: "bold",
-                cursor: "pointer",
                 textDecoration: pet?.petName ? "none" : "underline",
-                whiteSpace: "nowrap",
-                overflow: "visible",
-                marginTop: "15px",
                 color: isHovered ? "#197F97" : "#1E3769",
-                transition: "color 0.2s ease",
               }}
             >
               {pet?.petName || "Your Dog"}

@@ -185,7 +185,7 @@
   .google-drive {
     width: auto;
     max-width: calc(100% - 30px);
-    margin: 20px 15px 30px;
+    margin: 20px 15px 100px;
     padding: 18px;
   }
 

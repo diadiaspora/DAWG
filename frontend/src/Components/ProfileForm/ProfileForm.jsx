@@ -1,7 +1,5 @@
 import { useState, useEffect, useRef } from "react";
 import * as profileService from "../../services/profileService";
-
-
 import "./ProfileForm.css";
 
 export default function ProfileForm({ profile, setProfile, user }) {
@@ -13,12 +11,12 @@ export default function ProfileForm({ profile, setProfile, user }) {
 
   const avatarImageRef = useRef();
 
-useEffect(() => {
-  if (profile) {
-    console.log("Profile avatar value:", profile.avatar);
-    setName(profile.username || "");
-  }
-}, [profile]);
+  useEffect(() => {
+    if (profile) {
+      console.log("Profile avatar value:", profile.avatar);
+      setName(profile.username || "");
+    }
+  }, [profile]);
 
   async function saveName() {
     if (name === (profile.username || "")) {
@@ -73,31 +71,11 @@ useEffect(() => {
   if (!profile) return <div>Loading...</div>;
 
   return (
-    <section
-      style={{
-        width: "auto",
-        marginLeft: "0px",
-        padding: "0px",
-        boxSizing: "border-box",
-        display: "flex",
-        flexDirection: "row",
-        alignItems: "center",
-        gap: "12px",
-        backgroundColor: "transparent",
-        border: "none",
-      }}
-    >
+    <section className="profile-form">
       {/* PROFILE PICTURE */}
 
       <div
-        style={{
-          position: "relative",
-          width: "50px",
-          height: "50px",
-          flexShrink: 0,
-          cursor: "pointer",
-          overflow: "hidden",
-        }}
+        className="avatar-frame"
         onClick={() => avatarImageRef.current.click()}
       >
         {profile.avatar &&
@@ -105,41 +83,14 @@ useEffect(() => {
           <img
             src={profile.avatar}
             alt="Profile"
-            style={{
-              width: "100%",
-              height: "100%",
-              borderRadius: "50%",
-              objectFit: "cover",
-              display: "block",
-              position: "absolute",
-              top: 0,
-              left: 0,
-            }}
+            className="profile-avatar-image"
           />
         ) : (
-          <div
-            className="avatar-placeholder"
-            style={{
-              width: "50px",
-              height: "50px",
-              borderRadius: "50%",
-              backgroundColor: "#F2F4F7",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              border: "3px solid #1E3769",
-              boxSizing: "border-box",
-            }}
-          >
+          <div className="avatar-placeholder">
             <img
               src="/add_a_photo_24dp_6C6B6B_FILL0_wght400_GRAD0_opsz24.svg"
               alt="Add profile photo"
-              style={{
-                width: "30px",
-                height: "30px",
-                objectFit: "contain",
-                display: "block",
-              }}
+              className="camera-icon"
             />
           </div>
         )}
@@ -155,18 +106,11 @@ useEffect(() => {
         />
       </div>
 
-      {avatarStatus && <span style={{ fontSize: "11px" }}>{avatarStatus}</span>}
+      {avatarStatus && <span className="avatar-status">{avatarStatus}</span>}
 
       {/* NAME */}
 
-      <div
-        style={{
-          display: "flex",
-          flexDirection: "column",
-          flex: 1,
-          minWidth: 0,
-        }}
-      >
+      <div className="profile-name-container">
         {editingName ? (
           <input
             autoFocus
@@ -181,16 +125,7 @@ useEffect(() => {
               }
             }}
             placeholder="Enter Your name"
-            style={{
-              width: "100%",
-              height: "40px",
-              backgroundColor: "#F2F4F7",
-              border: "1px solid #BCC7D4",
-              borderRadius: "4px",
-              boxSizing: "border-box",
-              fontSize: "16px",
-              color: "#000000"
-            }}
+            className="name"
           />
         ) : (
           <div
@@ -200,20 +135,12 @@ useEffect(() => {
               setEditingName(true);
               setNameStatus("");
             }}
-            style={{
-              fontSize: "36px",
-              fontWeight: "bold",
-              cursor: "pointer",
-              textDecoration: profile.username ? "none" : "underline",
-              overflowWrap: "anywhere",
-              color: "#1E3769",
-            }}
           >
             {profile.username || "Your Name"}
           </div>
         )}
 
-        {nameStatus && <span style={{ fontSize: "11px" }}>{nameStatus}</span>}
+        {nameStatus && <span className="name-status">{nameStatus}</span>}
       </div>
 
       {errorMsg && <p className="error-message">{errorMsg}</p>}

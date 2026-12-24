@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { RiFolderUploadFill } from "react-icons/ri";
+import "./UserCarousel.css";
 
 export default function UsersCarousel({ user, profile }) {
   const [galleryImages, setGalleryImages] = useState([]);
@@ -106,58 +107,13 @@ export default function UsersCarousel({ user, profile }) {
   }
 
   return (
-    <div style={{ marginBottom: "24px" }}>
-      {/* Header Bar */}
-      <div
-        style={{
-          backgroundColor: "#57B6CC",
-          width: "1080px",
-          display: "flex",
-          borderRadius: "50px",
-          height: "60px",
-          alignItems: "center",
-          marginBottom: "24px",
-          padding: "0px",
-          gap: "20px",
-          color: "#15284E",
-          fontFamily: "Manrope, sans-serif",
-          fontWeight: "800",
-          fontSize: "20px",
-          paddingLeft: "24px",
-          paddingTop: "0px",
-          paddingRight: "24px",
-        }}
-      >
-        <h1
-          style={{
-            color: "#15284E",
-            fontFamily: "Manrope, sans-serif",
-            fontWeight: "800",
-            fontSize: "20px",
-            flex: "1",
-          }}
-        >
-          Share your dawg with the world
-        </h1>
+    <div className="gallery-container">
+      <div className="sep">
+        <h1 className="gallery-heading">Share your dawg with the world</h1>
 
         <label
           htmlFor="file-upload"
-          style={{
-            backgroundColor: hover ? "#1E3769" : "#ffffff",
-            width: "240px",
-            height: "44px",
-            fontWeight: "bold",
-            cursor: "pointer",
-            fontSize: "16px",
-            fontFamily: "Roboto",
-            border: "2px solid #1e3769",
-            borderColor: hover ? "#1E3769" : "#1E3769",
-            color: hover ? "#ffffff" : "#1E3769",
-            borderRadius: "50px",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-          }}
+          className={`gallery-upload-button ${hover ? "hovered" : ""}`}
           onMouseEnter={() => setHover(true)}
           onMouseLeave={() => setHover(false)}
         >
@@ -174,30 +130,9 @@ export default function UsersCarousel({ user, profile }) {
           onClick={() => setDeleteMode(!deleteMode)}
           onMouseEnter={() => setDeleteHover(true)}
           onMouseLeave={() => setDeleteHover(false)}
-          style={{
-            backgroundColor: deleteMode
-              ? deleteHover
-                ? "#1E3769"
-                : "#ffcccc"
-              : deleteHover
-                ? "#1E3769"
-                : "#ffffff",
-            color: deleteMode
-              ? deleteHover
-                ? "#ffffff"
-                : "#a30000"
-              : deleteHover
-                ? "#ffffff"
-                : "#1E3769",
-            width: "240px",
-            height: "44px",
-            fontWeight: "bold",
-            fontSize: "16px",
-            border: `2px solid ${deleteMode ? "#a30000" : "#1E3769"}`,
-            borderRadius: "50px",
-            cursor: "pointer",
-            transition: "background-color 0.2s ease, color 0.2s ease",
-          }}
+          className={`gallery-delete-button ${
+            deleteMode ? "delete-mode" : ""
+          } ${deleteHover ? "hovered" : ""}`}
         >
           {deleteMode ? "Done Deleting" : "Delete Images"}
         </button>
@@ -212,56 +147,15 @@ export default function UsersCarousel({ user, profile }) {
         />
       </div>
 
-      {/* Carousel - Manual Horizontal Scrolling */}
-      <div
-        style={{
-          display: "flex",
-          gap: "16px",
-          overflowX: "scroll",
-          overflowY: "hidden",
-          scrollBehavior: "smooth",
-          maxWidth: "100%",
-          paddingBottom: "10px",
-        }}
-      >
+      <div className="gallery-scroll">
         {galleryImages.length === 0 ? (
-          <div
-            style={{
-              width: "200px",
-              height: "150px",
-              border: "2px dashed #ccc",
-              borderRadius: "8px",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              fontSize: "16px",
-              color: "#999",
-              flexShrink: 0,
-            }}
-          >
-            Add Images
-          </div>
+          <div className="gallery-empty">Add Images</div>
         ) : (
           galleryImages.map((url, idx) => (
-            <div
-              key={idx}
-              style={{
-                position: "relative",
-                display: "inline-block",
-                flexShrink: 0,
-              }}
-            >
+            <div className="gallery-image-wrapper" key={idx}>
               <img
                 src={url}
                 alt={`Gallery image ${idx + 1}`}
-                style={{
-                  height: "150px",
-                  width: "200px",
-                  borderRadius: "8px",
-                  objectFit: "cover",
-                  userSelect: "none",
-                  display: "block",
-                }}
                 draggable={false}
               />
 
@@ -269,19 +163,7 @@ export default function UsersCarousel({ user, profile }) {
                 <button
                   onClick={() => handleDeleteImage(url)}
                   disabled={deleting}
-                  style={{
-                    position: "absolute",
-                    top: "4px",
-                    right: "4px",
-                    background: "rgba(0,0,0,0.6)",
-                    color: "#fff",
-                    border: "none",
-                    borderRadius: "50%",
-                    width: "24px",
-                    height: "24px",
-                    fontSize: "14px",
-                    cursor: "pointer",
-                  }}
+                  className="gallery-delete-image"
                   title="Delete Image"
                 >
                   &times;
