@@ -449,3 +449,13 @@
     align-self: stretch;
   }
 }
+
+/* Prevent iPhone Safari from zooming when focusing form fields */
+
+@media screen and (max-width: 768px) {
+  .show-plan-forms input,
+  .show-plan-forms select,
+  .show-plan-forms textarea {
+    font-size: 16px !important;
+  }
+}
