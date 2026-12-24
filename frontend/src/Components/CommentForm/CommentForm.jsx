@@ -1,4 +1,3 @@
-import { useState, useEffect } from "react";
 import { useState, useEffect, useRef } from "react";
 import "./CommentForm.css";
 
@@ -18,17 +17,17 @@ const CommentForm = ({ handleAddComment, parentId = null, onCancel }) => {
     setFormData({ ...formData, [evt.target.name]: evt.target.value });
   };
 
-const handleSubmit = (evt) => {
-  evt.preventDefault();
+  const handleSubmit = (evt) => {
+    evt.preventDefault();
 
-  textareaRef.current?.blur();
+    textareaRef.current?.blur();
 
-  const dataToSend = { ...formData };
-  if (parentId) dataToSend.parentId = parentId;
-  handleAddComment(dataToSend);
-  setFormData({ text: "" });
-  if (onCancel) onCancel();
-};
+    const dataToSend = { ...formData };
+    if (parentId) dataToSend.parentId = parentId;
+    handleAddComment(dataToSend);
+    setFormData({ text: "" });
+    if (onCancel) onCancel();
+  };
 
   return (
     <form
