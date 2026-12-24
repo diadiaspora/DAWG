@@ -4,12 +4,14 @@ import { logOut } from "../../services/authService";
 import { IoStorefrontSharp } from "react-icons/io5";
 import { FaRegUserCircle } from "react-icons/fa";
 import { PiShoppingCartSimpleFill } from "react-icons/pi";
+import { useStoreCart } from "../../context/StoreCartContext";
 import "./NavBarMobile.css";
 import { GiHamburgerMenu } from "react-icons/gi";
 
 export default function NavBarMobile({ user, setUser, profile }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef(null);
+  const { itemCount } = useStoreCart();
 
   const avatarSrc = profile?.avatar || "https://i.ibb.co/5x5Td7ks/av-1.png";
 
@@ -55,17 +57,14 @@ export default function NavBarMobile({ user, setUser, profile }) {
         <div className="nav-icons" style={{ width: "33%" }}>
           <NavLink
             to="/cart"
+            className="mobile-cart-link"
             onClick={() => setMenuOpen(false)}
-            style={{ width: "33%" }}
           >
-            <PiShoppingCartSimpleFill
-              style={{
-                width: "100%",
-                fontSize: "28px",
-                color: "#1E3769",
-                marginLeft: "0px",
-              }}
-            />
+            <PiShoppingCartSimpleFill className="mobile-cart-icon" />
+
+            {itemCount > 0 && (
+              <span className="mobile-cart-count">{itemCount}</span>
+            )}
           </NavLink>
         </div>
         <div className="nav-scoop"></div>
