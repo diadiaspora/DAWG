@@ -190,3 +190,10 @@
     display: none;
   }
 }
+
+/* Prevent mobile browser zoom when focusing login inputs */
+.login input,
+.login select,
+.login textarea {
+  font-size: 16px !important;
+}
