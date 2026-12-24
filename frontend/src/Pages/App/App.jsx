@@ -381,7 +381,7 @@ export default function App() {
             </section>
           </CartProvider>
           <Footer />
-          <FooterMobile />
+          <FooterMobile user={user} />
         </main>
       </StoreCartProvider>
     </>

@@ -9,7 +9,7 @@ import {
 } from "lucide-react";
 import "./FooterMobile.css";
 
-const FooterMobile = () => {
+const FooterMobile = ({ user }) => {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -63,7 +63,7 @@ const FooterMobile = () => {
           <span>Shop</span>
         </Link>
 
-        <Link to="/profiles/" className="footerMobileItem">
+        <Link to={user ? "/profiles/" : "/login"} className="footerMobileItem">
           <UserRound size={28} />
           <span>Profile</span>
         </Link>
