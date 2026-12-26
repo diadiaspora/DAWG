@@ -1,17 +1,17 @@
 const products = [
   {
-    id: "travel-water-bottle",
-    name: "Travel Water Bottle",
-    price: 18.0,
-    description: "A convenient water bottle for adventures with your dog.",
-    image: "",
+    id: "moon-flask",
+    name: "Moon Flask",
+    price: 28.0,
+    description: "A flask.",
+    image: "/Moon Flask.png",
   },
   {
-    id: "collapsible-bowl",
-    name: "Collapsible Travel Bowl",
-    price: 12.0,
-    description: "A portable bowl for food and water while traveling.",
-    image: "",
+    id: "floral-flask",
+    name: "Floral Flask",
+    price: 28.0,
+    description: "A Flask",
+    image: "/Floral Flask.png",
   },
   {
     id: "pet-travel-organizer",

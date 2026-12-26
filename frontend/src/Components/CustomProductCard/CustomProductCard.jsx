@@ -1,28 +1,19 @@
 import { Link } from "react-router-dom";
-import { useState } from "react";
-import { useStoreCart } from "../../context/StoreCartContext";
+
+
 import "./CustomProductCard.css";
 
 export default function CustomProductCard({ product }) {
-  const { addToCart } = useStoreCart();
-  const [showAdded, setShowAdded] = useState(false);
 
-  const handleAddToCart = () => {
-    addToCart(product);
-    setShowAdded(true);
 
-    setTimeout(() => {
-      setShowAdded(false);
-    }, 1500);
-  };
+
 
   return (
-    <article className={`custom-product-card ${showAdded ? "show-added" : ""}`}>
-      <div className="custom-added-overlay" role="status" aria-live="polite">
+    <article className="custom-product-card">
+      {/* <div className="custom-added-overlay" role="status" aria-live="polite">
         <span className="added-checkmark">✓</span>
         <span>Added to Cart</span>
-      </div>
-
+      </div> */}
       <Link
         to={`/custom-product/${product.id}`}
         className="custom-product-link"
@@ -44,14 +35,9 @@ export default function CustomProductCard({ product }) {
           <p className="custom-product-price">${product.price.toFixed(2)}</p>
         </div>
       </Link>
-
-      <button
-        type="button"
-        className="custom-add-cart"
-        onClick={handleAddToCart}
-      >
-        Add to Cart
-      </button>
+      <Link to={`/custom-product/${product.id}`} className="custom-add-cart">
+        View Details
+      </Link>
     </article>
   );
 }

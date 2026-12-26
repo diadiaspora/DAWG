@@ -8,6 +8,7 @@ export default function CustomProductDetail() {
   const { productId } = useParams();
   const { addToCart } = useStoreCart();
   const [quantity, setQuantity] = useState(1);
+  const [showAdded, setShowAdded] = useState(false);
 
   const product = products.find(
     (item) => String(item.id) === String(productId),
@@ -24,10 +25,26 @@ export default function CustomProductDetail() {
 
   const handleAddToCart = () => {
     addToCart({ ...product, quantity });
+    setShowAdded(true);
+
+    setTimeout(() => {
+      setShowAdded(false);
+    }, 1500);
   };
 
   return (
-    <section className="custom-product-detail">
+    <section
+      className={`custom-product-detail ${showAdded ? "show-added" : ""}`}
+    >
+      <div
+        className="custom-detail-added-overlay"
+        role="status"
+        aria-live="polite"
+      >
+        <span className="added-checkmark">✓</span>
+        <span>Added to Cart</span>
+      </div>
+
       <div className="custom-product-detail-image">
         {product.image ? (
           <img src={product.image} alt={product.name} />
@@ -41,7 +58,9 @@ export default function CustomProductDetail() {
 
       <div className="custom-product-detail-info">
         <p className="custom-product-category">{product.category}</p>
+
         <h1>{product.name}</h1>
+
         <p className="custom-product-detail-price">
           ${product.price.toFixed(2)}
         </p>
@@ -77,10 +96,11 @@ export default function CustomProductDetail() {
         >
           Add to Cart
         </button>
-
-        <Link to="/marketplace" className="custom-back-to-marketplace">
-          Continue Shopping
-        </Link>
+        <div className="display">
+          <Link to="/marketplace" className="custom-back-to-marketplace">
+            Continue Shopping
+          </Link>
+        </div>
       </div>
     </section>
   );

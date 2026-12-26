@@ -87,7 +87,7 @@ export default function HomePage({ user, setUser, hoots, setHoots }) {
             </div>
             <CustomMarketplace />
             <div className="signup-links">
-              <a href="/signup">Shop All</a>
+              <a href="/marketplace">Shop All</a>
             </div>
 
             <div className="seperator">

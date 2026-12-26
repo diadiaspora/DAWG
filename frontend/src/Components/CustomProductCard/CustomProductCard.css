@@ -96,6 +96,10 @@
   font-weight: 700;
   cursor: pointer;
   transition: background-color 0.2s ease;
+  text-decoration: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .custom-add-cart:hover {
