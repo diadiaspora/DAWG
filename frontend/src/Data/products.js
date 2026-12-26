@@ -6,6 +6,15 @@ const products = [
     description: "A flask.",
     image: "/Moon Flask.png",
   },
+
+  {
+    id: "vacay-luggage-tag",
+    name: "Vacay Luggage Tag",
+    price: 35.0,
+    description: "Keep your dog's travel essentials organized.",
+    image: "/Luggage.png",
+  },
+
   {
     id: "floral-flask",
     name: "Floral Flask",
@@ -13,20 +22,15 @@ const products = [
     description: "A Flask",
     image: "/Floral Flask.png",
   },
+
   {
-    id: "pet-travel-organizer",
-    name: "Pet Travel Organizer",
+    id: "vacay-luggage-tag",
+    name: "Vacay Luggage Tag",
     price: 35.0,
     description: "Keep your dog's travel essentials organized.",
-    image: "",
+    image: "/Luggage.png",
   },
-  {
-    id: "safety-harness",
-    name: "Travel Safety Harness",
-    price: 25.0,
-    description: "A comfortable harness designed for safer car travel.",
-    image: "",
-  },
+  
   {
     id: "car-seat-cover",
     name: "Waterproof Car Seat Cover",
