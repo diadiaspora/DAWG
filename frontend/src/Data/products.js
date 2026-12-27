@@ -1,7 +1,7 @@
 const products = [
   {
     id: "moon-flask",
-    name: "Moon Flask",
+    name: "Hasta Siempre Blue Moon Flask",
     price: 28.0,
     description: "A flask.",
     image: "/White Flask.png",
@@ -9,15 +9,15 @@ const products = [
 
   {
     id: "accessory-bag",
-    name: "Monaco Bag",
+    name: "Lux Monaco Make Up Bag in Blue",
     price: 18.0,
     description: "Keep your dog's travel essentials organized.",
-    image: "/Blue Lux.png",
+    image: "/tan blue tote.png",
   },
 
   {
     id: "floral-flask",
-    name: "Floral Flask",
+    name: "Hasta Siempre Coral Peony Floral Flask",
     price: 28.0,
     description: "A Flask",
     image: "/White Floral Flask.png",
@@ -25,13 +25,11 @@ const products = [
 
   {
     id: "vacay-luggage-tag",
-    name: "Vacay Luggage Tag",
+    name: "Lux Monaco Make Up Bag in Coral",
     price: 18.0,
     description: "Keep your dog's travel essentials organized.",
-    image: "/Accesory Bag.png",
+    image: "/tan coral tote.png",
   },
-
-
 ];
 
 export default products;

@@ -179,6 +179,7 @@ export default function HootFeature(props) {
 
                       fontFamily: "Manrope, sans-serif",
                       margin: 0,
+                      marginTop: "8px",
                       lineHeight: "1.5em",
                       overflow: "hidden",
                       textOverflow: "ellipsis",
