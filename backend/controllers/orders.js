@@ -1,6 +1,7 @@
 const Order = require("../models/orders");
 const products = require("../data/products");
 const crypto = require("crypto");
+const sendOrderNotification = require("../utils/sendOrderNotification");
 
 const createOrder = async (req, res) => {
   try {
@@ -85,6 +86,10 @@ const createOrder = async (req, res) => {
       items: orderItems,
       subtotal,
       status: "pending",
+    });
+
+    sendOrderNotification(order).catch((emailError) => {
+      console.error("Order notification email failed:", emailError);
     });
 
     return res.status(201).json({
