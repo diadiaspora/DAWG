@@ -51,10 +51,10 @@ export default function HootLongList(props) {
                 justifyContent: "space-between",
                 marginRight: "7px",
                 boxShadow: "1px 2px 20px rgba(129, 129, 129, 0.2)",
-             
+
                 paddingTop: "24px",
                 paddingBottom: "24px",
-                marginBottom: "-12px"
+                marginBottom: "-12px",
               }}
             >
               <header style={{ marginBottom: "8px", width: "100%" }}>
@@ -148,6 +148,7 @@ export default function HootLongList(props) {
                       display: "-webkit-box",
                       WebkitBoxOrient: "vertical",
                       WebkitLineClamp: 4,
+                      whiteSpace: "pre-wrap",
                     }}
                   >
                     {hoot.text}

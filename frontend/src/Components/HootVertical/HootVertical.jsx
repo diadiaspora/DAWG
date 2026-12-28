@@ -110,7 +110,7 @@ const visibleHoots = displayedHoots.slice(0, visibleCount);
               <Link to={`/hoots/${hoot._id}`} className="hootVerticalTextLink">
                 <div className="hootVerticalText">
                   <h2>{hoot.title}</h2>
-                  <p>{hoot.text}</p>
+                  <p style={{ whiteSpace: "pre-wrap" }}>{hoot.text}</p>
                 </div>
               </Link>
 

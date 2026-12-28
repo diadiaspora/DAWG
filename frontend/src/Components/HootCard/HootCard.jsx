@@ -176,6 +176,7 @@ const HootCard = forwardRef(function HootCard({ hoot, user, setUser }, ref) {
             fontFamily: "Manrope, sans-serif",
             margin: 0,
             lineHeight: "1.5em",
+            whiteSpace: "pre-wrap",
           }}
         >
           {localHoot.text}

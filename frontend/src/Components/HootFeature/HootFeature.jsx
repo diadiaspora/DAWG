@@ -176,7 +176,7 @@ export default function HootFeature(props) {
                       fontWeight: "500",
                       fontSize: "14px",
                       color: "#000000",
-
+whiteSpace: "pre-wrap",
                       fontFamily: "Manrope, sans-serif",
                       margin: 0,
                       marginTop: "8px",

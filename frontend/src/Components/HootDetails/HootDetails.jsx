@@ -56,7 +56,7 @@ const HootDetails = ({ hootId, user, setUser }) => {
                 borderRadius: "50px",
                 paddingBottom: "24px",
                 backgroundColor: "#ffffff",
-              
+
                 paddingLeft: "12px",
                 paddingRight: "12px",
                 paddingTop: "24px",
@@ -169,10 +169,9 @@ const HootDetails = ({ hootId, user, setUser }) => {
                     fontWeight: "500",
                     fontSize: "14px",
                     color: "#000000",
-
                     fontFamily: "Manrope, sans-serif",
-
                     lineHeight: "1.5em",
+                    whiteSpace: "pre-wrap",
                   }}
                 >
                   <LinkifyText text={hoot.text || ""} />
