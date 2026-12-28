@@ -3,7 +3,7 @@ import CustomProductCard from "../CustomProductCard/CustomProductCard";
 import "./CustomMarketplace.css";
 
 export default function CustomMarketplace() {
-  const featuredProducts = products.slice(0, 4);
+  const featuredProducts = products.slice(0, 8);
 
   return (
     <section className="custom-marketplace">

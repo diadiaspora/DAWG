@@ -74,7 +74,7 @@ export default function HomePage({ user, setUser, hoots, setHoots }) {
               <div style={{ marginLeft: "-18px", marginRight: "-12px" }}>,</div>
               <a href="/login">Sign In</a>
               <div style={{ marginLeft: "-18px", marginRight: "-12px" }}>,</div>
-              <a href="/share-picture">Share a Picture</a>
+              <a href="/profiles">Share a Picture</a>
             </div>
 
             <div className="seperator">
