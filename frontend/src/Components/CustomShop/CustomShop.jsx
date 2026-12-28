@@ -23,19 +23,6 @@ export default function CustomShop() {
       </div> */}
 
       <div className="custom-shop-section">
-        <div className="seperator">Dawg Original Designs</div>
-        <div className="home-mobile-separator home-mobile-separator-hoot">
-          Dawg Original Designs
-        </div>
-
-        <div className="custom-shop-grid">
-          {originalDesigns.map((product) => (
-            <CustomProductCard key={product.id} product={product} />
-          ))}
-        </div>
-      </div>
-
-      <div className="custom-shop-section">
         <div className="seperator">Pet Travel Essentials</div>
         <div className="home-mobile-separator home-mobile-separator-hoot">
           Pet Travel Essentials
@@ -43,6 +30,18 @@ export default function CustomShop() {
 
         <div className="custom-shop-grid">
           {travelEssentials.map((product) => (
+            <CustomProductCard key={product.id} product={product} />
+          ))}
+        </div>
+      </div>
+
+      <div className="custom-shop-section">
+        <div className="seperator">Original Designs</div>
+        <div className="home-mobile-separator home-mobile-separator-hoot">
+          Original Designs
+        </div>
+        <div className="custom-shop-grid">
+          {originalDesigns.map((product) => (
             <CustomProductCard key={product.id} product={product} />
           ))}
         </div>

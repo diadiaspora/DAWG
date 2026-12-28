@@ -15,22 +15,19 @@ export default function CustomMarketplace() {
     <section className="custom-marketplace">
       <div className="custom-marketplace-section">
         <div className="custom-marketplace-grid">
-          {originalDesigns.slice(0, 4).map((product) => (
+          {travelEssentials.slice(0, 4).map((product) => (
             <CustomProductCard key={product.id} product={product} />
           ))}
         </div>
       </div>
 
       <div className="custom-marketplace-section">
-        <div className="seperator">
-          Travel Essentials
-        </div>
+        <div className="seperator">Original Designs</div>
         <div className="home-mobile-separator home-mobile-separator-hoot">
-         Travel Essentials
+          Original designs
         </div>
-
         <div className="custom-marketplace-grid">
-          {travelEssentials.slice(0, 4).map((product) => (
+          {originalDesigns.slice(0, 4).map((product) => (
             <CustomProductCard key={product.id} product={product} />
           ))}
         </div>
