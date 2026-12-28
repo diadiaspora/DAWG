@@ -11,6 +11,10 @@ export default function CustomShop() {
     (product) => product.collection === "pet-travel-essentials",
   );
 
+  const homeEssentials = products.filter(
+    (product) => product.collection === "home-essentials",
+  );
+
   return (
     <section className="custom-shop">
       {/* <div className="custom-shop-header">
@@ -32,15 +36,26 @@ export default function CustomShop() {
       </div>
 
       <div className="custom-shop-section">
-        <div className="seperator">
-          Pet Travel Essentials
-        </div>
+        <div className="seperator">Pet Travel Essentials</div>
         <div className="home-mobile-separator home-mobile-separator-hoot">
-         Pet Travel Essentials
+          Pet Travel Essentials
         </div>
 
         <div className="custom-shop-grid">
           {travelEssentials.map((product) => (
+            <CustomProductCard key={product.id} product={product} />
+          ))}
+        </div>
+      </div>
+
+      <div className="custom-shop-section">
+        <div className="seperator">At Home Essentials</div>
+        <div className="home-mobile-separator home-mobile-separator-hoot">
+          At Home Essentials
+        </div>
+
+        <div className="custom-shop-grid">
+          {homeEssentials.map((product) => (
             <CustomProductCard key={product.id} product={product} />
           ))}
         </div>
