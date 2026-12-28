@@ -2,8 +2,7 @@ import { useEffect, useState } from "react";
 import * as petService from "../../services/petService";
 import "./UserPets.css";
 
-export default function UsersPets({ user }) {
-  const [pets, setPets] = useState([]);
+export default function UsersPets({ user, pets, setPets }) {
   const [loading, setLoading] = useState(true);
   const [editingPet, setEditingPet] = useState(false);
   const [petName, setPetName] = useState("");
@@ -20,6 +19,7 @@ export default function UsersPets({ user }) {
       setPets(Array.isArray(petList) ? petList : []);
     } catch (err) {
       console.error("Error fetching pets:", err);
+      setErrorMsg("Couldn't load your pet.");
     } finally {
       setLoading(false);
     }
@@ -34,6 +34,8 @@ export default function UsersPets({ user }) {
     }
 
     try {
+      setErrorMsg("");
+
       const formData = new FormData();
       formData.append("petName", trimmedName);
 
@@ -41,17 +43,18 @@ export default function UsersPets({ user }) {
 
       if (pets.length > 0) {
         savedPet = await petService.update(pets[0]._id, formData);
-        setPets([savedPet]);
       } else {
         savedPet = await petService.create(formData);
-        setPets([savedPet]);
       }
 
+      console.log("Saved pet:", savedPet);
+
+      setPets([savedPet]);
+      setPetName(savedPet.petName || trimmedName);
       setEditingPet(false);
-      setErrorMsg("");
     } catch (err) {
       console.error("Error saving pet name:", err);
-      setErrorMsg("Couldn't save pet name. Please try again.");
+      setErrorMsg(err.message || "Couldn't save pet name. Please try again.");
     }
   }
 
@@ -74,8 +77,10 @@ export default function UsersPets({ user }) {
                   e.preventDefault();
                   e.currentTarget.blur();
                 }
+
                 if (e.key === "Escape") {
                   setEditingPet(false);
+                  setPetName(pet?.petName || "");
                 }
               }}
               placeholder="Enter pet name"
