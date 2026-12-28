@@ -24,7 +24,7 @@ export default function CustomShop() {
 
       <div className="custom-shop-section">
         <div className="seperator">Pet Travel Essentials</div>
-        <div className="home-mobile-separator home-mobile-separator-hoot">
+        <div className="home-mobile-separators home-mobile-separator-hoots">
           Pet Travel Essentials
         </div>
 
