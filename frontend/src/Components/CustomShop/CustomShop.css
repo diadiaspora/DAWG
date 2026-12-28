@@ -45,13 +45,16 @@
 }
 
 @media (max-width: 480px) {
+  .custom-shop {
+     margin-bottom: 100px;
+  }
   .custom-shop-section {
     margin-left: 16px;
     margin-right: 16px;
-    margin-bottom: 100px;
+  
   }
-  .custom-shop-grid {
-    grid-template-columns: 1fr;
+   .custom-shop-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 

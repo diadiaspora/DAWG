@@ -24,7 +24,10 @@ export default function CustomShop() {
 
       <div className="custom-shop-section">
         <div className="seperator">Pet Travel Essentials</div>
-        <div className="home-mobile-separators home-mobile-separator-hoots">
+        <div
+          className="home-mobile-separators home-mobile-separator-hoots"
+          style={{ marginBottom: "16px" }}
+        >
           Pet Travel Essentials
         </div>
 
@@ -39,7 +42,10 @@ export default function CustomShop() {
         <div className="seperator" style={{ marginTop: "-12px" }}>
           Original Designs
         </div>
-        <div className="home-mobile-separators home-mobile-separator-hoots">
+        <div
+          className="home-mobile-separators home-mobile-separator-hoots"
+          style={{ marginBottom: "16px", marginTop: "-24px" }}
+        >
           Original Designs
         </div>
         <div className="custom-shop-grid">
@@ -53,7 +59,10 @@ export default function CustomShop() {
         <div className="seperator" style={{ marginTop: "-12px" }}>
           At Home Essentials
         </div>
-        <div className="home-mobile-separators home-mobile-separator-hoots">
+        <div
+          className="home-mobile-separators home-mobile-separator-hoots"
+          style={{ marginBottom: "16px", marginTop: "-24px" }}
+        >
           At Home Essentials
         </div>
 
