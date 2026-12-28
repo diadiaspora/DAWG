@@ -12,6 +12,7 @@ const products = [
     supplierCost: 24.99,
     fulfillmentType: "dropshipping",
     status: "draft",
+    collection: "pet-travel-essentials",
   },
   {
     id: "moon-flask",
@@ -19,6 +20,7 @@ const products = [
     price: 28.0,
     description: "A flask.",
     image: "/White Flask.png",
+    collection: "original-designs",
   },
 
   {
@@ -34,6 +36,7 @@ const products = [
     supplierCost: 39.9,
     fulfillmentType: "dropshipping",
     status: "draft",
+    collection: "pet-travel-essentials",
   },
 
   {
@@ -42,6 +45,7 @@ const products = [
     price: 18.0,
     description: "Keep your dog's travel essentials organized.",
     image: "/tan blue tote.png",
+    collection: "original-designs",
   },
 
   {
@@ -50,6 +54,7 @@ const products = [
     price: 28.0,
     description: "A Flask",
     image: "/White Floral Flask.png",
+    collection: "original-designs",
   },
 
   {
@@ -65,6 +70,7 @@ const products = [
     supplierCost: 79.99,
     fulfillmentType: "dropshipping",
     status: "draft",
+    collection: "pet-travel-essentials",
   },
 
   {
@@ -73,6 +79,7 @@ const products = [
     price: 18.0,
     description: "Keep your dog's travel essentials organized.",
     image: "/tan coral tote.png",
+    collection: "original-designs",
   },
 
   {
@@ -88,6 +95,7 @@ const products = [
     supplierCost: 39.9,
     fulfillmentType: "dropshipping",
     status: "draft",
+    collection: "pet-travel-essentials",
   },
 
   {
@@ -103,6 +111,7 @@ const products = [
     supplierCost: 39.9,
     fulfillmentType: "dropshipping",
     status: "draft",
+    collection: "pet-travel-essentials",
   },
 
   {
@@ -118,6 +127,7 @@ const products = [
     supplierCost: 43.99,
     fulfillmentType: "dropshipping",
     status: "draft",
+    collection: "pet-travel-essentials",
   },
 
   {
@@ -133,6 +143,7 @@ const products = [
     supplierCost: 46.99,
     fulfillmentType: "dropshipping",
     status: "draft",
+    collection: "pet-travel-essentials",
   },
 
   {
@@ -148,6 +159,7 @@ const products = [
     supplierCost: 19.9,
     fulfillmentType: "dropshipping",
     status: "draft",
+    collection: "pet-travel-essentials",
   },
 
   {
@@ -163,6 +175,7 @@ const products = [
     supplierCost: 19.9,
     fulfillmentType: "dropshipping",
     status: "draft",
+    collection: "pet-travel-essentials",
   },
 
   {
@@ -178,6 +191,7 @@ const products = [
     supplierCost: 19.9,
     fulfillmentType: "dropshipping",
     status: "draft",
+    collection: "pet-travel-essentials",
   },
 ];
 
