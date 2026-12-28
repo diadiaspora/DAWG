@@ -99,15 +99,15 @@ const products = [
   },
 
   {
-    id: "yiwu-large-capacity-rolling-carrier",
-    name: "Large Capacity Rolling Pet Carrier Backpack",
+    id: "yiwu-transparent-pet-trolley-carrier",
+    name: "Large-Capacity Transparent Pet Trolley Carrier",
     price: 0, // Temporary — not ready for sale
     description:
-      "A durable Oxford fabric pet carrier with a rolling design, dual compartments, and multiple carrying options for convenient pet travel.",
+      "A semi-rigid PVC pet travel carrier featuring a transparent viewing window, adjustable trolley handle, and backpack carrying option.",
     image:
-      "https://www.yiwupetfactory.com/images/imported-yiwupets/pet-travel-supplies-005927/1.png",
+      "https://www.yiwupetfactory.com/images/imported-yiwupets/pet-carrier-bags-005987/1.jpg",
     supplier: "Yiwu Pet Factory",
-    supplierSku: "YP-PET-TRAVEL-SUPPLIES-",
+    supplierSku: "YP-PET-CARRIER-BAGS-005",
     supplierCost: 39.9,
     fulfillmentType: "dropshipping",
     status: "draft",
@@ -115,32 +115,48 @@ const products = [
   },
 
   {
-    id: "yiwu-warm-pet-shoulder-carrier",
-    name: "Warm Reversible Pet Shoulder Carrier",
+    id: "yiwu-foldable-crossbody-pet-carrier",
+    name: "Foldable Crossbody Pet Carrier Bag",
     price: 0, // Temporary — not ready for sale
     description:
-      "A warm, hands-free, reversible shoulder carrier bag designed for carrying cats and puppies comfortably while traveling.",
+      "A foldable crossbody pet carrier designed for cats and small dogs, featuring a 4.72-inch-wide shoulder strap for more comfortable carrying.",
     image:
-      "https://www.yiwupetfactory.com/images/imported/warm-pet-shoulder-carrier-bag-for-cats-puppies-hands-free-reversible-pet-papoose-bag/1.avif",
+      "https://www.yiwupetfactory.com/images/imported-yiwupets/pet-carrier-bags-004582/1.jpg",
     supplier: "Yiwu Pet Factory",
-    supplierSku: "NP-WARM-PET-SHOULDER-",
-    supplierCost: 43.99,
+    supplierSku: "YP-PET-CARRIER-BAGS-004",
+    supplierCost: 39.9,
     fulfillmentType: "dropshipping",
     status: "draft",
     collection: "pet-travel-essentials",
   },
 
   {
-    id: "yiwu-pet-out-bag-sling-backpack",
-    name: "Pet Out Bag Sling Backpack",
+    id: "yiwu-modular-two-level-pet-carrier",
+    name: "Modular Two-Level Pet Travel Carrier",
     price: 0, // Temporary — not ready for sale
     description:
-      "A lightweight pet sling backpack designed for carrying pets comfortably on walks and while traveling.",
+      "A modular pet travel carrier system featuring two detachable compartments that can be rolled, carried, stacked, or separated to accommodate different travel needs.",
     image:
-      "https://www.yiwupetfactory.com/images/imported/pet-out-bag-sling-backpack-pet-backpack-travel-carry-on-backpack-88ru/1.avif",
+      "https://www.yiwupetfactory.com/images/imported-yiwupets/traveling-with-one-or-two-pets-just-got-easier-roll-carry-stack-or-separate-the-carriers-to-match-every-trip/1.png",
     supplier: "Yiwu Pet Factory",
-    supplierSku: "NP-PET-OUT-BAG-SLING-",
-    supplierCost: 46.99,
+    supplierSku: "YP-TRAVELING-WITH-ONE-O",
+    supplierCost: 16.25,
+    fulfillmentType: "dropshipping",
+    status: "draft",
+    collection: "pet-travel-essentials",
+  },
+
+  {
+    id: "yiwu-clear-window-cat-backpack",
+    name: "Clear-Window Pet Travel Backpack",
+    price: 0, // Temporary — not ready for sale
+    description:
+      "A breathable, foldable pet travel backpack featuring a large panoramic transparent front window that lets cats and small dogs see their surroundings while traveling.",
+    image:
+      "https://www.yiwupetfactory.com/images/imported-yiwupets/clear-window-cat-backpack-for-travel-breathable-small-dog-carrier-backpack-large-foldable-pet-travel-backpack/1.png",
+    supplier: "Yiwu Pet Factory",
+    supplierSku: "YP-CLEAR-WINDOW-CAT-BAC",
+    supplierCost: 15.99,
     fulfillmentType: "dropshipping",
     status: "draft",
     collection: "pet-travel-essentials",
@@ -188,6 +204,22 @@ const products = [
       "https://www.yiwupetfactory.com/images/imported-yiwupets/portable-pet-travel-water-bottle-with-food-storage-option/1.jpg",
     supplier: "Yiwu Pet Factory",
     supplierSku: "YP-PORTABLE-PET-TRAVEL-",
+    supplierCost: 19.9,
+    fulfillmentType: "dropshipping",
+    status: "draft",
+    collection: "pet-travel-essentials",
+  },
+
+  {
+    id: "yiwu-portable-stainless-steel-pet-water-bottle",
+    name: "Portable Stainless Steel Pet Water Bottle",
+    price: 0, // Temporary — not ready for sale
+    description:
+      "A portable stainless steel water bottle for dogs and cats, featuring a foldable drinking bowl for convenient hydration during outdoor walks and travel.",
+    image:
+      "https://www.yiwupetfactory.com/images/imported-yiwupets/portable-stainless-steel-pet-water-bottle-with-foldable-drinking-bowl-for-dogs-cats/1.jpg",
+    supplier: "Yiwu Pet Factory",
+    supplierSku: "YP-PORTABLE-STAINLESS-S",
     supplierCost: 19.9,
     fulfillmentType: "dropshipping",
     status: "draft",

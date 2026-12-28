@@ -13,13 +13,16 @@ export default function CustomShop() {
 
   return (
     <section className="custom-shop">
-      <div className="custom-shop-header">
+      {/* <div className="custom-shop-header">
         <h2>Shop for Your Dawg</h2>
         <p>Explore all our travel essentials for you and your best friend.</p>
-      </div>
+      </div> */}
 
       <div className="custom-shop-section">
-        <h2>DAWG Original Designs</h2>
+        <div className="seperator">Dawg Original Designs</div>
+        <div className="home-mobile-separator home-mobile-separator-hoot">
+          Dawg Original Designs
+        </div>
 
         <div className="custom-shop-grid">
           {originalDesigns.map((product) => (
@@ -29,7 +32,12 @@ export default function CustomShop() {
       </div>
 
       <div className="custom-shop-section">
-        <h2>Pet Travel Essentials</h2>
+        <div className="seperator">
+          Pet Travel Essentials
+        </div>
+        <div className="home-mobile-separator home-mobile-separator-hoot">
+         Pet Travel Essentials
+        </div>
 
         <div className="custom-shop-grid">
           {travelEssentials.map((product) => (

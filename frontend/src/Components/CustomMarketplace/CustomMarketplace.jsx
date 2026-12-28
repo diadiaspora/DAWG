@@ -14,8 +14,6 @@ export default function CustomMarketplace() {
   return (
     <section className="custom-marketplace">
       <div className="custom-marketplace-section">
-        <h2>DAWG Original Designs</h2>
-
         <div className="custom-marketplace-grid">
           {originalDesigns.slice(0, 4).map((product) => (
             <CustomProductCard key={product.id} product={product} />
@@ -24,7 +22,12 @@ export default function CustomMarketplace() {
       </div>
 
       <div className="custom-marketplace-section">
-        <h2>Pet Travel Essentials</h2>
+        <div className="seperator">
+          Travel Essentials
+        </div>
+        <div className="home-mobile-separator home-mobile-separator-hoot">
+         Travel Essentials
+        </div>
 
         <div className="custom-marketplace-grid">
           {travelEssentials.slice(0, 4).map((product) => (
