@@ -5,8 +5,7 @@ const products = [
     price: 44.99,
     description:
       "A spacious pet travel carrier designed to keep pets protected and ventilated while traveling.",
-    image:
-      "https://www.yiwupetfactory.com/images/imported-yiwupets/turn-stressful-trips-into-calmer-more-comfortable-adventures-with-a-spacious-carrier-that-keeps-your-pet-protected-ventilated-and-connected-to-you/1.png",
+    image: "/blanco crate.png",
     supplier: "Yiwu Pet Factory",
     supplierSku: "YP-TURN-STRESSFUL-TRIPS",
     supplierCost: 24.99,
@@ -22,21 +21,22 @@ const products = [
     image: "/White Flask.png",
     collection: "original-designs",
   },
-  {
-    id: "yiwu-aerofold-comfort-pet-crate",
-    name: "Folding Space Saver Collapsable Pet Crate",
-    price: 59.99, // Temporary — not ready for sale
-    description:
-      "A foldable pet travel crate featuring a temperature and humidity monitor. Its collapsible design folds from 12.1 inches to 5.5 inches in height for more compact storage and convenient transport.",
-    image:
-      "https://www.yiwupetfactory.com/images/imported-yiwupets/aerofold-comfort-foldable-pet-travel-crate-with-temperature-humidity-monitor/1.png",
-    supplier: "Yiwu Pet Factory",
-    supplierSku: "YP-AEROFOLD-COMFORT-FOL",
-    supplierCost: 39.99,
-    fulfillmentType: "dropshipping",
-    status: "draft",
-    collection: "pet-travel-essentials",
-  },
+
+  // {
+  //   id: "yiwu-aerofold-comfort-pet-crate",
+  //   name: "Folding Space Saver Collapsable Pet Crate",
+  //   price: 59.99, // Temporary — not ready for sale
+  //   description:
+  //     "A foldable pet travel crate featuring a temperature and humidity monitor. Its collapsible design folds from 12.1 inches to 5.5 inches in height for more compact storage and convenient transport.",
+  //   image:
+  //     "https://www.yiwupetfactory.com/images/imported-yiwupets/aerofold-comfort-foldable-pet-travel-crate-with-temperature-humidity-monitor/1.png",
+  //   supplier: "Yiwu Pet Factory",
+  //   supplierSku: "YP-AEROFOLD-COMFORT-FOL",
+  //   supplierCost: 39.99,
+  //   fulfillmentType: "dropshipping",
+  //   status: "draft",
+  //   collection: "pet-travel-essentials",
+  // },
 
   // {
   //   id: "yiwu-foldable-soft-sided-carrier",
@@ -64,6 +64,23 @@ const products = [
   },
 
   {
+    id: "yiwu-portable-pet-treat-storage-bag",
+    name: "Portable Oxford Fabric Pet Treat Storage Bag",
+    price: 59.99, // Temporary — not ready for sale
+    description:
+      "A durable, portable pet treat storage bag made from Oxford fabric. Designed for convenient treat storage during outdoor training, walks, and pet travel.",
+    image: "/pet travel bbag white.jpeg",
+    supplier: "Yiwu Pet Factory",
+    supplierSku: "YP-PET-CARRIER-BAGS-006",
+    supplierCost: 39.9,
+    netWeight: 0,
+    grossWeight: 0,
+    fulfillmentType: "dropshipping",
+    status: "draft",
+    collection: "pet-travel-essentials",
+  },
+
+  {
     id: "floral-flask",
     name: "Hasta Siempre Coral Peony Floral Flask",
     price: 28.0,
@@ -74,7 +91,7 @@ const products = [
 
   {
     id: "yiwu-calmer-roomier-pet-carrier",
-    name: "Tinted Panoramic Privacy Crate",
+    name: "Tinted Window Temp Control Privacy Crate",
     price: 99.99, // Temporary — not ready for sale
     description:
       "A roomy pet travel carrier designed to provide better ventilation, comfort, and visibility while traveling.",
@@ -83,6 +100,23 @@ const products = [
     supplier: "Yiwu Pet Factory",
     supplierSku: "YP-GIVE-YOUR-PET-A-CALM",
     supplierCost: 79.99,
+    fulfillmentType: "dropshipping",
+    status: "draft",
+    collection: "pet-travel-essentials",
+  },
+
+  {
+    id: "yiwu-clear-window-pet-carrier-backpack",
+    name: "Clear Window Pet Carrier Backpack",
+    price: 0, // Temporary — not ready for sale
+    description:
+      "A lightweight pet carrier backpack featuring a clear window design, giving your pet visibility while traveling. Designed for convenient transport during outings and adventures.",
+    image: "/cat%20backpack.jpeg",
+    supplier: "Yiwu Pet Factory",
+    supplierSku: "NP-PET-CARRIER-BACKPA",
+    supplierCost: 69.99,
+    netWeight: 0.3,
+    grossWeight: 0.35,
     fulfillmentType: "dropshipping",
     status: "draft",
     collection: "pet-travel-essentials",
@@ -100,7 +134,7 @@ const products = [
   {
     id: "yiwu-multifunctional-cat-carrier",
     name: "Multifunctional Cat Carrier Backpack",
-    price: 0, // Temporary — not ready for sale
+    price: 59.99, // Temporary — not ready for sale
     description:
       "A multifunctional cat carrier backpack featuring a built-in litter tray, spacious interior, and breathable design for traveling with cats and small pets.",
     image:
@@ -295,14 +329,64 @@ const products = [
     price: 69.99, // Temporary — not ready for sale
     description:
       "A comfortable chenille dog sofa bed featuring a four-sided bolster, split removable cover, and supportive foam core. Designed for cats and medium-sized dogs, with a washable cover for easier cleaning.",
-    image:
-      "/ chenille dog bed.jpeg",
+    image: "/ chenille dog bed.jpeg",
     supplier: "Yiwu Pet Factory",
     supplierSku: "12-24-39",
     supplierCost: 39,
     fulfillmentType: "dropshipping",
     status: "draft",
     collection: "home-essentials",
+  },
+
+  {
+    id: "yiwu-spacious-rolling-pet-carrier",
+    name: "Spacious Rolling Pet Carrier",
+    price: 64.99, // Temporary — not ready for sale
+    description:
+      "A spacious rolling pet carrier designed to make travel more comfortable for pets and their owners. Features a generous enclosed interior measuring approximately 20.1 × 11.6 × 20.1 inches, providing room for cats and small dogs while making transport easier.",
+    image: "/rolling.jpeg",
+    supplier: "Yiwu Pet Factory",
+    supplierSku: "YP-TAKE-THE-STRAIN-AND-",
+    supplierCost: 41.25,
+    netWeight: 0,
+    grossWeight: 0,
+    fulfillmentType: "dropshipping",
+    status: "draft",
+    collection: "pet-travel-essentials",
+  },
+
+  {
+    id: "yiwu-warm-pet-shoulder-carrier",
+    name: "Warm Pet Shoulder Carrier Bag",
+    price: 63.99, // Temporary — not ready for sale
+    description:
+      "A warm, hands-free shoulder carrier bag for cats and puppies. Features a reversible papoose-style design for comfortable carrying during walks, outings, and travel.",
+    image: "/catinbag.jpeg",
+    supplier: "Yiwu Pet Factory",
+    supplierSku: "NP-WARM-PET-SHOULDER-",
+    supplierCost: 43.99,
+    netWeight: 0.38,
+    grossWeight: 0.44,
+    fulfillmentType: "dropshipping",
+    status: "draft",
+    collection: "pet-travel-essentials",
+  },
+
+  {
+    id: "yiwu-pet-out-sling-backpack",
+    name: "Pet Out Sling Backpack",
+    price: 66.99, // Temporary — not ready for sale
+    description:
+      "A lightweight pet sling backpack designed for carrying your companion during walks, outings, and travel. Its hands-free design makes it convenient for everyday adventures and on-the-go transport.",
+    image: "/sling%20bag.jpeg",
+    supplier: "Yiwu Pet Factory",
+    supplierSku: "NP-PET-OUT-BAG-SLING-",
+    supplierCost: 46.99,
+    netWeight: 0.49,
+    grossWeight: 0.56,
+    fulfillmentType: "dropshipping",
+    status: "draft",
+    collection: "pet-travel-essentials",
   },
 ];
 
