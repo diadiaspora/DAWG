@@ -10,10 +10,7 @@ export default function CustomProductCard({ product }) {
 
   return (
     <article className="custom-product-card">
-      {/* <div className="custom-added-overlay" role="status" aria-live="polite">
-        <span className="added-checkmark">✓</span>
-        <span>Added to Cart</span>
-      </div> */}
+
       <Link
         to={`/custom-product/${product.id}`}
         className="custom-product-link"

@@ -1,7 +1,7 @@
 const products = [
   {
     id: "yiwu-pet-travel-carrier",
-    name: "Sleek Serene Seclusion Ventilated Pet Carrier",
+    name: "Sleek Serene Seclusion Ventilated Carrier",
     price: 44.99,
     description:
       "A spacious pet travel carrier designed to keep pets protected and ventilated while traveling.",

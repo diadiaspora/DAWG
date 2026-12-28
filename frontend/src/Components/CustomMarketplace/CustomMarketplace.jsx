@@ -22,8 +22,13 @@ export default function CustomMarketplace() {
       </div>
 
       <div className="custom-marketplace-section">
-        <div className="seperator">Original Designs</div>
-        <div className="home-mobile-separator home-mobile-separator-hoot">
+        <div className="seperator" style={{ marginTop: "-18px" }}>
+          Original Designs
+        </div>
+        <div
+          className="home-mobile-separators home-mobile-separator-hoot"
+          style={{ marginTop: "-24px" }}
+        >
           Original designs
         </div>
         <div className="custom-marketplace-grid">

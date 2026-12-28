@@ -10,6 +10,7 @@
   flex-direction: column;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
   padding: 12px;
+
 }
 
 .custom-product-card:hover {
@@ -60,6 +61,7 @@
 
 .custom-product-info {
   padding: 0px;
+
 }
 
 .custom-product-category {
@@ -111,6 +113,7 @@
   .custom-add-cart {
     background-color: #1e3769 !important;
      color: #ffffff;
+    
   }
 
   .custom-product-price {
@@ -192,8 +195,57 @@
 
 @media screen and (max-width: 480px) {
   .custom-product-info h3 {
-    font-size: 18px;
+    font-size: 16px;
     line-height: 1.3;
     min-height: calc(1.3em * 3);
   }
+
+  .custom-product-card {
+  
+  padding: 0px;
+}
+
+
+.custom-product-info {
+  padding: 0px;
+
+margin: 0px;
+}
+
+.custom-product-info h3 {
+  margin: 0px;
+  margin-bottom: 8px;
+
+}
+}
+
+
+
+@media screen and (max-width: 480px) {
+  .custom-product-card {
+    padding-left: 6px !important;
+    padding-right: 6px !important;
+    padding-top: 6px;
+  }
+
+  .custom-product-info {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .custom-add-cart {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .custom-product-price {
+
+  margin-bottom: 0px;
+}
 }

@@ -36,8 +36,10 @@ export default function CustomShop() {
       </div>
 
       <div className="custom-shop-section">
-        <div className="seperator">Original Designs</div>
-        <div className="home-mobile-separator home-mobile-separator-hoot">
+        <div className="seperator" style={{ marginTop: "-12px" }}>
+          Original Designs
+        </div>
+        <div className="home-mobile-separators home-mobile-separator-hoots">
           Original Designs
         </div>
         <div className="custom-shop-grid">
@@ -48,8 +50,10 @@ export default function CustomShop() {
       </div>
 
       <div className="custom-shop-section">
-        <div className="seperator">At Home Essentials</div>
-        <div className="home-mobile-separator home-mobile-separator-hoot">
+        <div className="seperator" style={{ marginTop: "-12px" }}>
+          At Home Essentials
+        </div>
+        <div className="home-mobile-separators home-mobile-separator-hoots">
           At Home Essentials
         </div>
 
