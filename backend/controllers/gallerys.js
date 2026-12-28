@@ -5,6 +5,7 @@ const Profile = require("../models/profile");
 const { S3_REGION, S3_BUCKET } = process.env;
 
 const s3Client = new S3Client({ region: S3_REGION });
+const Pet = require("../models/pet");
 
 module.exports = {
   uploadGalleryImage,
@@ -108,27 +109,26 @@ async function getGalleryByProfile(req, res) {
   }
 }
 
+
 async function getAllGalleryImages(req, res) {
   try {
     const galleries = await Gallery.find({}).populate({
       path: "profile",
-      select: "avatar username pets",
-      populate: {
-        path: "pets",
-        select: "petName",
-      },
+      select: "avatar username author",
     });
 
     const allImages = [];
 
-    galleries.forEach((gallery) => {
+    for (const gallery of galleries) {
       const profile = gallery.profile;
-      if (!profile) return;
 
-      console.log({ profile });
+      if (!profile) continue;
 
-      const petName =
-        profile.pets && profile.pets.length > 0 ? profile.pets[0].petName : "";
+      const pet = await Pet.findOne({
+        petOwner: profile.author,
+      }).select("petName");
+
+      const petName = pet?.petName || "";
 
       gallery.photoGallery.forEach((imageUrl) => {
         allImages.push({
@@ -138,12 +138,15 @@ async function getAllGalleryImages(req, res) {
           petName,
         });
       });
-    });
+    }
 
     res.json({ images: allImages });
   } catch (err) {
     console.error("Error fetching all gallery images:", err);
-    res.status(500).json({ message: "Server error", error: err.message });
+    res.status(500).json({
+      message: "Server error",
+      error: err.message,
+    });
   }
 }
 
