@@ -74,9 +74,9 @@ export default function NavBarMobile({ user, setUser, profile }) {
         <div ref={menuRef} className="mobile-dropdown-menu">
           {user ? (
             <>
-              <NavLink to="/" onClick={() => setMenuOpen(false)}>
+              <a href="/" onClick={() => setMenuOpen(false)}>
                 Home
-              </NavLink>
+              </a>
 
               <NavLink to="/plans" onClick={() => setMenuOpen(false)}>
                 Plan
@@ -106,9 +106,9 @@ export default function NavBarMobile({ user, setUser, profile }) {
             </>
           ) : (
             <>
-              <NavLink to="/" onClick={() => setMenuOpen(false)}>
+              <a href="/" onClick={() => setMenuOpen(false)}>
                 Home
-              </NavLink>
+              </a>
 
               <NavLink to="/plans" onClick={() => setMenuOpen(false)}>
                 Plan
