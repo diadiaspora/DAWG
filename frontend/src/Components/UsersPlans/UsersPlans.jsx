@@ -23,26 +23,30 @@ export default function UserPlans() {
   const promoCards = [
     {
       id: "promo-1",
-      title: "Pet Insurance",
+      title: "Bike Rental",
       text: "Protect your travel buddy with international pet insurance.",
-      link: "https://your-affiliate-link.com/insurance1",
+      image: "/bike_rental.jpg",
+      link: "https://bikesbooking.tpx.gr/aFdx6atB",
     },
     {
       id: "promo-2",
       title: "Flight Deals",
       text: "Book cheap flights for you and your pet.",
+      image: "/flight_deals.jpg",
       link: "https://your-affiliate-link.com/flights",
     },
     {
       id: "promo-3",
       title: "Pet Travel Gear",
       text: "Top-rated carriers and accessories for travel.",
+      image: "/pet_travel_gear.jpg",
       link: "https://your-affiliate-link.com/gear",
     },
     {
       id: "promo-4",
       title: "Vet Access Anywhere",
       text: "Get 24/7 international virtual vet access.",
+      image: "/virtual_vet.jpg",
       link: "https://your-affiliate-link.com/vet",
     },
   ];
@@ -106,10 +110,7 @@ export default function UserPlans() {
                     className="user-plan-link"
                   >
                     <div className="user-plan-image">
-                      <div className="user-plan-placeholder">
-                        <span>DAWG</span>
-                        <p>Promo Image</p>
-                      </div>
+                      <img src={promo.image} alt={promo.title} />
                     </div>
 
                     <div className="user-plan-info">
