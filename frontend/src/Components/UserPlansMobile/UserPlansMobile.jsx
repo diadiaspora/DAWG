@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import * as planService from "../../services/planService";
 import { Link } from "react-router-dom";
+import { promoCards } from "../UsersPlans/UsersPlans";
 
 import "./UserPlansMobile.css";
 
@@ -19,24 +20,6 @@ export default function UserPlansMobile() {
 
     fetchPlans();
   }, []);
-
-  const promoCards = [
-    {
-      id: "insurance",
-      title: "Pet Insurance",
-      subtitle: "Travel with peace of mind",
-    },
-    {
-      id: "flights",
-      title: "Flight Deals",
-      subtitle: "Find flights for your next adventure",
-    },
-    {
-      id: "gear",
-      title: "Pet Travel Gear",
-      subtitle: "Get ready for the journey",
-    },
-  ];
 
   return (
     <div className="user-plans-mobile">
@@ -94,21 +77,25 @@ export default function UserPlansMobile() {
                 <article className="user-plans-mobile-card">
                   <div className="user-plans-mobile-link">
                     <div className="user-plans-mobile-image">
-                      <div className="user-plans-mobile-placeholder">
-                        <span>DAWG</span>
-                        <p>Promo Image</p>
-                      </div>
+                      <img src={promo.image} alt={promo.title} />
                     </div>
 
                     <div className="user-plans-mobile-info">
                       <h3>{promo.title}</h3>
                       <p className="user-plans-mobile-promo-text">
-                        {promo.subtitle}
+                        {promo.text}
                       </p>
                     </div>
                   </div>
 
-                  <span className="user-plans-mobile-button">Learn More</span>
+                  <a
+                    href={promo.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="user-plans-mobile-button"
+                  >
+                    Learn More
+                  </a>
                 </article>
               </li>
             ))}

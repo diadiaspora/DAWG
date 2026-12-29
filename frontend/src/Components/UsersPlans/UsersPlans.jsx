@@ -4,6 +4,37 @@ import { Link } from "react-router-dom";
 
 import "./UserPlans.css";
 
+export const promoCards = [
+  {
+    id: "promo-1",
+    title: "Bike Rental",
+    text: "Rent bikes or motorcycles anywhere in the world.",
+    image: "/bike_rental.jpg",
+    link: "https://bikesbooking.tpx.gr/aFdx6atB",
+  },
+  {
+    id: "promo-2",
+    title: "Flight Cancellation Protection",
+    text: "Get help claiming compensation for delayed or canceled flights.",
+    image: "/flight.jpg",
+    link: "https://airhelp.tpx.gr/0sxEaQUb",
+  },
+  {
+    id: "promo-3",
+    title: "Luggage Storage",
+    text: "Store your luggage with our trusted local partners.",
+    image: "/luggage.jpg",
+    link: "https://radicalstorage.tpx.gr/z3yGByQI",
+  },
+  {
+    id: "promo-4",
+    title: "NordVPN eSim",
+    text: "eSIM data for international travel.",
+    image: "/cell.jpg",
+    link: "https://saily.tpx.gr/c6vYdIzB",
+  },
+];
+
 export default function UserPlans() {
   const [plans, setPlans] = useState([]);
 
@@ -19,37 +50,6 @@ export default function UserPlans() {
 
     fetchPlans();
   }, []);
-
-  const promoCards = [
-    {
-      id: "promo-1",
-      title: "Bike Rental",
-      text: "Protect your travel buddy with international pet insurance.",
-      image: "/bike_rental.jpg",
-      link: "https://bikesbooking.tpx.gr/aFdx6atB",
-    },
-    {
-      id: "promo-2",
-      title: "Flight Deals",
-      text: "Book cheap flights for you and your pet.",
-      image: "/flight_deals.jpg",
-      link: "https://your-affiliate-link.com/flights",
-    },
-    {
-      id: "promo-3",
-      title: "Pet Travel Gear",
-      text: "Top-rated carriers and accessories for travel.",
-      image: "/pet_travel_gear.jpg",
-      link: "https://your-affiliate-link.com/gear",
-    },
-    {
-      id: "promo-4",
-      title: "Vet Access Anywhere",
-      text: "Get 24/7 international virtual vet access.",
-      image: "/virtual_vet.jpg",
-      link: "https://your-affiliate-link.com/vet",
-    },
-  ];
 
   return (
     <div className="user-plans">
